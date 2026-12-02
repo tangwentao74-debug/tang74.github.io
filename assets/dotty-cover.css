@@ -1,6 +1,6 @@
 /* Dotty Desk Beacon cover — shared by index and work */
-.zcov{position:absolute;inset:0;background:#EFEFF1}
-.zcov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.zcov{position:absolute;inset:0;background:#EFE6DA}
+.zcov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 60%}
 .zg{position:absolute;z-index:2;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border:1.5px solid rgba(255,255,255,.92);box-shadow:0 18px 48px rgba(20,35,58,.16),inset 0 1px 0 rgba(255,255,255,.9)}
 .zg1{left:18px;bottom:18px;display:flex;align-items:center;gap:12px;padding:9px 20px 9px 10px;border-radius:999px}
 .zg1 b{display:block;font-size:16px;letter-spacing:-.02em;color:#14233A;line-height:1.15}
