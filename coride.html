@@ -686,7 +686,7 @@ a:hover .zcov img{transform:scale(1.025)}
 <style>
 /* ===== CoRide Arcade page ===== */
 .zhero.cr{view-transition-name:cacover;background:#05080f}
-.zhero.cr>img{object-position:50% 50%}
+.zhero.cr>img{object-position:50% 50%}.zhero.cr::after,.zhero.cr::before{display:none!important}.zhero.cr .zg{background:rgba(255,255,255,.86)}
 .cdot{flex:none;width:11px;height:11px;margin:0 2px 0 8px;border-radius:50%;background:#2F8CFF;box-shadow:0 0 0 5px rgba(47,140,255,.22),0 0 18px 3px rgba(47,140,255,.5)}
 .cbars{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:end;margin-top:8px}
 .cb{display:flex;flex-direction:column;justify-content:flex-end}
@@ -784,20 +784,20 @@ a:hover .zcov img{transform:scale(1.025)}
 .cfd .gl{padding:20px 24px 22px}
 .cfd .gl i{display:block;font-style:normal;font-size:11px;letter-spacing:.16em;font-weight:600;color:#C77A00;margin-bottom:8px}
 .cfd .gl p{margin:0;font-size:18px;line-height:1.4;letter-spacing:-.015em;font-weight:500;color:#14233A}
-.cfd .cz{min-height:0;background:#0a1222;cursor:zoom-in}
-.cfd .cz img{object-fit:contain}
+.cfd .cz{min-height:0;background:#fff;cursor:zoom-in}
+.cfd .cz img{object-fit:contain}.cfd>.col:last-child{gap:14px}
 /* game gallery */
 .cgal{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:22px;align-items:stretch}
 .cgal .stg2{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(135deg,#4F87E8,#6FB4A0 60%,#8CC85B);aspect-ratio:3/2;box-shadow:0 22px 56px rgba(42,71,111,.2);border:1.5px solid rgba(255,255,255,.9)}
 .cgal .stg2 img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;opacity:0;transform:scale(.97);transition:opacity .55s,transform .7s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 16px 24px rgba(10,20,40,.28))}
 .cgal .stg2 img.on{opacity:1;transform:none}
 .cgal .side{display:flex;flex-direction:column;gap:14px}
-.cgal .cap{padding:24px 26px;border-radius:24px;flex:1}
+.cgal .cap{padding:24px 26px;border-radius:24px;flex:none;min-height:150px}
 .cgal .cap i{display:block;font-style:normal;font-size:12px;letter-spacing:.16em;font-weight:600;color:#5E77A3;margin-bottom:8px}
 .cgal .cap b{display:block;font-size:26px;letter-spacing:-.035em;line-height:1.12;color:#14233A;margin-bottom:10px}
 .cgal .cap p{margin:0;font-size:16.5px;line-height:1.5;color:#3C5478}
-.cgal .pls{display:flex;flex-wrap:wrap;gap:8px}
-.cgal .pls button{width:46px;height:46px;border-radius:50%;border:1.5px solid #fff;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font:600 15px Figtree,system-ui,sans-serif;color:#2A476F;cursor:pointer;box-shadow:0 8px 20px rgba(42,71,111,.12);transition:background .25s,color .25s,scale .25s}
+.cgal .pls{display:flex;flex-wrap:wrap;gap:7px}
+.cgal .pls button{width:40px;height:40px;border-radius:50%;border:1.5px solid #fff;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font:600 15px Figtree,system-ui,sans-serif;color:#2A476F;cursor:pointer;box-shadow:0 8px 20px rgba(42,71,111,.12);transition:background .25s,color .25s,scale .25s}
 .cgal .pls button:hover{scale:1.08}
 .cgal .pls button.on{background:#2A476F;color:#fff}
 /* mechanics */
@@ -845,12 +845,13 @@ a:hover .zcov img{transform:scale(1.025)}
 .cjd{grid-template-columns:1fr;padding:22px}
 .cf4,.cdf{grid-template-columns:1fr}
 .cb span{font-size:11.5px}.cbars{gap:6px}
-.zhero.cr{aspect-ratio:4/5}.zhero.cr>img{object-position:50% 50%}
+.zhero.cr{aspect-ratio:4/5}.zhero.cr>img{object-position:50% 50%}.zhero.cr::after,.zhero.cr::before{display:none!important}.zhero.cr .zg{background:rgba(255,255,255,.86)}
 .cmx .tiles{grid-template-columns:1fr}
 }
 </style>
 
 <link rel="stylesheet" href="assets/rail.css">
+<link rel="stylesheet" href="assets/chip.css">
 <link rel="stylesheet" href="assets/rail.css">
 </head>
 <body>
@@ -1012,7 +1013,7 @@ a:hover .zcov img{transform:scale(1.025)}
 <div class="gl"><i>WAITING</i><p>Slow turn resolution stretched the wait for everyone who wasn’t playing.</p></div>
 <div class="gl"><i>READING</i><p>Rule-heavy text clashed with glancing at a screen in a moving car.</p></div>
 <div class="gl"><i>REMEMBERING</i><p>The load of traditional Monopoly came along for the ride, and it was too much.</p></div>
-</div><div class="cz" data-zoom><img src="assets/coride/early.webp" alt="Early Monopoly Drive screens: the game-system layer and a breakdown of interactions during play" loading="lazy"><span>Early Monopoly Drive</span></div></div></div>
+</div><div class="col"><div class="cz" data-zoom><img src="assets/coride/wf_g1.webp" alt="Early Monopoly Drive board wireframe" loading="lazy"><span>Early wireframe</span></div><div class="cz" data-zoom><img src="assets/coride/wf_g2.webp" alt="Early Monopoly Drive land-purchase wireframe" loading="lazy"><span>Early wireframe</span></div></div></div></div>
 </div></section>
 
 <!-- 04 -->
@@ -1026,7 +1027,7 @@ a:hover .zcov img{transform:scale(1.025)}
 <div class="vp"><div class="vh"><div class="wl">System-level interaction design</div><span class="note">from the store to the first seat invitation</span></div><div class="rwrap"><div class="rt bl"><figure class="rc on" data-i="0"><img src="assets/coride/store.webp" alt="In-car game system" loading="lazy"><figcaption class="rcap"><i>01 / 05</i><b>In-car game system</b><p>Featured games, charts and categories, with what others are playing one tap away.</p></figcaption></figure><figure class="rc" data-i="1"><img src="assets/coride/s2_detail.webp" alt="Details, and choosing what fits the group" loading="lazy"><figcaption class="rcap"><i>02 / 05</i><b>Details, and choosing what fits the group</b><p>Tags, rating and previews help a group decide together.</p></figcaption></figure><figure class="rc" data-i="2"><img src="assets/coride/s3_dl.webp" alt="Downloading the game" loading="lazy"><figcaption class="rcap"><i>03 / 05</i><b>Downloading the game</b><p>Progress and storage in one place, out of the way of play.</p></figcaption></figure><figure class="rc" data-i="3"><img src="assets/coride/s4_my.webp" alt="Open My Game" loading="lazy"><figcaption class="rcap"><i>04 / 05</i><b>Open My Game</b><p>Installed games sit in a carousel, ready to start.</p></figcaption></figure><figure class="rc" data-i="4"><img src="assets/coride/s5_invite.webp" alt="Invite passengers and start" loading="lazy"><figcaption class="rcap"><i>05 / 05</i><b>Invite passengers and start</b><p>Passengers are invited by seat, by the system. Nobody has to explain.</p></figcaption></figure></div><div class="rn"><button type="button" class="rprev" aria-label="Previous">&#8592;</button><div class="dts"><span data-i="0" class="on"></span><span data-i="1"></span><span data-i="2"></span><span data-i="3"></span><span data-i="4"></span></div><button type="button" class="rnext" aria-label="Next">&#8594;</button></div></div></div>
 
 <div class="vp"><div class="vh"><div class="wl">Example game: Monopoly Drive</div><img src="assets/coride/logo.webp" alt="Monopoly Drive" style="height:46px;width:auto;margin:-10px 0 0"></div>
-<div class="cgal"><div class="stg2" id="cgs"><img src="assets/coride/g_A.webp" alt="Opening page" loading="lazy" class="on"><img src="assets/coride/g_B.webp" alt="Clean, low-distraction UI" loading="lazy"><img src="assets/coride/g_C.webp" alt="Interruptions" loading="lazy"><img src="assets/coride/g_D.webp" alt="Glanceable information" loading="lazy"><img src="assets/coride/g_E.webp" alt="Scaffolded real social interaction" loading="lazy"><img src="assets/coride/g_F.webp" alt="System-mediated notifications" loading="lazy"></div><div class="side"><div class="gl cap" id="cgc"><i>A</i><b>Opening page</b><p></p></div><div class="pls" id="cgp"><button type="button" data-i="0" class="on" aria-label="Opening page">A</button><button type="button" data-i="1" aria-label="Clean, low-distraction UI">B</button><button type="button" data-i="2" aria-label="Interruptions">C</button><button type="button" data-i="3" aria-label="Glanceable information">D</button><button type="button" data-i="4" aria-label="Scaffolded real social interaction">E</button><button type="button" data-i="5" aria-label="System-mediated notifications">F</button></div></div></div></div>
+<div class="cgal"><div class="stg2" id="cgs"><img src="assets/coride/g_A.webp" alt="Opening page" loading="lazy" class="on"><img src="assets/coride/g_B.webp" alt="Clean, low-distraction UI" loading="lazy"><img src="assets/coride/g_C.webp" alt="Interruptions" loading="lazy"><img src="assets/coride/g_D.webp" alt="Glanceable information" loading="lazy"><img src="assets/coride/g_F.webp" alt="A Chance space draws a card" loading="lazy"><img src="assets/coride/g_G.webp" alt="Quick rules, short rounds" loading="lazy"><img src="assets/coride/g_E.webp" alt="Scaffolded real social interaction" loading="lazy"><img src="assets/coride/g_H.webp" alt="System-mediated notifications" loading="lazy"><img src="assets/coride/g_I.webp" alt="Vehicle-level pause" loading="lazy"></div><div class="side"><div class="gl cap" id="cgc"><i>A</i><b>Opening page</b><p></p></div><div class="pls" id="cgp"><button type="button" data-i="0" class="on" aria-label="Opening page">A</button><button type="button" data-i="1" aria-label="Clean, low-distraction UI">B</button><button type="button" data-i="2" aria-label="Interruptions">C</button><button type="button" data-i="3" aria-label="Glanceable information">D</button><button type="button" data-i="4" aria-label="A Chance space draws a card">E</button><button type="button" data-i="5" aria-label="Quick rules, short rounds">F</button><button type="button" data-i="6" aria-label="Scaffolded real social interaction">G</button><button type="button" data-i="7" aria-label="System-mediated notifications">H</button><button type="button" data-i="8" aria-label="Vehicle-level pause">I</button></div></div></div></div>
 
 <div class="vp"><div class="vh"><div class="wl">How it plays, and how it looks</div><span class="note">short rounds, four kinds of tile</span></div>
 <div class="cmx"><div class="gl fl"><i>MECHANICS</i>
@@ -1040,7 +1041,7 @@ a:hover .zcov img{transform:scale(1.025)}
 <div class="chud"><img src="assets/coride/ds_hud.webp" alt="Game interface components: a chance-space banner, a score bar, a settings button, boosts and a round counter" loading="lazy"></div></div>
 
 <div class="vp"><div class="vh"><div class="wl">Game hi-fi</div><span class="note">every 3D scene and interactive state prototyped in Spline</span></div>
-<div class="cgl"><div class="gl l"><img src="assets/coride/hifi.webp" alt="A grid of nine 3D board scenes with the Monopoly Drive logo" loading="lazy"><div><b>The world, from above</b>A board that loops through farm, camp and lake scenes, built so each turn reads at a glance.</div></div><div class="gl"><img src="assets/coride/ingame.webp" alt="In-game screen approaching a destination, with a hidden-gem card for Breakwave Bay" loading="lazy"><div><b>The board follows the ride</b>Approaching a destination, the game surfaces a prompt before you arrive.</div></div></div></div>
+<div class="cgl"><div class="gl l"><img src="assets/coride/hifi.webp" alt="A grid of nine 3D board scenes with the Monopoly Drive logo" loading="lazy"><div><b>The world, from above</b>Twelve views of a board that loops through farm, camp and lake scenes, so each turn reads at a glance.</div></div><div class="gl"><img src="assets/coride/ingame.webp" alt="In-game screen approaching a destination, with a hidden-gem card for Breakwave Bay" loading="lazy"><div><b>The board follows the ride</b>Approaching a destination, the game surfaces a prompt before you arrive.</div></div></div></div>
 </div></section>
 
 <!-- ROLE -->
@@ -1126,7 +1127,7 @@ if(jm){
 /* game gallery */
 var gs=document.getElementById('cgs');
 if(gs){
-  var G=[{"k": "A", "t": "Opening page", "d": "Start a new session or continue a saved one."}, {"k": "B", "t": "Clean, low-distraction UI", "d": "One clear action per turn. The board stays readable at a glance."}, {"k": "C", "t": "Interruptions", "d": "“Step away from the game?” An AI agent can take over your role so the session carries on."}, {"k": "D", "t": "Glanceable information", "d": "Short banners such as “You’ve landed on a Chance space,” and a picture-in-picture of another player’s view."}, {"k": "E", "t": "Scaffolded real social interaction", "d": "Chance spaces trigger a real-time quiz for everyone: “How many lanes are we currently on?”"}, {"k": "F", "t": "System-mediated notifications", "d": "“You’ve arrived!” Save progress for next time, or keep playing. A system pause reaches every seat."}],gim=[].slice.call(gs.querySelectorAll('img')),gb=[].slice.call(document.querySelectorAll('#cgp button')),gc=document.getElementById('cgc'),gi=0,gu=false,gt=null;
+  var G=[{"k": "A", "t": "Opening page", "d": "Start a new session or continue a saved one."}, {"k": "B", "t": "Clean, low-distraction UI", "d": "One clear action per turn. The board stays readable at a glance."}, {"k": "C", "t": "Interruptions", "d": "“Step away from the game?” An AI agent can take over your role so the session carries on."}, {"k": "D", "t": "Glanceable information", "d": "Short banners such as “You’ve landed on a Chance space,” and a picture-in-picture of another player’s view."}, {"k": "E", "t": "A Chance space draws a card", "d": "Landing on a Chance space pulls everyone into a random mini-game."}, {"k": "F", "t": "Quick rules, short rounds", "d": "Fifteen seconds. First correct +10, other correct +3, wrong or miss +1. Just a quiz between friends, with coins."}, {"k": "G", "t": "Scaffolded real social interaction", "d": "“How many lanes are we currently on?” A real-time question about the real ride, answered together."}, {"k": "H", "t": "System-mediated notifications", "d": "“You’ve arrived!” Save progress for next time, or keep playing."}, {"k": "I", "t": "Vehicle-level pause", "d": "A system diagnostic pauses the game for every seat and resumes by itself when it’s done."}],gim=[].slice.call(gs.querySelectorAll('img')),gb=[].slice.call(document.querySelectorAll('#cgp button')),gc=document.getElementById('cgc'),gi=0,gu=false,gt=null;
   function gset(n){gi=n;gim.forEach(function(m,k){m.classList.toggle('on',k===n)});gb.forEach(function(b,k){b.classList.toggle('on',k===n)});
     gc.querySelector('i').textContent=G[n].k;gc.querySelector('b').textContent=G[n].t;gc.querySelector('p').textContent=G[n].d}
   gb.forEach(function(b,k){b.addEventListener('click',function(){gu=true;clearInterval(gt);gset(k)})});
