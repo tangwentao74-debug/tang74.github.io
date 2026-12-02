@@ -59,6 +59,7 @@ a{color:inherit;text-decoration:none}
 .art{position:relative;cursor:default}
 .art img{position:absolute;display:block;-webkit-user-drag:none;user-select:none}
 .art .base{inset:0;width:100%;height:100%;transform-origin:50% 100%;animation:breathe 4.8s ease-in-out infinite}
+.art .base.still{animation:none}
 @keyframes breathe{0%,100%{transform:scale(1,1) rotate(-.5deg)}50%{transform:scale(1.01,1.026) rotate(.5deg)}}
 .L{will-change:transform,opacity}
 .L.sway{transform-origin:50% 0;animation:swayL 4.2s ease-in-out infinite}
@@ -244,8 +245,8 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 
 <section style="padding:140px 48px 140px">
 <div class="ab" style="max-width:1280px;margin:0 auto;align-items:start">
-<div style="grid-column:1/4;position:sticky;top:48px">
-<div style="width:100%;max-width:290px"><div class="art k-head" style="width:100%;aspect-ratio:693/777" role="img" aria-label="Line drawing portrait of Wentao"><img class="base tilt" src="assets/new/me_head.png" alt=""></div></div>
+<div style="grid-column:1/4">
+<div style="width:100%;max-width:290px"><div class="art k-head" style="width:100%;aspect-ratio:693/777" role="img" aria-label="Line drawing portrait of Wentao"><img class="base still" src="assets/new/me_head.png" alt=""></div></div>
 <div class="note" style="margin-top:14px;font-size:18px;color:#5E77A3">hi, it’s me :)</div>
 </div>
 <div style="grid-column:5/13">

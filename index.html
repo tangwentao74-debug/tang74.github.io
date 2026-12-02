@@ -75,8 +75,9 @@ a{color:inherit;text-decoration:none}
 @keyframes zL{0%{opacity:0;transform:translate(0,8px)}25%{opacity:1}70%,100%{opacity:0;transform:translate(18px,-34px)}}
 .L.pulse{transform-origin:50% 50%;animation:pulseL 4s ease-in-out infinite}
 @keyframes pulseL{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.art .base.still{animation:none}
 .L.hand{animation:handL 4.2s var(--ease) infinite}
-@keyframes handL{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(-12deg)}72%{transform:rotate(5deg)}84%{transform:rotate(-8deg)}92%{transform:rotate(2deg)}}
+@keyframes handL{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(-10deg)}72%{transform:rotate(4deg)}84%{transform:rotate(-7deg)}92%{transform:rotate(2deg)}}
 .L.brush{animation:brushL 3.6s ease-in-out infinite}
 @keyframes brushL{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
 .art .base.tilt{transform-origin:50% 100%;animation:tiltL 6s ease-in-out infinite}
@@ -84,10 +85,8 @@ a{color:inherit;text-decoration:none}
 
 /* hover: each character answers differently */
 /* wave -- leans in and waves properly */
-.k-wave:hover .base{animation:waveLean 2.4s ease-in-out infinite}
-@keyframes waveLean{0%,100%{transform:rotate(0)}50%{transform:rotate(-.9deg)}}
-.k-wave:hover .L.hand{animation:waveHi 1.5s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes waveHi{0%,100%{transform:rotate(2deg)}30%{transform:rotate(-14deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-8deg)}}
+.k-wave:hover .L.hand{animation:waveHi 1.5s ease-in-out infinite}
+@keyframes waveHi{0%,100%{transform:rotate(2deg)}30%{transform:rotate(-11deg)}60%{transform:rotate(5deg)}80%{transform:rotate(-7deg)}}
 .k-wave:hover .L.blink{animation-duration:1.4s}
 /* charts -- the pieces drift apart, like a layout being arranged */
 .k-charts .L{transition:transform 1s var(--ease)}
@@ -228,7 +227,7 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 <div class="disp" aria-label="Tang" style="font-size:inherit;line-height:inherit;color:#5E77A3;text-align:right;margin-top:-.11em"><span class="chw" aria-hidden="true"><span class="ch" style="--i:6">T</span></span><span class="chw" aria-hidden="true"><span class="ch" style="--i:7">a</span></span><span class="chw" aria-hidden="true"><span class="ch" style="--i:8">n</span></span><span class="chw" aria-hidden="true"><span class="ch" style="--i:9">g</span></span></div>
 </div>
 <div class="in d3 hp3" style="position:absolute;left:50%;bottom:0;width:min(62vw,900px);transform-origin:50% 100%;margin-left:calc(min(62vw,900px) / -2);z-index:2">
-<div class="art k-wave " style="width:100%;aspect-ratio:1254/1254" role="img" aria-label="Line drawing of Wentao waving hello"><img class="base" src="assets/new/wave_base.png" alt=""><img class="L blink n-spark" src="assets/new/wave_spark.png" alt="" style="left:15.39%;top:33.41%;width:9.57%;height:8.13%"><img class="L hand n-hand" src="assets/new/wave_hand.png" alt="" style="left:20.57%;top:36.84%;width:15.79%;height:15.47%;transform-origin:51.5% 96.9%"></div>
+<div class="art k-wave " style="width:100%;aspect-ratio:1254/1254" role="img" aria-label="Line drawing of Wentao waving hello"><img class="base still" src="assets/new/wave2_base.png" alt=""><img class="L blink n-spark" src="assets/new/wave2_spark.png" alt="" style="left:15.39%;top:33.41%;width:9.57%;height:8.13%"><img class="L hand n-hand" src="assets/new/wave2_hand.png" alt="" style="left:20.4%;top:34.3%;width:15.5%;height:16.4%;transform-origin:56.8% 97.6%"></div></div>
 </div>
 <!-- hover hit-layer for the big name -->
 <div style="position:absolute;left:-1vw;right:-1vw;top:clamp(50px,7vh,90px);z-index:4;pointer-events:none;font-size:clamp(200px,29vw,430px);line-height:.8;letter-spacing:-.07em;white-space:nowrap">
