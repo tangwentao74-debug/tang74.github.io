@@ -23,15 +23,11 @@
     return d;
   }
   function build(){
-    var H=nav.clientHeight||500,pts=[],steps=Math.max(8,Math.round(H/36));
-    for(var i=0;i<=steps;i++)pts.push([X+wob(i),i/steps*H]);
-    var d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
-    for(var j=1;j<pts.length;j++){var m=[(pts[j-1][0]+pts[j][0])/2,(pts[j-1][1]+pts[j][1])/2];d+=' Q'+pts[j-1][0].toFixed(1)+' '+pts[j-1][1].toFixed(1)+' '+m[0].toFixed(1)+' '+m[1].toFixed(1);}
-    d+=' T'+pts[pts.length-1][0].toFixed(1)+' '+pts[pts.length-1][1].toFixed(1);
+    var H=nav.clientHeight||500,d='M'+X+' 0V'+H;
     var padY=16,g='',a='';
     for(var i=0;i<n;i++){
       var y=padY+(n>1?i/(n-1):0)*(H-padY*2);
-      g+='<g data-i="'+i+'"><path class="vr-ring" d="'+circ(X,y,13,i+2)+'"/><path class="vr-dot" d="'+circ(X,y,6.5,i+1)+' Z"/></g>';
+      g+='<g data-i="'+i+'"><circle class="vr-ring" cx="'+X+'" cy="'+y+'" r="12"/><circle class="vr-dot" cx="'+X+'" cy="'+y+'" r="6"/></g>';
       a+='<a href="#" data-i="'+i+'" style="top:'+y+'px" aria-label="'+names[i]+'"><span>'+names[i]+'</span></a>';
     }
     nav.innerHTML='<svg aria-hidden="true"><path class="vr-trk" pathLength="1" d="'+d+'"/><path class="vr-fil" pathLength="1" d="'+d+'"/>'+g+'</svg>'+a;

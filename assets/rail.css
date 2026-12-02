@@ -2,8 +2,8 @@
 .vrail{position:fixed;left:4px;top:50%;z-index:40;height:min(600px,70vh);width:42px;translate:0 -50%;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
 .vrail.on{opacity:1;visibility:visible;transition:opacity .5s ease}
 .vrail svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.vrail path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.vrail .vr-trk{stroke:rgba(42,71,111,.22);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.4,.1,.2,1)}
+.vrail path,.vrail circle{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.vrail .vr-trk{stroke:rgba(42,71,111,.22);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.4,.1,.2,1)}
 .vrail.on .vr-trk{stroke-dashoffset:0}
 .vrail .vr-fil{stroke:#2A476F;stroke-width:1.9;stroke-dasharray:1;stroke-dashoffset:1}
 .vrail .vr-dot{fill:#fff;stroke:#9FB2CC;stroke-width:1.6;opacity:0;transition:opacity .5s,fill .3s,stroke .3s}
@@ -13,10 +13,12 @@
 .vrail .act .vr-dot{fill:#2A476F;stroke:#2A476F}
 .vrail .act .vr-ring{opacity:.4}
 .vrail a{position:absolute;left:0;width:42px;height:110px;margin-top:-55px;display:block;text-decoration:none;pointer-events:auto;-webkit-tap-highlight-color:transparent}
-.vrail a span{position:absolute;left:21px;top:55px;writing-mode:vertical-rl;white-space:nowrap;transform:translateY(-50%) rotate(180deg);font:400 17px/1 'Architects Daughter',cursive;color:#8EA3C2;opacity:0;transition:color .3s,opacity .6s}
+.vrail a span{position:absolute;left:24px;top:55px;white-space:nowrap;transform:translateY(-50%);font:400 15.5px/1 'Architects Daughter',cursive;color:#8EA3C2;padding:5px 9px 4px;margin-left:-9px;border-radius:999px;opacity:0;transition:color .3s,opacity .6s,background .3s}
 .vrail.on a span{opacity:1;transition-delay:0s,.7s}
 .vrail a:hover span{color:#2A476F}
 .vrail a.done span{color:#5E77A3}
 .vrail a.act span{color:#14233A}
-@media (max-width:900px){.vrail{left:1px;height:62vh}.vrail a span{font-size:14.5px}}
+/* narrower screens: only the current stage is named, on a frosted chip so it never fights the text */
+@media (max-width:1359px){.vrail a span{display:none}.vrail a.act span,.vrail a:hover span{display:block;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 4px 16px rgba(20,35,58,.1)}}
+@media (max-width:900px){.vrail{left:1px;height:62vh}.vrail a span{font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){.vrail,.vrail *{transition:none!important}}
