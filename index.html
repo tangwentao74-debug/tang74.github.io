@@ -259,9 +259,19 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 .hero .cta svg{transition:transform .45s cubic-bezier(.3,1.5,.4,1);flex:none}
 .hero .cta:hover svg{transform:translateX(12px)}
 .hero .cta:hover span{color:#2A476F}
-@media (max-width:860px){.hero .s1{left:-30%;top:34%;width:110vw}.hero .s4,.hero .pk,.hero .s2,.hero .s3{display:none}
+
+.hero .bx{position:absolute;left:62%;bottom:clamp(44px,10vh,92px);z-index:6;background:#fff;border-radius:24px;padding:14px 20px 16px;box-shadow:0 0 0 1.5px #C9D6E8;max-width:480px}
+.hero .bxl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#5E77A3}
+.hero .bxr{display:flex;align-items:center;gap:22px;margin-top:10px;flex-wrap:wrap}
+.hero .bxr img{height:24px;width:auto;max-width:92px;object-fit:contain;filter:grayscale(1);opacity:.75;transition:.3s}
+.hero .bxr img:hover{filter:none;opacity:1}
+.hero .bdg{position:absolute;right:7%;bottom:clamp(40px,9vh,86px);z-index:6;width:120px;height:120px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #C9D6E8}
+.hero .bdg .bt{transform-origin:60px 60px;animation:orbit 14s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.hero .hint{position:absolute;left:6%;bottom:5%;z-index:6;display:flex;align-items:flex-start;gap:6px;font-family:'Architects Daughter',cursive;font-size:18px;color:#5E77A3}
+.hero .hint svg{margin-top:-30px}
+@media (max-width:860px){.hero .bdg,.hero .hint{display:none}.hero .bx{left:20px;right:20px;bottom:20px;max-width:none}.hero .s1{left:-30%;top:34%;width:110vw}.hero .s4,.hero .pk,.hero .s2,.hero .s3{display:none}
 .hero .hcopy{left:20px!important;right:20px;top:92px!important;max-width:none!important}
-.hero .cta{left:20px;bottom:28px;font-size:30px}.hero .cta svg{width:38px;height:38px}
 .hero .hav{left:auto!important;right:-4%!important;width:min(48vw,260px)!important;bottom:-2%!important}}
 @media (prefers-reduced-motion:reduce){#lgf .m,.av *,.hero .sh{animation:none!important}}
 </style>
@@ -290,7 +300,12 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 <div class="hn">hi, I'm Wentao <span style="display:inline-block;transform-origin:70% 70%;animation:hiw 2.4s ease-in-out infinite">👋</span></div>
 </div>
 <a class="pk in d4" href="dotdot.html" data-d="-6" aria-label="Latest project: DotDot"><img src="assets/photo-dotdot.jpg" alt=""><span>DotDot<small>latest project →</small></span></a>
-<a class="cta in d4" href="#work"><span>Selected work<br>this way</span><svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 28h40M32 12l16 16-16 16"/></svg></a>
+<div class="bx in d4">
+<div class="bxl">previously &amp; currently</div>
+<div class="bxr"><img src="assets/logo-tiktok.svg" alt="TikTok"><img src="assets/logo-kuaishou.svg" alt="Kuaishou"><img src="assets/logo-tencent.webp" alt="Tencent"><img src="assets/logo-nu.webp" alt="Northwestern"><img src="assets/logo-uci.webp" alt="UC Irvine"></div>
+</div>
+<div class="bdg in d4" data-d="-10" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120"><defs><path id="bc" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><g class="bt"><text font-size="12.5" font-weight="700" fill="#14233A"><textPath href="#bc" textLength="270" lengthAdjust="spacing">OPEN TO PRODUCT ROLES ·</textPath></text></g><circle cx="60" cy="60" r="22" fill="#DAA21B"/><path d="M50 60h20M62 52l8 8-8 8" stroke="#14233A" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="hint in d4"><svg width="64" height="44" viewBox="0 0 64 44" fill="none" stroke="#5E77A3" stroke-width="2" stroke-linecap="round"><path d="M60 38C40 40 18 30 8 8M8 8l-1 12M8 8l12 3"/></svg><span>psst — hover the letters</span></div>
 </div>
 </section>
 
