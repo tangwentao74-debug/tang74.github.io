@@ -785,7 +785,7 @@ a:hover .zcov img{transform:scale(1.025)}
 .cfd .gl i{display:block;font-style:normal;font-size:11px;letter-spacing:.16em;font-weight:600;color:#C77A00;margin-bottom:8px}
 .cfd .gl p{margin:0;font-size:18px;line-height:1.4;letter-spacing:-.015em;font-weight:500;color:#14233A}
 .cfd .cz{min-height:0;background:#fff;cursor:zoom-in}
-.cfd .cz img{object-fit:contain}.cfd>.col:last-child{gap:14px}
+.cfd .cz img{object-fit:contain}.cfd>.col:last-child{gap:14px}.cfd .col.g2{grid-template-columns:1fr 1fr;align-content:start}.cfd .wide2{grid-column:1/-1}
 /* game gallery */
 .cgal{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:22px;align-items:stretch}
 .cgal .stg2{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(135deg,#4F87E8,#6FB4A0 60%,#8CC85B);aspect-ratio:3/2;box-shadow:0 22px 56px rgba(42,71,111,.2);border:1.5px solid rgba(255,255,255,.9)}
@@ -1007,13 +1007,13 @@ a:hover .zcov img{transform:scale(1.025)}
 
 <div class="vp"><div class="vh"><div class="wl">Wireframes</div><span class="note">swipe, tap a card, or let it play</span></div><div class="rwrap"><div class="rt bl"><figure class="rc on" data-i="0"><img src="assets/coride/wf_store.webp" alt="Browse" loading="lazy"><figcaption class="rcap"><i>01 / 05</i><b>Browse</b><p>Usable without explanation.</p></figcaption></figure><figure class="rc" data-i="1"><img src="assets/coride/wf_detail.webp" alt="Game details" loading="lazy"><figcaption class="rcap"><i>02 / 05</i><b>Game details</b><p>Clear entry points, low friction, easy orientation.</p></figcaption></figure><figure class="rc" data-i="2"><img src="assets/coride/wf_dl.webp" alt="View downloading" loading="lazy"><figcaption class="rcap"><i>03 / 05</i><b>View downloading</b><p>One place to see what is on its way.</p></figcaption></figure><figure class="rc" data-i="3"><img src="assets/coride/wf_my.webp" alt="My Game" loading="lazy"><figcaption class="rcap"><i>04 / 05</i><b>My Game</b><p>Pick a game from what is already installed.</p></figcaption></figure><figure class="rc" data-i="4"><img src="assets/coride/wf_my2.webp" alt="Start and select" loading="lazy"><figcaption class="rcap"><i>05 / 05</i><b>Start and select</b><p>Clear start steps: choose the game, then select seats.</p></figcaption></figure></div><div class="rn"><button type="button" class="rprev" aria-label="Previous">&#8592;</button><div class="dts"><span data-i="0" class="on"></span><span data-i="1"></span><span data-i="2"></span><span data-i="3"></span><span data-i="4"></span></div><button type="button" class="rnext" aria-label="Next">&#8594;</button></div></div></div>
 
-<div class="vp"><div class="vh"><div class="wl">What the first test showed</div><span class="note">the system worked, the game didn’t</span></div>
+<div class="vp"><div class="vh"><div class="wl">What the first version showed</div><span class="note">the system worked, the game didn’t</span></div>
 <div class="cfr stg"><div class="a"><i>FROM</i><h5>A traditional board game</h5><span>Long sessions</span><span>Strategy-heavy</span><span>Rule text to read</span></div><div class="x">&#8594;</div><div class="b"><i>TO</i><h5>Lightweight shared moments</h5><span>Short rounds</span><span>Interruption-tolerant</span><span>Glanceable at a glance</span></div></div>
 <div class="cfd"><div class="col stg">
 <div class="gl"><i>WAITING</i><p>Slow turn resolution stretched the wait for everyone who wasn’t playing.</p></div>
 <div class="gl"><i>READING</i><p>Rule-heavy text clashed with glancing at a screen in a moving car.</p></div>
 <div class="gl"><i>REMEMBERING</i><p>The load of traditional Monopoly came along for the ride, and it was too much.</p></div>
-</div><div class="col"><div class="cz" data-zoom><img src="assets/coride/wf_g1.webp" alt="Early Monopoly Drive board wireframe" loading="lazy"><span>Early wireframe</span></div><div class="cz" data-zoom><img src="assets/coride/wf_g2.webp" alt="Early Monopoly Drive land-purchase wireframe" loading="lazy"><span>Early wireframe</span></div></div></div></div>
+</div><div class="col g2"><div class="cz" data-zoom><img src="assets/coride/wf_g1.webp" alt="Early Monopoly Drive board wireframe" loading="lazy"><span>Wireframe</span></div><div class="cz" data-zoom><img src="assets/coride/wf_g2.webp" alt="Early Monopoly Drive land-purchase wireframe" loading="lazy"><span>Wireframe</span></div><div class="cz wide2" data-zoom><img src="assets/coride/ingame.webp" alt="First version of the Monopoly Drive board in 3D, with a Breakwave Bay discovery prompt" loading="lazy"><span>First version, in 3D</span></div></div></div></div>
 </div></section>
 
 <!-- 04 -->
@@ -1041,7 +1041,7 @@ a:hover .zcov img{transform:scale(1.025)}
 <div class="chud"><img src="assets/coride/ds_hud.webp" alt="Game interface components: a chance-space banner, a score bar, a settings button, boosts and a round counter" loading="lazy"></div></div>
 
 <div class="vp"><div class="vh"><div class="wl">Game hi-fi</div><span class="note">every 3D scene and interactive state prototyped in Spline</span></div>
-<div class="cgl"><div class="gl l"><img src="assets/coride/hifi.webp" alt="A grid of nine 3D board scenes with the Monopoly Drive logo" loading="lazy"><div><b>The world, from above</b>Twelve views of a board that loops through farm, camp and lake scenes, so each turn reads at a glance.</div></div><div class="gl"><img src="assets/coride/ingame.webp" alt="In-game screen approaching a destination, with a hidden-gem card for Breakwave Bay" loading="lazy"><div><b>The board follows the ride</b>Approaching a destination, the game surfaces a prompt before you arrive.</div></div></div></div>
+<div class="cgl"><div class="gl l"><img src="assets/coride/hifi.webp" alt="A grid of nine 3D board scenes with the Monopoly Drive logo" loading="lazy"><div><b>The world, from above</b>Twelve views of a board that loops through farm, camp and lake scenes, so each turn reads at a glance.</div></div><div class="gl"><img src="assets/coride/g_B.webp" alt="The final in-game screen with a Your Turn banner and a Spin button" loading="lazy"><div><b>The same board, in play</b>The final interface sits on top of the 3D world: a clear turn banner, a score bar, and one big action.</div></div></div></div>
 </div></section>
 
 <!-- ROLE -->
