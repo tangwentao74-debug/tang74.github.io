@@ -28,7 +28,7 @@
     for(var i=0;i<n;i++){
       var y=padY+(n>1?i/(n-1):0)*(H-padY*2);
       g+='<g data-i="'+i+'"><circle class="vr-ring" cx="'+X+'" cy="'+y+'" r="12"/><circle class="vr-dot" cx="'+X+'" cy="'+y+'" r="6"/></g>';
-      a+='<a href="#" data-i="'+i+'" style="top:'+y+'px" aria-label="'+names[i]+'"><span>'+names[i]+'</span></a>';
+      a+='<a href="#" data-i="'+i+'" style="top:'+y+'px" aria-label="'+names[i]+'"><span>'+names[i].replace(' ','<br>')+'</span></a>';
     }
     nav.innerHTML='<svg aria-hidden="true"><path class="vr-trk" pathLength="1" d="'+d+'"/><path class="vr-fil" pathLength="1" d="'+d+'"/>'+g+'</svg>'+a;
     fil=nav.querySelector('.vr-fil');dotsG=[].slice.call(nav.querySelectorAll('svg g'));links=[].slice.call(nav.querySelectorAll('a'));
