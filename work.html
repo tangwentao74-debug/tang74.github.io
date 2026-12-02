@@ -210,6 +210,7 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 ::view-transition-new(root){animation-duration:.5s;animation-delay:.15s}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
+.ph img.ms{mix-blend-mode:multiply;filter:brightness(1.1176)}
 </style>
 
 <link rel="stylesheet" href="assets/dd-cover.css">
@@ -249,11 +250,11 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 <div class="h3" style="margin-top:20px">Dotty Desk Beacon</div>
 <div style="margin-top:6px;font-size:17px;line-height:1.45;color:#14233A">A physical focus companion: a desk beacon built and tested as a hardware prototype.</div>
 <div style="margin-top:10px;font-size:14px;color:#5E77A3">Hardware, Prototype, Focus</div></a>
-<a class="wk" href="work.html"><div class="ph"><img src="assets/photo-coride.jpg" alt="Coride Arcade project photo"></div>
+<a class="wk" href="work.html"><div class="ph"><img class="ms" src="assets/photo-coride.jpg" alt="Coride Arcade project photo"></div>
 <div class="h3" style="margin-top:20px">Coride Arcade</div>
 <div style="margin-top:6px;font-size:17px;line-height:1.45;color:#14233A">An in-cabin social game system that turns autonomous rides into shared play.</div>
 <div style="margin-top:10px;font-size:14px;color:#5E77A3">Autonomous rides, Games, Social</div></a>
-<a class="wk" href="work.html"><div class="ph"><img src="assets/photo-insight.jpg" alt="Insight AI project photo"></div>
+<a class="wk" href="work.html"><div class="ph"><img class="ms" src="assets/photo-insight.jpg" alt="Insight AI project photo"></div>
 <div class="h3" style="margin-top:20px">Insight AI</div>
 <div style="margin-top:6px;font-size:17px;line-height:1.45;color:#14233A">An AI-assisted marketing decision system that turns market signals into clear next moves.</div>
 <div style="margin-top:10px;font-size:14px;color:#5E77A3">AI, Marketing, Decisions</div></a>
@@ -263,7 +264,7 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 <div style="max-width:860px;margin:0 auto;padding:0 48px 80px">
 <div class="art k-sleep deep" style="width:100%;aspect-ratio:1536/1024" role="img" aria-label="Line drawing of Wentao napping on a sofa"><img class="base" src="assets/new/sleep_base.png" alt=""><img class="L z z1 n-z1" src="assets/new/sleep_z1.png" alt="" style="left:25.78%;top:31.93%;width:4.23%;height:5.08%"><img class="L z z2 n-z2" src="assets/new/sleep_z2.png" alt="" style="left:28.39%;top:26.27%;width:4.49%;height:6.05%"><img class="L z z3 n-z3" src="assets/new/sleep_z3.png" alt="" style="left:32.75%;top:20.41%;width:4.17%;height:5.66%"></div>
 </div>
-<section id="contact" class="ft" style="border-top:1px solid #14233A;margin:0 48px;padding:56px 0 40px">
+<section id="contact" class="ft" style="border-top:1px solid #14233A;margin:0 max(48px,calc((100% - 1280px)/2));padding:56px 0 40px">
 <div style="display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap;align-items:flex-end">
 <h2 class="h2" style="margin:0;font-size:clamp(56px,7.4vw,112px)">Let’s make something <span class="hl">useful.</span></h2>
 <div style="display:flex;flex-direction:column;gap:10px;font-size:18px;font-weight:500;min-width:260px">

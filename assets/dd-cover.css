@@ -1,5 +1,5 @@
 /* DotDot visionOS-style cover — shared by index, work, dotdot */
-.cv{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:2/1;background:radial-gradient(70% 90% at 62% 40%,#fff 0%,rgba(255,255,255,0) 60%),linear-gradient(135deg,#F4FAFF 0%,#D6EAFB 55%,#BFD9F3 100%);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cv{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:2/1;background:radial-gradient(70% 90% at 62% 40%,#fff 0%,rgba(255,255,255,0) 60%),linear-gradient(135deg,#F4FAFF 0%,#D6EAFB 55%,#BFD9F3 100%);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cv.card{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
 .cv .sg{position:absolute;left:50%;top:50%;width:100%;aspect-ratio:2/1;transform:translate(-50%,-50%)}
 .cv.card .sg{width:142%}
