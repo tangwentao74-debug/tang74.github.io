@@ -1,19 +1,22 @@
-/* Case-study stage rail: the horizontal timeline becomes a vertical line down the left edge */
-.vrail{position:fixed;left:8px;top:50%;z-index:40;height:min(560px,66vh);width:36px;translate:0 -50%;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
+/* Case-study stage rail: a hand-drawn vertical line down the left edge */
+.vrail{position:fixed;left:4px;top:50%;z-index:40;height:min(600px,70vh);width:42px;translate:0 -50%;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
 .vrail.on{opacity:1;visibility:visible;transition:opacity .5s ease}
-.vrail .ln{position:absolute;left:6px;top:0;bottom:0;width:0;border-left:2px solid rgba(42,71,111,.2);transform:scaleY(0);transform-origin:top;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
-.vrail.on .ln{transform:scaleY(1)}
-.vrail .fl{position:absolute;left:6px;top:0;height:0;width:0;border-left:2px solid #2A476F}
-.vrail a{position:absolute;left:0;width:36px;height:96px;margin-top:-48px;display:block;text-decoration:none;pointer-events:auto;-webkit-tap-highlight-color:transparent}
-.vrail a i{position:absolute;left:7px;top:48px;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;border:2px solid #9FB2CC;box-sizing:border-box;scale:.3;opacity:0;transition:scale .5s cubic-bezier(.3,1.5,.5,1),opacity .4s,background .3s,border-color .3s,width .3s,height .3s,margin .3s}
-.vrail.on a i{scale:1;opacity:1}
-.vrail.on a:nth-of-type(2) i{transition-delay:.15s,.15s,0s,0s,0s,0s}.vrail.on a:nth-of-type(3) i{transition-delay:.3s,.3s,0s,0s,0s,0s}.vrail.on a:nth-of-type(4) i{transition-delay:.45s,.45s,0s,0s,0s,0s}
-.vrail a span{position:absolute;left:19px;top:48px;writing-mode:vertical-rl;white-space:nowrap;transform:translateY(-50%) rotate(180deg);font:500 13px/1 Figtree,system-ui,sans-serif;letter-spacing:.04em;color:#8EA3C2;transition:color .3s,font-weight .3s;opacity:0}
-.vrail.on a span{opacity:1;transition:color .3s,opacity .6s .5s}
+.vrail svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.vrail path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.vrail .vr-trk{stroke:rgba(42,71,111,.22);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.4,.1,.2,1)}
+.vrail.on .vr-trk{stroke-dashoffset:0}
+.vrail .vr-fil{stroke:#2A476F;stroke-width:1.9;stroke-dasharray:1;stroke-dashoffset:1}
+.vrail .vr-dot{fill:#fff;stroke:#9FB2CC;stroke-width:1.6;opacity:0;transition:opacity .5s,fill .3s,stroke .3s}
+.vrail.on .vr-dot{opacity:1;transition-delay:.5s,0s,0s}
+.vrail .vr-ring{stroke:#2A476F;stroke-width:1.2;opacity:0;transition:opacity .35s}
+.vrail .done .vr-dot{fill:#2A476F;stroke:#2A476F}
+.vrail .act .vr-dot{fill:#2A476F;stroke:#2A476F}
+.vrail .act .vr-ring{opacity:.4}
+.vrail a{position:absolute;left:0;width:42px;height:110px;margin-top:-55px;display:block;text-decoration:none;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.vrail a span{position:absolute;left:21px;top:55px;writing-mode:vertical-rl;white-space:nowrap;transform:translateY(-50%) rotate(180deg);font:400 17px/1 'Architects Daughter',cursive;color:#8EA3C2;opacity:0;transition:color .3s,opacity .6s}
+.vrail.on a span{opacity:1;transition-delay:0s,.7s}
 .vrail a:hover span{color:#2A476F}
-.vrail a.done i{background:#2A476F;border-color:#2A476F}
 .vrail a.done span{color:#5E77A3}
-.vrail a.act i{width:16px;height:16px;margin:-8px 0 0 -8px;background:#2A476F;border-color:#2A476F;box-shadow:0 0 0 5px rgba(42,71,111,.14)}
-.vrail a.act span{color:#14233A;font-weight:700}
-@media (max-width:900px){.vrail{left:4px;height:60vh}.vrail a span{font-size:11.5px}}
-@media (prefers-reduced-motion:reduce){.vrail,.vrail .ln,.vrail a i,.vrail a span{transition:none!important}}
+.vrail a.act span{color:#14233A}
+@media (max-width:900px){.vrail{left:1px;height:62vh}.vrail a span{font-size:14.5px}}
+@media (prefers-reduced-motion:reduce){.vrail,.vrail *{transition:none!important}}
