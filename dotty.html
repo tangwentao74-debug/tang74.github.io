@@ -634,6 +634,17 @@ a:hover .zcov img{transform:scale(1.025)}
 .bl .rc img{aspect-ratio:1100/684;height:auto;flex:none}
 .bl .rcap{position:static;max-width:none;border-radius:0;background:#fff;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:16px 22px 20px}
 .zrw .im{aspect-ratio:2/1}
+/* sketches, models, prints */
+.zkr{display:flex;gap:10px;width:100%;margin-top:10px}
+.zkr:first-of-type{margin-top:0}
+.zkr figure{position:relative;margin:0;flex:var(--a) 1 0;min-width:0;border-radius:18px;overflow:hidden;background:var(--bg,#4B5478)}
+.zkr figure img{display:block;width:100%;height:100%;aspect-ratio:var(--a);object-fit:cover}
+.zkr figcaption{position:absolute;left:12px;bottom:12px;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:#14233A;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:6px 12px}
+.zkr.dk figure{--bg:#2d2d2f}
+.zkr.dk figure img{object-fit:contain}
+.zkr.lt figure{--bg:#EEF1F4}
+.zv .dg{aspect-ratio:4/3;display:grid;place-items:center;padding:20px}
+.zv .dg img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(42,71,111,.18))}
 /* role */
 .zrole{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .zrole .gl{padding:26px}
@@ -658,11 +669,13 @@ a:hover .zcov img{transform:scale(1.025)}
 .jm.flat+.jd{grid-template-columns:1fr}
 }
 @media (max-width:820px){
+.zkr{flex-direction:column}.zkr figure{flex:none}
+.zrw{grid-template-columns:1fr;padding:10px 10px 16px}.zrw>div:last-child{padding:0 8px}
 .tl .st .s{display:none}.tl .st{width:90px;margin-left:-45px}.jm.flat+.jd{display:none}.zbg .gn{display:none}
 .zhero{aspect-ratio:4/5;border-radius:28px;margin-top:40px}.zhero>img{object-position:62% 50%}
 .zg2{left:16px;right:16px;top:16px;flex-wrap:wrap;border-radius:24px;justify-content:center}
 .zg1{left:16px;bottom:16px}
-.zpd,.zpr{grid-template-columns:1fr}.zrw{grid-template-columns:132px 1fr;gap:12px}
+.zpd,.zpr{grid-template-columns:1fr}
 .zmod{grid-template-columns:80px 1fr}.zctl .it{grid-template-columns:90px 1fr}
 .zst .zh{width:30%;left:64%;top:44%}.aps.zst{aspect-ratio:1/1;order:-1}.zst svg.zp{top:10%}.zmeter .tp{font-size:10px}.zmeter{left:5%;right:5%}
 .zbg{aspect-ratio:1/1}.zc{font-size:12.5px;padding:7px 12px}
@@ -857,16 +870,16 @@ a:hover .zcov img{transform:scale(1.025)}
 <div class="tg">Industrial form · Rhino · 3D printing</div>
 <p class="tx" style="max-width:720px">Dotty lives on a desk, so it has to look like it belongs there. I started from calm objects, then let the hand correct the eye.</p>
 </div></section>
-<section style="padding:0 48px"><div class="wide" style="margin-top:32px"><div class="vp"><div class="vh"><div class="wl">From mood to object</div></div><div class="zpd stg">
-<div class="gl"><i>01 · MOOD BOARD</i><b>Soft, quiet objects</b><p>Pebbles, shells, diffused lamps and stones: things you’d happily keep within reach.</p></div>
-<div class="gl"><i>02 · SKETCHES</i><b>Four constraints</b><p>Low visual weight. A diffused light surface. Buttons within reach. A soft silhouette.</p></div>
-<div class="gl"><i>03 · DIGITAL MODELING</i><b>Three versions</b><p>Each modeled in Rhino and printed to test, not to display.</p></div>
-<div class="gl"><i>04 · FABRICATION</i><b>Print, assemble, press</b><p>Printed on a Bambu Lab printer, PETG first and then PLA, then fitted around the board.</p></div>
-</div></div>
+<section style="padding:0 48px"><div class="wide" style="margin-top:32px"><div class="vp"><div class="vh"><div class="wl">Sketching the silhouette</div><span class="note">soft body, one quiet face for the buttons</span></div>
+<div class="zkr stg"><figure style="--a:1.167"><img src="assets/dotty/sk2.webp" alt="Sketch: a rounded body seen from the front with a rounded button panel" loading="lazy"></figure><figure style="--a:2.17"><img src="assets/dotty/sk1.webp" alt="Sketch: a low oval disc with a grid top and two buttons" loading="lazy"></figure><figure style="--a:1.627"><img src="assets/dotty/sk5.webp" alt="Sketch: an oval body with a raised band and one pill-shaped button" loading="lazy"></figure></div>
+<div class="zkr stg"><figure style="--a:2.159"><img src="assets/dotty/sk3.webp" alt="Sketch: an ellipse with a panel carrying two pill buttons" loading="lazy"></figure><figure style="--a:3.573"><img src="assets/dotty/sk4.webp" alt="Sketch: a long side profile with two round buttons" loading="lazy"></figure></div></div>
+<div class="vp"><div class="vh"><div class="wl">Modeled in Rhino</div><span class="note">checked from four sides before anything was printed</span></div>
+<div class="zkr dk stg"><figure style="--a:1.93"><img src="assets/dotty/rh1.webp" alt="Rhino viewports: top, perspective, front and right views of the Dotty shell" loading="lazy"><figcaption>Four views</figcaption></figure><figure style="--a:1.49"><img src="assets/dotty/rh2.webp" alt="Rhino viewports of a second pass at the Dotty shell" loading="lazy"><figcaption>A second pass</figcaption></figure></div>
+<div class="zkr dk stg"><figure style="--a:2.1"><img src="assets/dotty/rd.webp" alt="Shaded 3D model of Dotty with two buttons and a USB-C port" loading="lazy"><figcaption>Buttons and USB-C port</figcaption></figure><figure style="--a:3.05"><img src="assets/dotty/rhc.webp" alt="Underside of the Dotty model with feet and side vents" loading="lazy"><figcaption>Feet and vents</figcaption></figure></div></div>
 <div class="vp"><div class="vh"><div class="wl">What each print taught me</div><span class="note">the button was the hard part</span></div><div class="zv stg">
-<div class="gl"><div class="dg"><svg viewBox="0 0 320 150" role="img" aria-label="Button profile, version 1"><path d="M20 128 L300 128" stroke="#C9D6E8" stroke-width="3" stroke-linecap="round"/><path d="M30 128 C30 80 80 50 150 50 L230 50 C262 50 290 70 290 128Z" fill="#fff" stroke="#9FB2CC" stroke-width="3"/><path d="M232 70 q8 12 0 24" fill="none" stroke="#C9433F" stroke-width="4" stroke-linecap="round"/><path d="M226 66 l16 4 M226 98 l16 -4" stroke="#9FB2CC" stroke-width="3"/><path d="M292 40 L248 76" stroke="#5E77A3" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M252 62 l-6 16 16 -6z" fill="#5E77A3"/><text x="160" y="28" text-anchor="middle" font-size="13" fill="#5E77A3" font-family="Figtree,sans-serif" font-weight="600" letter-spacing="1.6">SMALL · CONCAVE</text></svg></div><div class="tx3"><div class="vn"><em>V1</em>PETG</div><h5>Rough, and too small to press</h5><p>The coarse finish made it feel unfinished, and the <b>undersized buttons</b> were imprecise to find and press.</p></div></div>
-<div class="gl"><div class="dg"><svg viewBox="0 0 320 150" role="img" aria-label="Button profile, version 2"><path d="M20 128 L300 128" stroke="#C9D6E8" stroke-width="3" stroke-linecap="round"/><path d="M30 128 C30 80 80 50 150 50 L230 50 C262 50 290 70 290 128Z" fill="#fff" stroke="#9FB2CC" stroke-width="3"/><rect x="244" y="62" width="14" height="44" rx="7" fill="#EEF6FF" stroke="#9FB2CC" stroke-width="3"/><path d="M292 40 L262 74" stroke="#5E77A3" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M296 84 L264 84" stroke="#C9433F" stroke-width="3" stroke-linecap="round"/><path d="M270 78 l-8 6 8 6" fill="none" stroke="#C9433F" stroke-width="3" stroke-linecap="round"/><text x="160" y="28" text-anchor="middle" font-size="13" fill="#5E77A3" font-family="Figtree,sans-serif" font-weight="600" letter-spacing="1.6">LARGER · VERTICAL</text></svg></div><div class="tx3"><div class="vn"><em>V2</em>PLA</div><h5>Smoother, still awkward</h5><p>PLA <b>improved the surface</b> and the buttons grew, but the vertical face made pressing feel unnatural.</p></div></div>
-<div class="gl fin"><div class="dg"><svg viewBox="0 0 320 150" role="img" aria-label="Button profile, version 3"><path d="M20 128 L300 128" stroke="#C9D6E8" stroke-width="3" stroke-linecap="round"/><path d="M30 128 C30 80 80 50 150 50 L230 50 C262 50 290 70 290 128Z" fill="#fff" stroke="#9FB2CC" stroke-width="3"/><path d="M226 60 q22 -8 30 8 q8 20 -2 40 q-16 4 -32 -2z" fill="#EEF6FF" stroke="#2A476F" stroke-width="3"/><path d="M292 34 L256 70" stroke="#2A476F" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M262 56 l-6 16 16 -6z" fill="#2A476F"/><text x="160" y="28" text-anchor="middle" font-size="13" fill="#2A476F" font-family="Figtree,sans-serif" font-weight="600" letter-spacing="1.6">TILTED · CONVEX</text></svg></div><div class="tx3"><div class="vn"><em>V3</em>FINAL</div><h5>Designed for touch</h5><p>The button surface was <b>tilted and redesigned from concave to convex</b>, so it reads clearly under a finger and presses comfortably.</p></div></div>
+<div class="gl"><div class="dg"><img src="assets/dotty/p1.webp" alt="The first print in PETG, coarse and with rough button openings" loading="lazy"></div><div class="tx3"><div class="vn"><em>V1</em>PETG</div><h5>Rough, and too small to press</h5><p>The coarse finish made it feel unfinished, and the <b>undersized buttons</b> were imprecise to find and press.</p></div></div>
+<div class="gl"><div class="dg"><img src="assets/dotty/p2.webp" alt="The second print in white PLA with two slots on a vertical face" loading="lazy"></div><div class="tx3"><div class="vn"><em>V2</em>PLA</div><h5>Smoother, still awkward</h5><p>PLA <b>improved the surface</b> and the buttons grew, but the vertical face made pressing feel unnatural.</p></div></div>
+<div class="gl fin"><div class="dg"><img src="assets/dotty/p3.webp" alt="The final print with two raised, tilted pill buttons" loading="lazy"></div><div class="tx3"><div class="vn"><em>V3</em>FINAL</div><h5>Designed for touch</h5><p>The button surface was <b>tilted and redesigned from concave to convex</b>, so it reads clearly under a finger and presses comfortably.</p></div></div>
 </div></div></div></section>
 
 <!-- 06 -->
@@ -875,13 +888,15 @@ a:hover .zcov img{transform:scale(1.025)}
 <h3 class="ttl" style="max-width:760px">One quiet object, five states.</h3>
 <div class="tg">Final product · Light, sound and touch</div>
 </div></section>
-<section style="padding:0 48px"><div class="wide" style="margin-top:32px"><div class="vp"><div class="zfp stg"><div class="ph3"><img src="assets/dotty/cover.webp" alt="The Dotty Desk Beacon on a student’s desk beside open books" loading="lazy"></div><div class="zst5">
-<div class="gl zrw"><div class="im"><img src="assets/dotty/st_start.webp" alt="Dotty off, a finger about to press the button" loading="lazy"></div><div><b>Start</b><p>Dotty remains off until a study session begins.</p></div></div>
-<div class="gl zrw s1"><div class="im"><img src="assets/dotty/st_light.webp" alt="Dotty glowing soft yellow" loading="lazy" style="object-position:50% 40%"></div><div><b>Light distraction</b><p>The light subtly shifts to signal minor distraction. Press to acknowledge. Focus continues.</p></div></div>
-<div class="gl zrw s2"><div class="im"><img src="assets/dotty/st_heavy.webp" alt="Dotty glowing soft red with a sound icon" loading="lazy"></div><div><b>Heavy distraction</b><p>A red light with a brief sound invites you to refocus.</p></div></div>
-<div class="gl zrw s3"><div class="im"><img src="assets/dotty/st_break.webp" alt="Dotty glowing green" loading="lazy"></div><div><b>Break</b><p>A green light suggests it’s time to rest.</p></div></div>
+<section style="padding:0 48px"><div class="wide" style="margin-top:32px"><div class="vp"><div class="zfp stg"><div class="ph3"><img src="assets/dotty/f_table.webp" alt="The Dotty Desk Beacon resting on a white desk edge" loading="lazy"></div><div class="zst5">
+<div class="gl zrw"><div class="im"><img src="assets/dotty/s_hand.webp" alt="Dotty off, a finger about to press the button" loading="lazy" style="object-position:62% 50%"></div><div><b>Start</b><p>Dotty remains off until a study session begins.</p></div></div>
+<div class="gl zrw s1"><div class="im"><img src="assets/dotty/s_warm.webp" alt="Dotty glowing soft yellow" loading="lazy" style="object-position:44% 50%"></div><div><b>Light distraction</b><p>The light subtly shifts to signal minor distraction. Press to acknowledge. Focus continues.</p></div></div>
+<div class="gl zrw s2"><div class="im"><img src="assets/dotty/s_pink.webp" alt="Dotty glowing soft red-pink" loading="lazy" style="object-position:44% 50%"></div><div><b>Heavy distraction</b><p>A red light with a brief sound invites you to refocus.</p></div></div>
+<div class="gl zrw s3"><div class="im"><img src="assets/dotty/s_green.webp" alt="Dotty glowing green" loading="lazy" style="object-position:44% 50%"></div><div><b>Break</b><p>A green light suggests it’s time to rest.</p></div></div>
 <div class="gl zrw"><div class="im"><img src="assets/dotty/st_end.webp" alt="Dotty unlit, a finger pressing the button to end" loading="lazy"></div><div><b>End</b><p>Dotty returns to a neutral, unlit state.</p></div></div>
-</div></div></div></div></section>
+</div></div></div>
+<div class="vp"><div class="vh"><div class="wl">Up close</div><span class="note">a soft body, two buttons, one port</span></div>
+<div class="zkr lt stg"><figure style="--a:0.76"><img src="assets/dotty/f_float.webp" alt="Dotty floating against a white studio background" loading="lazy"></figure><figure style="--a:0.72"><img src="assets/dotty/f_close.webp" alt="Close-up of Dotty’s buttons, vents and USB-C port" loading="lazy"></figure><figure style="--a:1.82"><img src="assets/dotty/f_front.webp" alt="Front view of Dotty with two buttons above a USB-C port" loading="lazy" style="object-fit:contain"></figure></div></div></div></section>
 
 <!-- ROLE -->
 <section style="padding:150px 48px 0"><div class="cs">
