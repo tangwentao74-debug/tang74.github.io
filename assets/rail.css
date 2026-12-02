@@ -1,19 +1,19 @@
 /* Case-study stage rail: the horizontal timeline becomes a vertical line down the left edge */
-.vrail{position:fixed;left:14px;top:50%;z-index:40;height:min(300px,56vh);width:30px;translate:0 -50%;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
+.vrail{position:fixed;left:8px;top:50%;z-index:40;height:min(560px,66vh);width:36px;translate:0 -50%;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
 .vrail.on{opacity:1;visibility:visible;transition:opacity .5s ease}
-.vrail .ln{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(42,71,111,.18);border-radius:2px;transform:scaleY(0);transform-origin:top;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.vrail .ln{position:absolute;left:6px;top:0;bottom:0;width:0;border-left:2px solid rgba(42,71,111,.2);transform:scaleY(0);transform-origin:top;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 .vrail.on .ln{transform:scaleY(1)}
-.vrail .fl{position:absolute;left:50%;top:0;width:2px;margin-left:-1px;height:0;background:#2A476F;border-radius:2px}
-.vrail a{position:absolute;left:0;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;border-radius:50%;background:#fff;border:2px solid #C9D6E8;color:#5E77A3;font:600 11px/1 Figtree,system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;pointer-events:auto;scale:.4;opacity:0;transition:scale .5s cubic-bezier(.3,1.4,.5,1),opacity .4s,background .3s,border-color .3s,color .3s}
-.vrail.on a{scale:1;opacity:1}
-.vrail.on a:nth-of-type(2){transition-delay:.12s,.12s,0s,0s,0s}.vrail.on a:nth-of-type(3){transition-delay:.24s,.24s,0s,0s,0s}.vrail.on a:nth-of-type(4){transition-delay:.36s,.36s,0s,0s,0s}
-.vrail a.done{border-color:#2A476F;color:#2A476F}
-.vrail a.act{background:#2A476F;border-color:#2A476F;color:#fff;box-shadow:0 6px 18px rgba(42,71,111,.28)}
-.vrail a span{position:absolute;left:40px;top:50%;translate:-6px -50%;white-space:nowrap;font-size:13px;font-weight:600;color:#14233A;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.95);border-radius:999px;padding:6px 12px;box-shadow:0 8px 24px rgba(20,35,58,.12);opacity:0;pointer-events:none;transition:opacity .2s,translate .2s}
-.vrail a:hover span,.vrail a:focus-visible span{opacity:1;translate:0 -50%}
-@media (max-width:900px){
-.vrail{left:5px;width:14px}
-.vrail a{width:14px;height:14px;margin-top:-7px;font-size:0;border-width:2px}
-.vrail a span{display:none}
-}
-@media (prefers-reduced-motion:reduce){.vrail,.vrail .ln,.vrail a{transition:none!important}}
+.vrail .fl{position:absolute;left:6px;top:0;height:0;width:0;border-left:2px solid #2A476F}
+.vrail a{position:absolute;left:0;width:36px;height:96px;margin-top:-48px;display:block;text-decoration:none;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.vrail a i{position:absolute;left:7px;top:48px;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;border:2px solid #9FB2CC;box-sizing:border-box;scale:.3;opacity:0;transition:scale .5s cubic-bezier(.3,1.5,.5,1),opacity .4s,background .3s,border-color .3s,width .3s,height .3s,margin .3s}
+.vrail.on a i{scale:1;opacity:1}
+.vrail.on a:nth-of-type(2) i{transition-delay:.15s,.15s,0s,0s,0s,0s}.vrail.on a:nth-of-type(3) i{transition-delay:.3s,.3s,0s,0s,0s,0s}.vrail.on a:nth-of-type(4) i{transition-delay:.45s,.45s,0s,0s,0s,0s}
+.vrail a span{position:absolute;left:19px;top:48px;writing-mode:vertical-rl;white-space:nowrap;transform:translateY(-50%) rotate(180deg);font:500 13px/1 Figtree,system-ui,sans-serif;letter-spacing:.04em;color:#8EA3C2;transition:color .3s,font-weight .3s;opacity:0}
+.vrail.on a span{opacity:1;transition:color .3s,opacity .6s .5s}
+.vrail a:hover span{color:#2A476F}
+.vrail a.done i{background:#2A476F;border-color:#2A476F}
+.vrail a.done span{color:#5E77A3}
+.vrail a.act i{width:16px;height:16px;margin:-8px 0 0 -8px;background:#2A476F;border-color:#2A476F;box-shadow:0 0 0 5px rgba(42,71,111,.14)}
+.vrail a.act span{color:#14233A;font-weight:700}
+@media (max-width:900px){.vrail{left:4px;height:60vh}.vrail a span{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){.vrail,.vrail .ln,.vrail a i,.vrail a span{transition:none!important}}

@@ -15,7 +15,8 @@
   st.forEach(function(s,i){
     var t=(s.querySelector('.t')||{}).textContent||'';
     var pct=st.length>1?i/(st.length-1)*100:0;
-    h+='<a href="#" data-i="'+i+'" style="top:'+pct+'%" aria-label="'+t+'">'+('0'+(i+1)).slice(-2)+'<span>'+t+'</span></a>';
+    t=t.split(' · ')[0];
+    h+='<a href="#" data-i="'+i+'" style="top:'+pct+'%" aria-label="'+t+'"><i></i><span>'+t+'</span></a>';
   });
   nav.innerHTML=h;document.body.appendChild(nav);
   var dots=[].slice.call(nav.querySelectorAll('a')),fl=nav.querySelector('.fl');
