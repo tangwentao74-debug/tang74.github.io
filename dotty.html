@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dotty Desk Beacon — Wentao Tang</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:inherit;text-decoration:none}
+.note{font-family:'Architects Daughter',cursive}
+.disp{font-weight:600;letter-spacing:-.06em;line-height:.88;font-size:clamp(96px,14vw,210px)}
+.h2{font-weight:600;letter-spacing:-.05em;line-height:.95;font-size:clamp(56px,7vw,104px)}
+.h3{font-weight:600;letter-spacing:-.03em;line-height:1.1;font-size:26px}
+.lead{font-weight:500;letter-spacing:-.015em;line-height:1.4;font-size:24px}
+.body{font-size:18px;line-height:1.6}
+.hl{box-shadow:inset 0 -.3em 0 #DAA21B}
+/* ---------- hand-drawn menu: one shape that grows from button to panel ---------- */
+:root{--morph:cubic-bezier(.7,0,.2,1)}
+.logo{position:absolute;top:14px;left:16px;padding:16px 16px;font-size:16px;font-weight:600;z-index:30}
+.mn{position:absolute;top:20px;right:32px;z-index:20;outline:none;color:#14233A;width:126px;height:46px;transition:width .8s var(--morph),height .8s var(--morph)}
+.mn:hover,.mn:focus-within{width:330px;height:478px}
+.ln{position:absolute;inset:0;background:#fff;border:2.5px solid #14233A;box-sizing:border-box;border-radius:24px 22px 26px 20px / 21px 26px 20px 24px;box-shadow:3px 4px 0 #2A476F;filter:url(#boil2);transition:border-radius .8s var(--morph),box-shadow .8s var(--morph)}
+.mn:hover .ln,.mn:focus-within .ln{border-radius:34px 28px 36px 26px / 28px 36px 26px 34px;box-shadow:7px 8px 0 #2A476F}
+.mb{position:absolute;left:0;top:0;width:100%;height:46px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:600;cursor:pointer;transition:opacity .25s ease .1s}
+.mb i{width:18px;height:11px;border-top:2px solid #14233A;border-bottom:2px solid #14233A;position:relative;border-radius:2px}
+.mb i:after{content:'';position:absolute;left:1px;right:-2px;top:3px;border-top:2px solid #14233A;border-radius:2px}
+.mb .note{display:none}
+.mn:hover .mb,.mn:focus-within .mb{opacity:0;transition:opacity .15s ease;pointer-events:none}
+.in2{position:absolute;left:0;top:0;width:330px;box-sizing:border-box;padding:22px 33px 30px 26px;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s}
+.mn:hover .in2,.mn:focus-within .in2{opacity:1;visibility:visible;transition:opacity .45s ease .35s,visibility 0s .35s}
+.in2 .pt,.in2 .mi,.in2 .pf2{opacity:0;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease}
+.mn:hover .in2 .pt,.mn:hover .in2 .mi,.mn:hover .in2 .pf2,.mn:focus-within .in2 .pt,.mn:focus-within .in2 .mi,.mn:focus-within .in2 .pf2{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.mn:hover .in2 .pt,.mn:focus-within .in2 .pt{transition-delay:.35s}
+.mn:hover .in2 .mi:nth-of-type(1),.mn:focus-within .in2 .mi:nth-of-type(1){transition-delay:.42s}
+.mn:hover .in2 .mi:nth-of-type(2),.mn:focus-within .in2 .mi:nth-of-type(2){transition-delay:.48s}
+.mn:hover .in2 .mi:nth-of-type(3),.mn:focus-within .in2 .mi:nth-of-type(3){transition-delay:.54s}
+.mn:hover .in2 .mi:nth-of-type(4),.mn:focus-within .in2 .mi:nth-of-type(4){transition-delay:.6s}
+.mn:hover .in2 .pf2,.mn:focus-within .in2 .pf2{transition-delay:.68s}
+.pt{font-size:16px;color:#5E77A3;margin-bottom:6px}
+.mi{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1.5px dashed #C9D6E8;color:#14233A}
+.mn1{width:30px;font-size:16px;color:#5E77A3}
+.mn2{flex:0 1 auto;font-size:30px;font-weight:600;letter-spacing:-.04em;line-height:1;padding-bottom:3px;background:linear-gradient(#DAA21B,#DAA21B) 0 100%/0 3px no-repeat;transition:background-size .6s var(--ease)}
+.mi:hover .mn2,.mi.on .mn2{background-size:100% 3px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 4px;box-sizing:border-box;font-size:15px;font-weight:600;border:2px solid #14233A;border-radius:55% 45% 52% 48% / 48% 54% 46% 52%;background:#fff;transition:background .5s var(--ease)}
+.mi .chip{margin-left:auto;visibility:hidden}
+.mi:hover .chip,.mi.on .chip{visibility:visible;background:#E0F1FF}
+.pf2{border-top:1.5px dashed #C9D6E8;padding-top:16px;display:flex;flex-direction:column;gap:12px}
+.mailc{font-size:14px;font-weight:500;box-shadow:inset 0 -1px 0 #14233A;align-self:flex-start}
+.soc{display:flex;gap:10px}
+.soc .chip:hover{background:#DAA21B}
+.cp{font-size:13px;color:#5E77A3}
+@media (prefers-reduced-motion:reduce){.mn,.ln,.in2,.in2 *{transition:none!important}}
+
+/* ---------- illustrations: quiet idle, distinct hover ---------- */
+:root{--ease:cubic-bezier(.22,.61,.36,1)}
+.art{position:relative;cursor:default}
+.art img{position:absolute;display:block;-webkit-user-drag:none;user-select:none}
+.art .base{inset:0;width:100%;height:100%;transform-origin:50% 100%;animation:breathe 4.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1,1) rotate(-.5deg)}50%{transform:scale(1.01,1.026) rotate(.5deg)}}
+.L{will-change:transform,opacity}
+.L.sway{transform-origin:50% 0;animation:swayL 4.2s ease-in-out infinite}
+@keyframes swayL{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.L.blink{transform-origin:50% 50%;animation:sparkL 3s ease-in-out infinite}
+@keyframes sparkL{0%,60%,100%{opacity:1}74%,86%{opacity:.15}}
+.L.heart{transform-origin:50% 100%;opacity:0;animation:heartL 3.6s var(--ease) infinite}
+@keyframes heartL{0%{opacity:0;transform:translateY(8px)}18%{opacity:1}45%,100%{opacity:0;transform:translateY(-40px)}}
+.L.float{animation:floatL 4.6s ease-in-out infinite}
+.L.float.b{animation-delay:-1.5s}.L.float.c{animation-delay:-3s}
+@keyframes floatL{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.L.z{transform-origin:0 100%;animation:zL 4.8s var(--ease) infinite}
+.L.z2{animation-delay:-1.6s}.L.z3{animation-delay:-3.2s}
+@keyframes zL{0%{opacity:0;transform:translate(0,8px)}25%{opacity:1}70%,100%{opacity:0;transform:translate(18px,-34px)}}
+.L.pulse{transform-origin:50% 50%;animation:pulseL 4s ease-in-out infinite}
+@keyframes pulseL{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.L.hand{animation:handL 4.2s var(--ease) infinite}
+@keyframes handL{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(-12deg)}72%{transform:rotate(5deg)}84%{transform:rotate(-8deg)}92%{transform:rotate(2deg)}}
+.L.brush{animation:brushL 3.6s ease-in-out infinite}
+@keyframes brushL{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+.art .base.tilt{transform-origin:50% 100%;animation:tiltL 6s ease-in-out infinite}
+@keyframes tiltL{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}
+
+/* hover: each character answers differently */
+/* wave -- leans in and waves properly */
+.k-wave:hover .base{animation:waveLean 2.4s ease-in-out infinite}
+@keyframes waveLean{0%,100%{transform:rotate(0)}50%{transform:rotate(-.9deg)}}
+.k-wave:hover .L.hand{animation:waveHi 1.5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes waveHi{0%,100%{transform:rotate(2deg)}30%{transform:rotate(-14deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-8deg)}}
+.k-wave:hover .L.blink{animation-duration:1.4s}
+/* charts -- the pieces drift apart, like a layout being arranged */
+.k-charts .L{transition:transform 1s var(--ease)}
+.k-charts:hover .L.float{animation-play-state:paused}
+.k-charts:hover .n-bar{transform:translate(-14px,-10px)}
+.k-charts:hover .n-line{transform:translate(12px,-12px)}
+.k-charts:hover .n-doc{transform:translate(10px,10px)}
+.k-charts:hover .n-pie{transform:translate(-12px,12px) rotate(8deg)}
+.k-charts:hover .n-numl{transform:translate(-18px,0)}
+.k-charts:hover .n-numr{transform:translate(18px,-4px)}
+/* cat -- hearts rise, a small nod */
+.k-cat:hover .L.heart{animation:heartHi 2.6s var(--ease) infinite}
+@keyframes heartHi{0%{opacity:0;transform:translateY(8px) scale(.96)}25%{opacity:1}100%{opacity:0;transform:translateY(-34px) scale(1.06)}}
+.k-cat:hover .base{animation:nod 2.6s ease-in-out infinite}
+@keyframes nod{0%,100%{transform:scale(1)}50%{transform:scale(1.004,.992)}}
+/* easel -- the brush paints, the sun warms */
+.k-easel:hover .L.brush{animation:paint 1.8s ease-in-out infinite}
+@keyframes paint{0%,100%{transform:rotate(-4deg) translate(-3px,2px)}50%{transform:rotate(5deg) translate(4px,-3px)}}
+.k-easel:hover .L.pulse{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.1) rotate(8deg)}}
+/* sleep -- deeper breath, the Zs drift up faster */
+.k-sleep:hover .base{animation:deep 3.6s ease-in-out infinite}
+@keyframes deep{0%,100%{transform:scale(1)}50%{transform:scale(1.004,1.014)}}
+.k-sleep:hover .L.z{animation-duration:3.4s}
+/* typing -- keys busy, notes flutter */
+.k-typing:hover .L.sway{animation:flutter 1.6s ease-in-out infinite}
+@keyframes flutter{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.2deg)}}
+.k-typing:hover .base{animation:type 1.1s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes type{0%,100%{transform:translateY(0)}50%{transform:translateY(1.5px)}}
+.k-typing:hover .L.blink{animation-duration:1.2s}
+/* head -- turns to look at you */
+.k-head .base{transition:transform .9s var(--ease)}
+.k-head:hover .base{animation:none;transform:rotate(-3deg) translateY(-6px)}
+
+/* ---------- motion for the page: slow, editorial ---------- */
+.in{opacity:0;animation:inUp 1.3s var(--ease) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.3s}.d3{animation-delay:.1s}.d4{animation-delay:.5s}
+@keyframes inUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){
+.rv{animation:rvIn linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+@keyframes rvIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+}
+a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
+.pj{display:block}
+.pj .ph,.wk .ph{position:relative;aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:#E0F1FF}
+.pj .ph img,.wk .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.22,.61,.36,1)}
+.pj:hover .ph img,.wk:hover .ph img{transform:scale(1.025)}
+.scroller{display:flex;gap:24px;overflow-x:auto;padding:0 48px 24px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#14233A transparent}
+.scroller .pj{flex:0 0 min(680px,78vw);scroll-snap-align:start}
+.pf{position:relative;width:300px;height:380px;border-radius:36px;background:#DAA21B;overflow:hidden}
+.pf img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s ease}
+.pf .b{opacity:0;background:#E0F1FF}
+.pf:hover .b{opacity:1}
+.pf:hover .a{opacity:0}
+.ft a.u{box-shadow:inset 0 -.12em 0 #14233A}
+@media (prefers-reduced-motion:reduce){.art .base,.L,.in,.rv{animation:none!important;opacity:1!important}.L.heart{opacity:0!important}}
+.mg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.mg .ph{position:relative;overflow:hidden;border-radius:28px;background:#E0F1FF}
+.mg .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.22,.61,.36,1)}
+.mg .ph:hover img{transform:scale(1.025)}
+.mg .no{font-weight:600;letter-spacing:-.06em;line-height:.85;font-size:clamp(72px,9vw,140px);color:#2A476F}
+.mg .nm{font-weight:600;letter-spacing:-.04em;line-height:1;font-size:clamp(32px,3.4vw,48px);margin-top:14px}
+
+/* ---------- scroll: plain, calm reveal (fade up once into view) ---------- */
+@supports (animation-timeline:view()){
+.mg .ph,.mg>div:not(.ph),.wk,.rd,.h2.rv,.lead.rv,.pj{animation:rvIn linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+.art{animation:rvIn linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+.ab .art{animation:none}
+.hp3{animation:inUp 1.2s var(--ease) .1s both}
+.hp4{animation:inUp 1.2s var(--ease) .5s both}
+.hp3 .art{animation:none}
+}
+@media (prefers-reduced-motion:reduce){.art,.ph,.mg>div,.wk,.rd,.h2,.lead,.hp3,.hp4{animation:none!important;opacity:1!important}}
+
+/* ---------- name entrance: letters rise out of a mask, then spring on hover ---------- */
+.chw{display:inline-block;overflow:hidden;padding:.14em .08em .3em;margin:-.14em -.08em -.3em}
+.ch{display:inline-block;transition:translate .55s cubic-bezier(.34,1.56,.64,1),rotate .55s cubic-bezier(.34,1.56,.64,1),color .4s ease}
+
+
+/* ---------- progressive blur fixed to the bottom of the viewport ---------- */
+.vfade{position:fixed;left:0;right:0;bottom:0;height:170px;z-index:15;pointer-events:none}
+.vfade i{position:absolute;inset:0}
+.vfade i:nth-child(1){backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 40%);mask-image:linear-gradient(to bottom,transparent 0%,#000 40%)}
+.vfade i:nth-child(2){backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(to bottom,transparent 30%,#000 70%);mask-image:linear-gradient(to bottom,transparent 30%,#000 70%)}
+.vfade i:nth-child(3){backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(to bottom,transparent 55%,#000 90%);mask-image:linear-gradient(to bottom,transparent 55%,#000 90%)}
+.vfade i:nth-child(4){display:none}
+.vfade i:nth-child(5){background:linear-gradient(to bottom,rgba(255,255,255,0) 20%,rgba(255,255,255,.4) 65%,rgba(255,255,255,.8) 100%)}
+@supports (animation-timeline:scroll()){
+.vfade{animation:vfOut linear both;animation-timeline:scroll(root block);animation-range:calc(100% - 200px) 100%}
+@keyframes vfOut{from{opacity:1}to{opacity:0}}
+}
+
+/* ---------- one button style for the whole site (same as Menu) ---------- */
+.big{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;font-size:15px;font-weight:600;color:#14233A;background:#fff;border:2px solid #14233A;border-radius:28px 24px 30px 22px / 24px 30px 22px 28px;box-shadow:3px 4px 0 #2A476F;transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .5s var(--ease)}
+.big:hover{transform:translate(2px,2px);box-shadow:1px 2px 0 #2A476F;background:#E0F1FF}
+.big span{transition:transform .5s var(--ease)}
+.big:hover span{transform:translateX(3px)}
+
+/* hit layer: letters respond even where the character sits in front */
+.hw{display:inline-block;pointer-events:auto;cursor:default;padding:.1em 0 .2em;margin:-.1em 0 -.2em}
+.hit-block{pointer-events:none}
+.hero:has(.hw:hover .hc[style*="--i:0"]) .ch[style*="--i:0"]{translate:0 -.05em;rotate:-4deg;color:#DAA21B}
+.hero:has(.hw:hover .hc[style*="--i:1"]) .ch[style*="--i:1"]{translate:0 -.05em;rotate:-4deg;color:#DAA21B}
+.hero:has(.hw:hover .hc[style*="--i:2"]) .ch[style*="--i:2"]{translate:0 -.05em;rotate:-4deg;color:#DAA21B}
+.hero:has(.hw:hover .hc[style*="--i:3"]) .ch[style*="--i:3"]{translate:0 -.05em;rotate:-4deg;color:#DAA21B}
+.hero:has(.hw:hover .hc[style*="--i:4"]) .ch[style*="--i:4"]{translate:0 -.05em;rotate:-4deg;color:#DAA21B}
+.hero:has(.hw:hover .hc[style*="--i:5"]) .ch[style*="--i:5"]{translate:0 -.05em;rotate:-4deg;color:#DAA21B}
+.hero:has(.hw:hover .hc[style*="--i:6"]) .ch[style*="--i:6"]{translate:0 -.05em;rotate:-4deg;color:#DAA21B}
+.hero:has(.hw:hover .hc[style*="--i:7"]) .ch[style*="--i:7"]{translate:0 -.05em;rotate:-4deg;color:#DAA21B}
+.hero:has(.hw:hover .hc[style*="--i:8"]) .ch[style*="--i:8"]{translate:0 -.05em;rotate:-4deg;color:#DAA21B}
+.hero:has(.hw:hover .hc[style*="--i:9"]) .ch[style*="--i:9"]{translate:0 -.05em;rotate:-4deg;color:#DAA21B}
+
+/* magic-move between pages (cross-document view transition) */
+@view-transition{navigation:auto}
+.pgc{view-transition-name:pgcover;animation:none!important;opacity:1!important}
+::view-transition-group(pgcover){animation-duration:.85s;animation-timing-function:cubic-bezier(.7,0,.2,1)}
+::view-transition-old(pgcover),::view-transition-new(pgcover){height:100%;animation-duration:.85s}
+::view-transition-old(root){animation-duration:.3s}
+::view-transition-new(root){animation-duration:.5s;animation-delay:.15s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+.cs{max-width:1280px;margin:0 auto}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.sk{background:#E0F1FF;border-radius:28px}
+.meta .k{font-size:11px;letter-spacing:.14em;font-weight:600;color:#5E77A3;margin-bottom:6px}
+.meta .v{font-size:16px;line-height:1.5;color:#14233A;margin-bottom:24px}
+.meta .v.pl{color:#5E77A3}
+.no2{font-weight:600;letter-spacing:-.06em;line-height:.85;font-size:clamp(72px,9vw,140px);color:#2A476F}
+.no2.todo,.ttl.todo,.tg.todo{color:#5E77A3}
+.ttl{font-weight:600;letter-spacing:-.035em;line-height:1.1;font-size:clamp(26px,2.6vw,36px);margin:22px 0 0;color:#14233A}
+.tg{font-size:15px;font-weight:500;color:#5E77A3;margin:16px 0 28px;line-height:1.6}
+.row{border-top:1px solid #C9D6E8;padding:20px 0 6px}
+.lb{font-size:11px;letter-spacing:.14em;font-weight:600;color:#5E77A3;margin-bottom:8px}
+.tx{font-size:17px;line-height:1.7;color:#14233A;margin:0 0 14px}
+.tx b{font-weight:600;color:#2A476F}
+.tx.pl{color:#5E77A3}
+.call{margin-top:26px}
+.call .note{font-size:18px;color:#5E77A3;box-shadow:inset 0 -.35em 0 #DAA21B66;display:inline-block;line-height:1.2}
+.call p{margin:10px 0 0;font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.35;color:#14233A}
+.call p.pl{color:#5E77A3}
+.tl{position:relative;height:190px;margin-top:60px}
+.tl .line{position:absolute;left:0;right:0;top:42px;border-top:2px solid #2A476F}
+.tl .dot{position:absolute;top:36px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#2A476F}
+.tl .end{position:absolute;top:39px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#2A476F}
+.tl .st{position:absolute;top:82px;width:280px;margin-left:-140px;text-align:center}
+.tl .st .n{font-size:40px;font-weight:600;letter-spacing:-.05em;color:#2A476F;line-height:1}
+.tl .st .t{font-size:17px;font-weight:600;margin-top:10px;color:#14233A}
+.tl .st .s{font-size:13px;color:#5E77A3;margin-top:6px}
+.tl .cap{position:absolute;top:8px;font-size:13px;color:#5E77A3}
+.nx{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.nx .it{padding:22px 0;border-top:1px solid #C9D6E8;font-size:30px;font-weight:600;letter-spacing:-.04em;color:#2A476F}
+.ch{display:grid;gap:48px;align-items:start}
+.ch-a{grid-template-columns:minmax(0,520fr) minmax(0,632fr)}
+.ch-b{grid-template-columns:minmax(0,632fr) minmax(0,520fr)}
+.tiles{display:grid;gap:16px;width:100%}
+.tiles .sk{height:100%;min-height:0}
+.t6{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);aspect-ratio:632/932}
+.t3{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:632/620}
+.t3 .sk:first-child{grid-row:1/3}
+.t4{grid-template-columns:1fr 1fr;grid-template-rows:360fr 260fr;aspect-ratio:632/636}
+.t4 .sk:first-child{grid-column:1/3}
+@supports (animation-timeline:view()){
+.sk.rv,.no2,.ttl,.tg,.row,.call,.meta .k,.meta .v,.tl .st,.it{animation:rvIn linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+.tiles .sk:nth-child(2){animation-range:entry 6% entry 36%}
+.tiles .sk:nth-child(3){animation-range:entry 12% entry 42%}
+.tiles .sk:nth-child(4){animation-range:entry 18% entry 48%}
+.tiles .sk:nth-child(5){animation-range:entry 24% entry 54%}
+.tiles .sk:nth-child(6){animation-range:entry 30% entry 60%}
+.tl .st:nth-of-type(2){animation-range:entry 6% entry 36%}
+.tl .st:nth-of-type(3){animation-range:entry 12% entry 42%}
+.tl .st:nth-of-type(4){animation-range:entry 18% entry 48%}
+}
+@media (prefers-reduced-motion:reduce){.sk,.no2,.ttl,.tg,.row,.call,.meta .k,.meta .v,.tl .st,.it{animation:none!important;opacity:1!important}}
+@media (max-width:820px){.ch{display:block}}
+@media (max-width:820px){.g12,.nx{display:block}}
+</style>
+
+<style>
+.dd-i{display:block;width:100%;height:auto}
+.stage{background:linear-gradient(180deg,#F5FAFF,#E8F3FF);border-radius:28px;padding:22px}
+.stage img{display:block;width:100%;height:auto}
+.dk{background:radial-gradient(120% 120% at 70% 0%,#3b352d,#14110e);border-radius:28px;padding:0;overflow:hidden}
+.dk img{display:block;width:100%;height:auto}
+.figs{display:grid;gap:16px;width:100%;align-content:start}
+.gl{background:#fff;border:1px solid #DCE7F4;border-radius:24px;box-shadow:0 14px 40px rgba(42,71,111,.07)}
+.sky{background:#EEF6FF;border-radius:24px}
+.wide{max-width:1280px;margin:56px auto 0}
+.wide.sp{margin-top:88px}
+.wl{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#5E77A3;margin:0 0 18px}
+.wh{font-size:clamp(26px,2.6vw,34px);font-weight:600;letter-spacing:-.035em;color:#14233A;margin:0 0 28px;line-height:1.1}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.iv{padding:24px}
+.iv .w{font-size:12px;font-weight:600;letter-spacing:.16em;color:#5E77A3}
+.iv .r{font-size:15px;color:#3C5478;margin:4px 0 16px}
+.iv q{display:block;quotes:none;font-size:19px;line-height:1.4;font-weight:500;letter-spacing:-.015em;color:#14233A;margin-bottom:18px}
+.tg2{display:flex;flex-wrap:wrap;gap:8px}
+.tg2 span{font-size:13px;color:#2A476F;background:#E0F1FF;border-radius:999px;padding:5px 11px}
+.pt{padding:22px}
+.pt b{display:block;font-size:17px;letter-spacing:-.01em;color:#14233A;margin-bottom:6px}
+.pt p{margin:0;font-size:15px;line-height:1.55;color:#3C5478}
+.pn{padding:22px;position:relative}
+.pn .n{font-size:13px;font-weight:600;letter-spacing:.12em;color:#5E77A3;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.pn .n i{flex:1;height:1px;background:#C9D6E8;display:block}
+.pn b{display:block;font-size:17px;color:#14233A;letter-spacing:-.01em;margin-bottom:6px}
+.pn p{margin:0;font-size:14px;line-height:1.55;color:#3C5478}
+.ins{margin-top:16px;padding:40px 44px;background:#2A476F;border-radius:28px;color:#fff}
+.ins p{margin:0;font-size:clamp(26px,2.8vw,38px);line-height:1.18;font-weight:600;letter-spacing:-.035em;max-width:980px}
+.ins p span{color:#E0F1FF}
+.ins em{display:block;margin-top:14px;font-style:normal;font-size:13px;font-weight:600;letter-spacing:.16em;color:#9CB4D6}
+.pc{display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.pc .ph2{position:relative;min-height:100%}
+.pc .ph2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc .bd{padding:28px 28px 26px}
+.pc h4{margin:0;font-size:34px;font-weight:600;letter-spacing:-.04em;color:#14233A}
+.pc .sb{font-size:15px;color:#5E77A3;margin:4px 0 18px}
+.pc .qq{font-size:18px;line-height:1.4;font-weight:500;color:#14233A;margin:0 0 18px;padding-left:14px;border-left:2px solid #DAA21B}
+.pc ul{list-style:none;margin:0 0 16px;padding:0;font-size:15px;color:#3C5478}
+.pc li{padding:7px 0;border-top:1px solid #E3EAF4}
+.pc p{margin:0;font-size:15px;line-height:1.6;color:#3C5478}
+.pc p b{color:#14233A}
+.qt{margin:0 0 14px;padding-left:16px;border-left:2px solid #DAA21B;font-size:17px;line-height:1.55;color:#14233A}
+.qt span{display:block;margin-top:4px;font-size:13px;letter-spacing:.08em;color:#5E77A3;font-weight:600}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmp>div{padding:30px 32px}
+.cmp h5{margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#5E77A3}
+.cmp .row2{font-size:22px;font-weight:500;letter-spacing:-.02em;color:#14233A;padding:12px 0;border-top:1px solid #E3EAF4}
+.cmp .row2:first-of-type{border-top:0}
+.cmp .on{background:#EEF6FF;border-color:#EEF6FF}
+.fl{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fl .lbl{font-size:13px;font-weight:600;letter-spacing:.16em;color:#5E77A3;margin-right:6px}
+.fl span.c{font-size:15px;color:#14233A;background:#fff;border:1px solid #DCE7F4;border-radius:999px;padding:7px 14px}
+.ev{background:#fff;border:1px solid #DCE7F4;border-radius:24px;overflow:hidden}
+.ev .im{background:#14110e}
+.ev .im{aspect-ratio:1/1;overflow:hidden}
+.ev img{width:100%;height:100%;object-fit:cover;display:block}
+.ev .tx2{padding:16px 18px 20px;background:#fff;height:100%}
+.ev .lv{font-size:12px;font-weight:600;letter-spacing:.16em;color:#5E77A3}
+.ev b{display:block;font-size:17px;color:#14233A;margin:4px 0 6px;letter-spacing:-.01em}
+.ev p{margin:0;font-size:14px;line-height:1.5;color:#3C5478}
+.lp{border-radius:22px;overflow:hidden;background:#fff;border:1px solid #DCE7F4}
+.lp .fr{aspect-ratio:16/9;background:#14110e;overflow:hidden}
+.lp img{display:block;width:100%;height:100%;object-fit:cover}
+.lp .cap3{background:#fff;padding:14px 16px 18px;font-size:15px;color:#14233A;font-weight:600;letter-spacing:-.01em}
+.lp .cap3 i{font-style:normal;color:#5E77A3;font-size:12px;letter-spacing:.16em;margin-right:8px}
+.sp3 figure{margin:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px}
+.fr2{aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#14110e}
+.sp3 img{display:block;width:100%;height:100%;object-fit:cover}
+.sp3 figcaption{font-size:14px;color:#5E77A3;margin-top:10px}
+.ddc{view-transition-name:ddcover;animation:none!important;opacity:1!important}
+.tk{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:22px 0;border-top:1px solid #C9D6E8;align-items:baseline}
+.tk:first-child{border-top-color:#14233A}
+.tk b{font-size:30px;font-weight:600;letter-spacing:-.04em;color:#2A476F}
+.tk p{margin:0;font-size:22px;line-height:1.4;font-weight:500;letter-spacing:-.015em;color:#14233A}
+@supports (animation-timeline:view()){
+.figs>*,.wide>*,.tk,.stg>*{animation:rvIn linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+.stg>*:nth-child(2){animation-range:entry 5% entry 35%}.stg>*:nth-child(3){animation-range:entry 10% entry 40%}
+.stg>*:nth-child(4){animation-range:entry 15% entry 45%}.stg>*:nth-child(5){animation-range:entry 20% entry 50%}
+.stg>*:nth-child(6){animation-range:entry 25% entry 55%}
+.stg>*:nth-child(n+7){animation-range:entry 12% entry 42%}
+}
+@media (prefers-reduced-motion:reduce){.figs>*,.wide>*,.tk,.stg>*{animation:none!important;opacity:1!important}}
+@media (max-width:820px){.g2,.g3,.g4,.g5,.cmp,.pc{grid-template-columns:1fr}.pc .ph2{aspect-ratio:16/10}}
+/* ===== glass / visionOS layer ===== */
+.vp{position:relative;border-radius:36px;padding:44px;background:radial-gradient(60% 70% at 85% 0%,rgba(255,255,255,.95),rgba(255,255,255,0) 60%),linear-gradient(135deg,#F2F9FF 0%,#D9ECFC 55%,#C4DDF5 100%);overflow:hidden}
+.vp+.vp{margin-top:20px}
+.vp .gl{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border:1.5px solid rgba(255,255,255,.92);box-shadow:0 18px 48px rgba(42,71,111,.10),inset 0 1px 0 rgba(255,255,255,.9);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.vp .gl:hover{transform:translateY(-4px);box-shadow:0 26px 60px rgba(42,71,111,.16),inset 0 1px 0 #fff}
+.vp .sky{background:rgba(224,241,255,.5);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1.5px solid rgba(255,255,255,.8)}
+.vp .tg2 span{background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9)}
+.vp .cmp .on{background:rgba(255,255,255,.85)}
+.vp .fl span.c{background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.95)}
+.vp .ins{background:linear-gradient(135deg,#2A476F,#1D3555);border:1.5px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(20,35,58,.28),inset 0 1px 0 rgba(255,255,255,.22)}
+.vp .wl{margin-bottom:22px}
+.vh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0 0 26px}
+.vh .wl,.vh .wh{margin:0}
+.vh .note{font-size:19px;color:#5E77A3}
+.stage{border:1.5px solid rgba(255,255,255,.9);box-shadow:0 18px 48px rgba(42,71,111,.08)}
+.pn .n::before{content:"";width:8px;height:8px;border-radius:50%;background:#2A476F;display:none}
+/* ===== Apple-style pill selector ===== */
+.ap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.5fr);gap:28px;align-items:center}
+.ap.rev{grid-template-columns:minmax(0,1.5fr) minmax(0,.82fr)}.ap.rev .apl{order:2}
+.apl{display:flex;flex-direction:column;gap:10px}
+.pill{position:relative;overflow:hidden;text-align:left;border:1.5px solid rgba(255,255,255,.92);background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:999px;padding:12px 22px 12px 12px;cursor:pointer;color:#14233A;font:inherit;transition:background .4s,box-shadow .5s,transform .3s}
+.pill:hover{background:rgba(255,255,255,.75)}
+.pill .hd{display:flex;align-items:center;gap:14px}
+.pill .pl{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #2A476F;color:#2A476F;transition:transform .5s cubic-bezier(.2,.8,.2,1),background .4s,color .4s;background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat}
+.pill .tt{font-size:19px;font-weight:600;letter-spacing:-.015em}
+.pill .lv2{margin-left:auto;font-size:13px;font-weight:600;letter-spacing:.16em;color:#5E77A3}
+.pill .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1)}
+.pill .bd>div{overflow:hidden}
+.pill .bd p{margin:10px 0 6px 48px;font-size:15px;line-height:1.55;color:#3C5478}
+.pill.on{background:rgba(255,255,255,.9);box-shadow:0 20px 44px rgba(42,71,111,.16)}
+.pill.on .bd{grid-template-rows:1fr}
+.pill.on .pl{transform:rotate(45deg);background-color:#2A476F;color:#fff;border-color:#2A476F}
+.pill .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#2A476F;transform:scaleX(0);transform-origin:0 50%;display:none}
+.ap[data-auto] .pill.on .bar{display:block;animation:apbar var(--dur,5.5s) linear forwards;animation-play-state:paused}
+.ap.play .pill.on .bar{animation-play-state:running}
+.ap.user .pill .bar{display:none!important}
+@keyframes apbar{to{transform:scaleX(1)}}
+.aps{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/10;border:1.5px solid rgba(255,255,255,.95);box-shadow:0 24px 60px rgba(42,71,111,.16);background:linear-gradient(135deg,#F7FBFF,#D6EAFB 60%,#BFD9F3)}
+.aps.dark{background:#14110e}
+.pane{position:absolute;inset:0;opacity:0;transform:scale(1.035);transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.pane.on{opacity:1;transform:none;pointer-events:auto}
+.pane>img{width:100%;height:100%;object-fit:cover;display:block}
+.pane .badge{position:absolute;left:20px;bottom:18px;font-size:13px;font-weight:600;letter-spacing:.16em;color:#14233A;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1.5px solid rgba(255,255,255,.95);border-radius:999px;padding:8px 14px}
+/* spaces: centered floating UI on sky */
+.pane.fit{display:grid;place-items:center;padding:22px}
+.pane.fit>img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 24px 40px rgba(20,35,58,.3))}
+.pane.dk5{padding:0;background:radial-gradient(120% 120% at 70% 0%,#3b352d,#14110e)}.pane.dk5>img{width:100%;height:100%;object-fit:contain;filter:none}
+/* ===== Dotty stage ===== */
+.dt{position:absolute;left:var(--l);top:var(--t);width:var(--w);translate:-50% -50%;background:none;border:0;padding:0;cursor:pointer;transition:scale .35s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
+.dt:hover,.dt:focus-visible{scale:1.1;outline:0}
+.dt .fl2{display:block;animation:dtf 6.5s ease-in-out infinite;animation-delay:var(--d,0s)}
+.dt img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 var(--gb,0px) var(--g,transparent)) drop-shadow(0 18px 20px rgba(42,71,111,.22));-webkit-user-drag:none}
+.dt .cp{position:absolute;left:50%;top:100%;translate:-50% 6px;white-space:nowrap;font-size:13px;font-weight:600;color:#14233A;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1.5px solid #fff;border-radius:999px;padding:6px 12px;opacity:0;transition:opacity .3s,translate .3s;pointer-events:none}
+.dt:hover .cp,.dt.sel .cp,.dt:focus-visible .cp{opacity:1;translate:-50% 12px}
+.dt.pop img{animation:dtpop .8s cubic-bezier(.3,.7,.3,1);transform-origin:50% 90%}
+.pane .dt{opacity:0;transform:translateY(24px) scale(.6)}
+.pane.on .dt{animation:dtin .8s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(var(--i)*.1s + .15s)}
+@keyframes dtin{from{opacity:0;transform:translateY(24px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes dtf{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3.5%) rotate(1.2deg)}}
+@keyframes dtpop{0%{transform:scale(1,1)}18%{transform:scale(1.1,.88)}45%{transform:translateY(-12%) scale(.95,1.08)}70%{transform:translateY(0) scale(1.05,.94)}100%{transform:scale(1,1)}}
+.dgl{animation:dtg 3.2s ease-in-out infinite}
+@keyframes dtg{0%,100%{--gb:12px}50%{--gb:26px}}
+@property --gb{syntax:'<length>';inherits:true;initial-value:0px}
+.hint{position:absolute;right:18px;top:16px;font-size:18px;color:#5E77A3;pointer-events:none}
+/* ===== Journey map ===== */
+.jm{position:relative;aspect-ratio:1280/560;margin-top:4px}
+.jm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.jn{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;width:54px;height:54px;border-radius:50%;border:1.5px solid rgba(255,255,255,.95);background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.55));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 28px rgba(42,71,111,.18);color:#2A476F;font:600 15px/1 Figtree,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;display:grid;place-items:center;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s,color .3s,box-shadow .3s;padding:0}
+.jn:hover,.jn:focus-visible{transform:scale(1.12);outline:0}
+.jn.on{background:#2A476F;color:#fff;transform:scale(1.18);box-shadow:0 16px 36px rgba(42,71,111,.35)}
+.jn.br{box-shadow:0 12px 28px rgba(42,71,111,.18),0 0 0 4px rgba(218,162,27,.55)}
+.jn.br.on{box-shadow:0 16px 36px rgba(42,71,111,.35),0 0 0 5px rgba(218,162,27,.9)}
+.jn .jl{position:absolute;left:50%;white-space:nowrap;font-size:15px;font-weight:600;letter-spacing:-.01em;color:#14233A;pointer-events:none}
+.jn.up .jl{bottom:calc(100% + 10px);translate:-50% 0}.jn.dn .jl{top:calc(100% + 10px);translate:-50% 0}
+.jd{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(56%,640px);padding:26px 30px;border-radius:24px;text-align:left;z-index:2}
+.jd .jk{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.16em;color:#5E77A3}
+.jd .jk em{font-style:normal;background:#DAA21B;color:#14233A;border-radius:999px;padding:3px 10px;letter-spacing:.06em;font-size:12px}
+.jd h5{margin:8px 0 8px;font-size:28px;font-weight:600;letter-spacing:-.03em;color:#14233A}
+.jd p{margin:0;font-size:17px;line-height:1.55;color:#3C5478;min-height:3.1em}
+.jd.sw{animation:jsw .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes jsw{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+.jlist{display:none}
+.jlg{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:18px;color:#5E77A3}
+.jlg i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 3px rgba(218,162,27,.7);background:#fff;display:inline-block}
+.trail{stroke-dasharray:1 13;animation:jflow 1.6s linear infinite}
+@keyframes jflow{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){.trail,.dt .fl2,.dgl,.pane .dt,.pane.on .dt,.jd.sw,.ap .bar{animation:none!important}.pane .dt{opacity:1;transform:none}}
+@media (max-width:820px){
+.vp{padding:22px;border-radius:28px}
+.ap,.ap.rev{grid-template-columns:1fr}.ap.rev .apl{order:0}
+.jm{display:none}.jlist{display:grid;gap:12px}.jlg{display:none}
+.vh{flex-direction:column;align-items:flex-start;gap:6px}
+}
+
+/* ===== growth track (evolution) ===== */
+.aps.evs{aspect-ratio:2/1}
+.evt{margin-top:26px}
+.trk{position:relative;height:118px;margin:0 8px}
+.trk .l0,.trk .tf{position:absolute;left:40px;top:84px;height:6px;border-radius:3px}
+.trk .l0{right:40px;background:rgba(255,255,255,.85);box-shadow:inset 0 1px 3px rgba(42,71,111,.18)}
+.trk .tf{width:calc((100% - 80px)*var(--p,0));background:linear-gradient(90deg,#5E77A3,#2A476F);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.es{position:absolute;left:calc(40px + (100% - 80px)*var(--k));top:0;translate:-50% 0;width:96px;height:118px;background:none;border:0;padding:0;cursor:pointer;color:#5E77A3;font:600 13px/1 Figtree,system-ui,sans-serif;letter-spacing:.16em}
+.es img{position:absolute;left:50%;bottom:48px;translate:-50% 0;width:var(--s);height:auto;filter:drop-shadow(0 8px 10px rgba(42,71,111,.25));transition:transform .5s cubic-bezier(.2,.9,.3,1.3),opacity .3s;opacity:.55;transform-origin:50% 100%}
+.es .dot{position:absolute;left:50%;top:75px;translate:-50% 0;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #5E77A3;box-shadow:0 6px 14px rgba(42,71,111,.18);transition:background .3s,border-color .3s,transform .4s cubic-bezier(.2,.9,.3,1.3)}
+.es b{position:absolute;left:0;right:0;top:106px;font-weight:600}
+.es:hover img{opacity:1;transform:translateY(-4px)}
+.es.on{color:#14233A}.es.on img{opacity:1;transform:scale(1.18)}.es.on .dot{background:#2A476F;border-color:#2A476F;transform:scale(1.25)}
+.es.past .dot{background:#2A476F;border-color:#2A476F}
+.evd{margin-top:34px;display:grid;grid-template-columns:auto 1fr;gap:12px 40px;align-items:baseline;padding:22px 28px;border-radius:24px}
+.evd h5{margin:0;font-size:30px;font-weight:600;letter-spacing:-.03em;color:#14233A}
+.evd p{margin:0;font-size:18px;line-height:1.5;color:#3C5478}
+.evd.sw{animation:jsw .5s cubic-bezier(.2,.8,.2,1)}
+/* ===== film rail (focus loop) ===== */
+.rt{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 14% 26px;margin:0 -44px;scrollbar-width:none;scroll-behavior:smooth}
+.rt::-webkit-scrollbar{display:none}
+.rc{position:relative;flex:0 0 66%;scroll-snap-align:center;aspect-ratio:16/10;border-radius:28px;overflow:hidden;background:#14110e;box-shadow:0 24px 60px rgba(20,35,58,.24);border:1.5px solid rgba(255,255,255,.9);opacity:.5;transform:scale(.93);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.rc.on{opacity:1;transform:none;cursor:default}
+.rc img{width:100%;height:100%;object-fit:cover;display:block}
+.rcap{position:absolute;left:22px;bottom:22px;max-width:min(420px,70%);padding:16px 20px;border-radius:20px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border:1.5px solid rgba(255,255,255,.95)}
+.rcap i{font-style:normal;font-size:13px;font-weight:600;letter-spacing:.16em;color:#5E77A3}
+.rcap b{display:block;font-size:21px;letter-spacing:-.02em;color:#14233A;margin:3px 0 4px}
+.rcap p{margin:0;font-size:15px;line-height:1.5;color:#3C5478}
+.rn{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:2px}
+.rn button{width:44px;height:44px;border-radius:50%;border:1.5px solid #fff;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#2A476F;font-size:18px;cursor:pointer;box-shadow:0 8px 20px rgba(42,71,111,.14);transition:background .25s,color .25s}
+.rn button:hover{background:#2A476F;color:#fff}
+.rn .dts{display:flex;gap:8px;padding:0 6px}
+.rn .dts span{width:9px;height:9px;border-radius:5px;background:rgba(42,71,111,.25);transition:width .4s cubic-bezier(.2,.8,.2,1),background .3s;cursor:pointer}
+.rn .dts span.on{width:30px;background:#2A476F}
+@media (max-width:820px){.rc{flex-basis:84%}.evd{grid-template-columns:1fr}.es{width:60px}.es b{font-size:10px;letter-spacing:.06em}.rt{margin:0 -22px}.rcap{position:static;max-width:none;border-radius:0}.rc{aspect-ratio:auto}.aps.evs{aspect-ratio:4/3}}
+</style>
+
+<style>
+/* ===== Dotty Desk Beacon page ===== */
+.zhero{position:relative;margin-top:64px;border-radius:36px;overflow:hidden;aspect-ratio:16/9;background:#D9ECFC;view-transition-name:dycover}
+.zhero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 74%}
+.zhero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(20,35,58,.22));pointer-events:none}
+.zg{position:absolute;z-index:2;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border:1.5px solid rgba(255,255,255,.92);box-shadow:0 18px 48px rgba(20,35,58,.16),inset 0 1px 0 rgba(255,255,255,.9)}
+.zg1{left:32px;bottom:32px;display:flex;align-items:center;gap:16px;padding:14px 26px 14px 16px;border-radius:999px}
+.zg1 b{display:block;font-size:20px;letter-spacing:-.02em;color:#14233A;line-height:1.15}
+.zg1 span{display:block;font-size:14px;color:#3C5478;margin-top:2px}
+.zorb{flex:none;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#E8EDF5 60%,#C9D1DE);box-shadow:0 0 0 6px rgba(255,200,90,.35),0 0 28px 6px rgba(255,200,90,.55);animation:zorb 6s ease-in-out infinite}
+@keyframes zorb{0%,100%{box-shadow:0 0 0 6px rgba(255,200,90,.30),0 0 24px 4px rgba(255,200,90,.45)}50%{box-shadow:0 0 0 8px rgba(143,224,180,.35),0 0 34px 8px rgba(143,224,180,.55)}}
+.zg2{right:32px;top:32px;display:flex;gap:8px;padding:8px;border-radius:999px}
+.zg2 span{font-size:14px;font-weight:500;color:#14233A;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.55)}
+.zcov{position:absolute;inset:0;background:#D9ECFC}
+.zcov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:34% 50%;transition:transform 1.4s cubic-bezier(.22,.61,.36,1)}
+.zcov .zg1{left:18px;bottom:18px;padding:9px 20px 9px 10px;gap:12px}
+.zcov .zorb{width:32px;height:32px}
+.zcov .zg1 b{font-size:16px}.zcov .zg1 span{font-size:12.5px}
+a:hover .zcov img{transform:scale(1.025)}
+/* glance tiles */
+.zgl{padding:24px 24px 26px}
+.zgl i{display:block;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.16em;color:#5E77A3;margin-bottom:12px}
+.zgl p{margin:0;font-size:19px;line-height:1.35;font-weight:500;letter-spacing:-.02em;color:#14233A}
+.zgl p b{color:#2A476F;font-weight:600}
+/* background stage */
+.zbg{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:5/4;background:radial-gradient(70% 60% at 50% 38%,#fff,rgba(255,255,255,0) 70%),linear-gradient(160deg,#F2F9FF,#D6EAFB 60%,#BFD9F3);border:1.5px solid rgba(255,255,255,.9);box-shadow:0 18px 48px rgba(42,71,111,.08)}
+.zbg .vr{position:absolute;right:-4%;bottom:0;width:80%;filter:drop-shadow(0 24px 30px rgba(42,71,111,.25))}
+.zbg .gh{position:absolute;left:5%;top:6%;width:25%;filter:drop-shadow(0 14px 18px rgba(42,71,111,.2));animation:dtf 6.5s ease-in-out infinite}
+.zbg .gn{position:absolute;z-index:3;left:5%;top:33%;font-size:19px;color:#5E77A3;line-height:1.2}
+.zc{position:absolute;z-index:2;font-size:14px;font-weight:600;color:#14233A;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1.5px solid rgba(255,255,255,.95);box-shadow:0 10px 26px rgba(42,71,111,.14);white-space:nowrap}
+.zc:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#DAA21B;margin-right:9px;vertical-align:1px}
+/* interview cards */
+.zin{padding:26px;display:flex;flex-direction:column}
+.zin .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:600;color:#fff;margin-bottom:14px}
+.zin .nm2{font-size:22px;font-weight:600;letter-spacing:-.03em;color:#14233A;margin-bottom:12px}
+.zin q{display:block;quotes:none;font-size:18px;line-height:1.45;font-weight:500;letter-spacing:-.015em;color:#14233A;margin:18px 0 20px}
+.zin .tk2{margin-top:auto;padding-top:16px;border-top:1px solid rgba(42,71,111,.14);font-size:16px;font-weight:600;letter-spacing:-.01em;color:#2A476F;line-height:1.35}
+.zin .tk2 i{display:block;font-style:normal;font-size:11px;letter-spacing:.16em;color:#5E77A3;margin-bottom:6px}
+/* principle chips inside .ins */
+.zpr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.zpr span{display:block;padding:18px 18px;border-radius:20px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);font-size:17px;font-weight:600;letter-spacing:-.015em;color:#fff;line-height:1.25}
+.zpr span i{display:block;font-style:normal;font-size:11px;letter-spacing:.16em;color:#9CB4D6;margin-bottom:8px}
+/* constraints -> capability -> strategy */
+.zmm{display:grid;gap:14px}
+.zrow{display:grid;grid-template-columns:minmax(0,1.15fr) 34px minmax(0,.8fr) 34px minmax(0,1.25fr);align-items:stretch}
+.zrow .a,.zrow .c,.zrow .s{padding:20px 22px;border-radius:24px}
+.zrow .a h6,.zrow .s h6{margin:0 0 12px;font-size:11px;letter-spacing:.16em;font-weight:600;color:#5E77A3}
+.zrow .a .tg2 span{font-size:14px}
+.zrow .c{display:flex;align-items:center;font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.15;color:#fff;background:linear-gradient(135deg,#2A476F,#1D3555);border:1.5px solid rgba(255,255,255,.18);box-shadow:0 18px 40px rgba(20,35,58,.22),inset 0 1px 0 rgba(255,255,255,.22)}
+.zrow .s ul{margin:0;padding:0;list-style:none}
+.zrow .s li{font-size:15.5px;line-height:1.45;color:#14233A;padding:5px 0 5px 18px;position:relative}
+.zrow .s li:before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;border-radius:50%;background:#DAA21B}
+.zrow .ar{display:grid;place-items:center;color:#2A476F;font-size:20px}
+/* is / is not */
+.znot{text-decoration:line-through;text-decoration-color:#E0573A;text-decoration-thickness:2px;color:#5E77A3!important}
+/* system diagram */
+.zsys{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,.78fr) 40px minmax(0,1fr);align-items:stretch}
+.zcol{display:grid;gap:14px;align-content:stretch}
+.zcol>h6{margin:0;font-size:11px;letter-spacing:.16em;font-weight:600;color:#5E77A3}
+.zmod{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center;padding:18px 22px 18px 16px}
+.zmod img{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 12px rgba(42,71,111,.18))}
+.zmod b{display:block;font-size:19px;letter-spacing:-.02em;color:#14233A;margin-bottom:4px}
+.zmod p{margin:0;font-size:14.5px;line-height:1.45;color:#3C5478}
+.zcore{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:30px 26px;border-radius:28px;color:#fff;background:linear-gradient(150deg,#2A476F,#16294A);border:1.5px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(20,35,58,.28),inset 0 1px 0 rgba(255,255,255,.22);text-align:left}
+.zcore h6{margin:0;font-size:11px;letter-spacing:.16em;font-weight:600;color:#9CB4D6}
+.zcore b{display:block;font-size:34px;letter-spacing:-.04em;line-height:1}
+.zcore p{margin:0;font-size:15.5px;line-height:1.5;color:#D6E3F5}
+.zchip{height:92px;border-radius:14px;background:#0f1b2e;position:relative;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18)}
+.zchip:before{content:"ESP32";position:absolute;left:14px;top:12px;font-size:12px;letter-spacing:.2em;color:#9CB4D6;font-weight:600}
+.zchip:after{content:"";position:absolute;left:12px;right:12px;bottom:12px;height:34px;border-radius:8px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 6px,transparent 6px 14px)}
+.zar{display:grid;place-items:center;align-self:center;color:#2A476F}
+.zar svg{width:26px;height:26px}
+.zctl{margin-top:14px;display:grid;grid-template-columns:auto 1fr 1fr;gap:18px;align-items:center;padding:20px 26px}
+.zctl h6{margin:0;font-size:11px;letter-spacing:.16em;font-weight:600;color:#5E77A3;line-height:1.5}
+.zctl .it{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+.zctl img{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 12px rgba(42,71,111,.18))}
+.zctl b{display:block;font-size:19px;letter-spacing:-.02em;color:#14233A}
+.zctl p{margin:3px 0 0;font-size:14.5px;color:#3C5478}
+/* state stage with vector Dotty */
+.aps.zst{background:radial-gradient(90% 90% at 50% 8%,#26385a,#0d1627 70%);aspect-ratio:16/10;border-color:rgba(255,255,255,.35);--c:#fff;--ga:0;--lo:0;--m:0%}
+.zst svg.zp{position:absolute;left:0;right:0;top:4%;width:100%;height:auto;overflow:visible}
+.zst{--bk:1}
+@property --bk{syntax:"<number>";inherits:true;initial-value:1}
+.zst .halo{fill:var(--c);opacity:calc(var(--ga)*var(--bk));transition:opacity .8s,fill .8s}
+.zst .lit{fill:var(--c);opacity:calc(var(--lo)*var(--bk));transition:opacity .8s,fill .8s;mix-blend-mode:multiply}
+.zst .glo{fill:var(--c);opacity:calc(var(--lo)*.9*var(--bk));transition:opacity .8s,fill .8s;mix-blend-mode:screen}
+.zst .rip{fill:none;stroke:#FF8E92;stroke-width:4;stroke-linecap:round;opacity:0;transition:opacity .5s}
+.zst[data-s="2"] .rip{opacity:1;animation:zrip 1.6s ease-in-out infinite}
+.zst[data-s="2"] .rip.r2{animation-delay:.25s}.zst[data-s="2"] .rip.r3{animation-delay:.5s}
+@keyframes zrip{0%{opacity:.15}40%{opacity:1}100%{opacity:.15}}
+#zst[data-s="1"]{animation:zbr 4.2s ease-in-out infinite}
+@keyframes zbr{0%,100%{--bk:1}50%{--bk:.7}}
+.zst .zh{position:absolute;left:71%;top:50%;width:25%;opacity:0;transform:translate(14px,-8px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none;filter:drop-shadow(0 16px 20px rgba(0,0,0,.35))}
+.zst[data-hand="1"] .zh{opacity:1;transform:none;animation:zhb 2.4s ease-in-out infinite}
+@keyframes zhb{0%,100%{translate:0 0}50%{translate:-6px 8px}}
+.zmeter{position:absolute;left:6%;right:6%;bottom:6%;color:#fff}
+.zmeter .tp{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.16em;font-weight:600;color:#9CB4D6;margin-bottom:10px}
+.zmeter .zbar{position:relative;display:block;height:8px;border-radius:5px;background:rgba(255,255,255,.14)}
+.zmeter .zbar i{position:absolute;left:0;top:0;bottom:0;width:var(--m);border-radius:5px;background:var(--c);box-shadow:0 0 16px var(--c);transition:width .9s cubic-bezier(.2,.8,.2,1),background .8s}
+.zst[data-s="0"] .zmeter .tk i,.zst[data-s="4"] .zmeter .zbar i{background:rgba(255,255,255,.4);box-shadow:none}
+.zmeter .th{position:absolute;top:-5px;width:2px;height:18px;background:rgba(255,255,255,.55)}
+.zmeter .tl2{position:absolute;top:20px;font-size:12px;color:#9CB4D6;translate:-50% 0;white-space:nowrap}
+.zst .badge{position:absolute;left:20px;top:18px;font-size:13px;font-weight:600;letter-spacing:.16em;color:#fff;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 14px}
+/* product design */
+.zpd{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.zpd .gl{padding:22px 22px 24px}
+.zpd i{display:block;font-style:normal;font-size:11px;letter-spacing:.16em;font-weight:600;color:#5E77A3;margin-bottom:10px}
+.zpd b{display:block;font-size:20px;letter-spacing:-.025em;color:#14233A;margin-bottom:6px}
+.zpd p{margin:0;font-size:15px;line-height:1.5;color:#3C5478}
+.zv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.zv .gl{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.zv .dg{background:linear-gradient(180deg,#F7FBFF,#E4F0FC);padding:26px 26px 8px;border-bottom:1px solid rgba(42,71,111,.08)}
+.zv .dg svg{display:block;width:100%;height:auto}
+.zv .tx3{padding:22px 26px 28px}
+.zv .vn{display:flex;align-items:baseline;gap:10px;font-size:11px;letter-spacing:.16em;font-weight:600;color:#5E77A3}
+.zv .vn em{font-style:normal;background:#E0F1FF;color:#2A476F;border-radius:999px;padding:3px 10px;letter-spacing:.06em;font-size:12px}
+.zv h5{margin:10px 0 8px;font-size:24px;letter-spacing:-.035em;line-height:1.12;color:#14233A}
+.zv p{margin:0;font-size:15.5px;line-height:1.55;color:#3C5478}
+.zv p b{color:#14233A}
+.zv .gl.fin{background:rgba(255,255,255,.82)}
+.zv .gl.fin .vn em{background:#DAA21B;color:#14233A}
+/* final product list */
+.zfp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.zfp .ph3{border-radius:28px;overflow:hidden;position:relative;min-height:420px;background:#E8F3FF;border:1.5px solid rgba(255,255,255,.9);box-shadow:0 18px 48px rgba(42,71,111,.1)}
+.zfp .ph3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.zst5{display:grid;gap:10px}
+.zrw{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:center;padding:10px 20px 10px 10px;border-radius:22px}
+.zrw .im{border-radius:14px;overflow:hidden;background:#111}
+.zrw .im img{width:100%;height:100%;object-fit:cover;display:block}
+.zrw b{display:block;font-size:19px;letter-spacing:-.02em;color:#14233A}
+.zrw p{margin:3px 0 0;font-size:14.5px;line-height:1.45;color:#3C5478}
+.zrw.s1 b{color:#B57F00}.zrw.s2 b{color:#C9433F}.zrw.s3 b{color:#2E8B5E}
+
+.zxl{display:grid;grid-template-columns:1fr 30px 1fr;align-items:stretch;min-height:500px}
+.zx{position:relative;border-radius:28px;overflow:hidden;padding:22px;display:flex;flex-direction:column;justify-content:space-between;border:1.5px solid rgba(255,255,255,.9);box-shadow:0 18px 48px rgba(42,71,111,.1)}
+.zx.a{background:radial-gradient(70% 60% at 50% 40%,#fff,rgba(255,255,255,0) 70%),linear-gradient(160deg,#F2F9FF,#D6EAFB 60%,#BFD9F3)}
+.zx.b{background:radial-gradient(90% 90% at 50% 8%,#26385a,#0d1627 70%);border-color:rgba(255,255,255,.3)}
+.zx .zl{font-size:11px;letter-spacing:.16em;font-weight:600;color:#5E77A3}
+.zx.b .zl{color:#9CB4D6}
+.zx.a>img{display:block;width:78%;margin:auto;filter:drop-shadow(0 18px 24px rgba(42,71,111,.22));animation:dtf 6.5s ease-in-out infinite}
+.zx.b svg.zp{position:static;width:112%;margin:auto -6%;align-self:center}
+.zt{display:flex;flex-wrap:wrap;gap:8px}
+.zt span{font-size:13.5px;font-weight:500;color:#14233A;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9)}
+.zx.b .zt span{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff}
+.zxa{display:grid;place-items:center;color:#2A476F;font-size:22px}
+/* build-log rail: caption below the shot */
+.bl .rc{aspect-ratio:auto;display:flex;flex-direction:column;background:#fff}
+.bl .rc img{aspect-ratio:1100/684;height:auto;flex:none}
+.bl .rcap{position:static;max-width:none;border-radius:0;background:#fff;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:16px 22px 20px}
+.zrw .im{aspect-ratio:2/1}
+/* role */
+.zrole{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.zrole .gl{padding:26px}
+.zrole i{display:block;font-style:normal;font-size:12px;letter-spacing:.16em;font-weight:600;color:#5E77A3;margin-bottom:12px}
+.zrole b{display:block;font-size:22px;letter-spacing:-.03em;line-height:1.15;color:#14233A;margin-bottom:8px}
+.zrole p{margin:0;font-size:15.5px;line-height:1.55;color:#3C5478}
+/* journey (flat) */
+.jm.flat{aspect-ratio:1280/330}
+.jm.flat+.jd{position:static;translate:none;width:auto;margin-top:26px;padding:26px 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px 36px;align-items:start}
+.jd .jh{grid-column:1/-1}
+.jd .cl i{display:block;font-style:normal;font-size:11px;letter-spacing:.16em;font-weight:600;color:#5E77A3;margin-bottom:6px}
+.jd .cl p{min-height:0;font-size:16px}
+.jd .dc{display:inline-flex;align-items:center;gap:8px}
+.jd .dc u{width:12px;height:12px;border-radius:50%;background:var(--dc,#ddd);box-shadow:0 0 0 3px rgba(255,255,255,.8),0 0 12px var(--dc,#ddd);display:inline-block}
+.zper{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+@media (max-width:1000px){
+.zxl{grid-template-columns:1fr;gap:10px}.zxa{transform:rotate(90deg);height:30px}
+.zrow{grid-template-columns:1fr}.zrow .ar{transform:rotate(90deg);height:26px}
+.zsys{grid-template-columns:1fr}.zar{transform:rotate(90deg);height:34px}
+.zpd,.zpr{grid-template-columns:1fr 1fr}.zv,.zrole{grid-template-columns:1fr}
+.zfp{grid-template-columns:1fr}.zctl{grid-template-columns:1fr}
+.jm.flat+.jd{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+.tl .st .s{display:none}.tl .st{width:90px;margin-left:-45px}.jm.flat+.jd{display:none}.zbg .gn{display:none}
+.zhero{aspect-ratio:4/5;border-radius:28px;margin-top:40px}.zhero>img{object-position:62% 50%}
+.zg2{left:16px;right:16px;top:16px;flex-wrap:wrap;border-radius:24px;justify-content:center}
+.zg1{left:16px;bottom:16px}
+.zpd,.zpr{grid-template-columns:1fr}.zrw{grid-template-columns:132px 1fr;gap:12px}
+.zmod{grid-template-columns:80px 1fr}.zctl .it{grid-template-columns:90px 1fr}
+.zst .zh{width:30%;left:64%;top:44%}.aps.zst{aspect-ratio:1/1;order:-1}.zst svg.zp{top:10%}.zmeter .tp{font-size:10px}.zmeter{left:5%;right:5%}
+.zbg{aspect-ratio:1/1}.zc{font-size:12.5px;padding:7px 12px}
+.zmeter .tl2{font-size:10.5px}
+}
+</style>
+
+</head>
+<body>
+
+<div style="background:#FFFFFF;color:#14233A;font-family:'Figtree',system-ui,sans-serif;position:relative;overflow-x:clip">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="boil" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="2" seed="1" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="boil2" x="-10%" y="-10%" width="125%" height="125%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="mn" tabindex="0"><div class="ln"></div><div class="mb"><i></i>Menu<span class="note">work</span></div><div class="in2"><div class="pt note">where to? :)</div><a class="mi" href="index.html"><span class="mn1 note">01</span><span class="mn2">Home</span><span class="chip">&#8594;</span></a><a class="mi on" href="work.html"><span class="mn1 note">02</span><span class="mn2">Work</span><span class="chip">&#8594;</span></a><a class="mi" href="about.html"><span class="mn1 note">03</span><span class="mn2">About</span><span class="chip">&#8594;</span></a><a class="mi" href="#contact"><span class="mn1 note">04</span><span class="mn2">Contact</span><span class="chip">&#8594;</span></a><div class="pf2"><a class="mailc" href="mailto:wentaotang2028@u.northwestern.edu">wentaotang2028@u.northwestern.edu</a><div class="soc"><a class="chip" href="https://www.linkedin.com/in/wentaotang/">in</a><a class="chip" href="mailto:wentaotang2028@u.northwestern.edu">@</a></div><div class="cp">&copy; Wentao Tang</div></div></div></div>
+<a class="logo" href="index.html" aria-label="Wentao"><img src="assets/logo.svg" alt="Wentao" style="display:block;height:44px;width:auto"></a><div class="vfade" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+
+<!-- HERO -->
+<section style="padding:170px 48px 0">
+<div class="cs">
+<div class="note" style="font-size:19px;color:#5E77A3;margin-bottom:22px">Dotty Desk Beacon · a desk-based focus companion</div>
+<h1 class="h2 rv" style="margin:0;max-width:1100px">A focus companion for the learners who can’t wear one.</h1>
+<div class="zhero" role="img" aria-label="A student studying at a desk with the white Dotty Desk Beacon beside her books">
+<img src="assets/dotty/hero.webp" alt="" fetchpriority="high">
+<div class="zg zg2"><span>Hardware prototype</span><span>ESP32</span><span>Physical computing</span></div>
+<div class="zg zg1"><i class="zorb"></i><div><b>Dotty Desk Beacon</b><span>Light and sound, no screen, nothing to wear</span></div></div>
+</div>
+</div>
+</section>
+
+<section style="padding:56px 48px 0">
+<div class="cs g12" style="align-items:start">
+<div class="meta" style="grid-column:1/5">
+<div class="k">CONTEXT</div><div class="v">Team hardware prototype</div>
+<div class="k">TIMELINE</div><div class="v">January – February 2026</div>
+<div class="k">TEAM</div><div class="v">Small cross-functional team. Circuit board engineered by a teammate.</div>
+<div class="k">MY ROLE</div><div class="v">Product lead · Researcher · Project manager</div>
+<div class="k">WHAT I DID</div><div class="v">Follow-up interviews · Problem reframing · Concept and behavior spec · Product form · Prototype coordination</div>
+<div class="k">TOOLS</div><div class="v">Figma · Rhino · Hand sketching · Bambu Lab 3D printing · ESP32 and Arduino · PCB design</div>
+</div>
+<div style="grid-column:6/13">
+<p class="lead rv" style="margin:0 0 24px;font-size:24px">DotDot put focus support inside a mixed-reality headset. Then three learners told me they would never put one on to study. Dotty Desk Beacon moves the same support onto the desk: a soft light and one quiet sound, with nothing to wear, read or tap.</p>
+<p class="rd rv" style="margin:0;font-size:19px;line-height:1.75;color:#3C5478">This page follows the project from that finding to a working ESP32 prototype.</p>
+</div>
+</div>
+<div class="wide" style="margin-top:72px"><div class="g4 stg">
+<div class="gl zgl"><i>THE GAP</i><p>Head-worn XR isn’t comfortable for <b>every learner.</b></p></div>
+<div class="gl zgl"><i>THE INSIGHT</i><p>For them, <b>stability matters more than richness.</b></p></div>
+<div class="gl zgl"><i>THE MOVE</i><p>Put the cue <b>in the room,</b> not on the face.</p></div>
+<div class="gl zgl"><i>THE RESULT</i><p>A working beacon: <b>light, sound, two buttons.</b></p></div>
+</div></div>
+</section>
+
+<!-- HOW -->
+<section style="padding:150px 48px 0">
+<div class="cs">
+<div style="display:flex;gap:48px;align-items:baseline;flex-wrap:wrap">
+<h2 class="h2 rv" style="margin:0;font-size:clamp(44px,4.6vw,64px)">How it came together</h2>
+<p style="margin:0;max-width:640px;font-size:17px;line-height:1.7;color:#5E77A3">Four stages, from questioning my own product to holding a working prototype. The numbers match the sections below.</p>
+</div>
+<div class="tl">
+<div class="line"></div>
+<div class="end" style="left:0"></div><div class="end" style="left:100%"></div>
+<span class="cap" style="left:0">Starting question</span><span class="cap" style="right:0">Prototype</span>
+<div class="dot" style="left:16.5%;"></div><div class="dot" style="left:38.5%"></div>
+<div class="dot" style="left:61%"></div><div class="dot" style="left:83%"></div>
+<div class="st" style="left:16.5%"><div class="n">01</div><div class="t">Reframe</div><div class="s">Background · Interviews</div></div>
+<div class="st" style="left:38.5%"><div class="n">02</div><div class="t">Define</div><div class="s">Persona · Journey · Strategy</div></div>
+<div class="st" style="left:61%"><div class="n">03</div><div class="t">Design</div><div class="s">Concept · Mechanism</div></div>
+<div class="st" style="left:83%"><div class="n">04</div><div class="t">Build</div><div class="s">Hardware · Form · Final</div></div>
+</div>
+</div>
+</section>
+
+<!-- 01 -->
+<section style="padding:90px 48px 0"><div class="cs ch ch-a"><div><div class="no2">01</div>
+<h3 class="ttl">What if the headset is the problem?</h3>
+<div class="tg">Follow-up research · Interviews · Synthesis</div>
+<div class="row"><div class="lb">THE TURN</div><div class="tx">I designed DotDot as an XR focus companion. Thinking through longer study sessions, I noticed something I had designed past: <b>head-worn XR isn’t equally accessible.</b> Headaches, motion sickness, glasses and light sensitivity can rule it out for the very learners who need focus support.</div></div>
+<div class="row"><div class="lb">WHO I ASKED</div><div class="tx">After informal testing of DotDot with peers, I interviewed three long-session learners who avoided XR when studying. I wasn’t defending the product. I wanted the barriers in their words.</div></div>
+<div class="call"><span class="note">the call I made</span><p>Keep the support. Move it off the face and into the room.</p></div></div>
+<div class="figs"><div class="zbg"><img class="gh" src="assets/dotty/ghost.webp" alt="DotDot, the mixed-reality companion"><div class="gn note">DotDot,<br>my MR<br>companion</div><img class="vr" src="assets/dotty/vr1.webp" alt="A woman pinching the bridge of her nose and pressing her head, wearing a VR headset" loading="lazy"><span class="zc" style="right:6%;top:14%">Physical discomfort</span><span class="zc" style="left:5%;bottom:14%">Light sensitivity</span><span class="zc" style="right:7%;bottom:9%">Visual fatigue</span></div></div></div></section>
+
+<section style="padding:0 48px"><div class="wide"><div class="vp"><div class="vh"><div class="wl">What three interviews said</div><span class="note">same finding, three different bodies</span></div><div class="g3 stg">
+<div class="gl zin"><div class="av" style="background:linear-gradient(135deg,#5E77A3,#2A476F)">D</div><div class="nm2">Dexter</div><div class="tg2"><span>High myopia</span><span>Avoids head-worn displays</span><span>Eye strain</span></div><q>“My eyes get tired fast. I don’t want anything that adds more visual load.”</q><div class="tk2"><i>TAKEAWAY</i>Another visual layer adds fatigue.</div></div>
+<div class="gl zin"><div class="av" style="background:linear-gradient(135deg,#DAA21B,#B57F00)">S</div><div class="nm2">Shawn</div><div class="tg2"><span>Motion-sickness prone</span><span>Sensitive to visual motion</span></div><q>“If the visuals feel like they’re moving or shifting, I get uncomfortable fast.”</q><div class="tk2"><i>TAKEAWAY</i>Stability matters more than richness.</div></div>
+<div class="gl zin"><div class="av" style="background:linear-gradient(135deg,#9CCBF2,#5E77A3)">S</div><div class="nm2">Sherry</div><div class="tg2"><span>Headache-prone</span><span>Light-sensitive</span><span>Prefers physical objects</span></div><q>“Bright light is a trigger for me. I prefer cues that stay soft and predictable.”</q><div class="tk2"><i>TAKEAWAY</i>Low-intensity physical cues.</div></div>
+</div></div>
+<div class="vp"><div class="ins" style="margin-top:0"><p><span>Design implication:</span> shift the cues from the body and the screen into the physical environment, keeping a peripheral presence and the user’s control.</p><div class="zpr"><span><i>01</i>Peripheral, not immersive</span><span><i>02</i>Low visual demand</span><span><i>03</i>Easy to ignore</span><span><i>04</i>Physically grounded</span></div></div></div>
+</div></section>
+
+<!-- 02 -->
+<section style="padding:150px 48px 0"><div class="cs ch ch-b"><div class="figs"><div class="gl pc"><div class="ph2"><img src="assets/dotty/persona.webp" alt="A student in a cream knit sweater reading at her desk" loading="lazy"></div><div class="bd"><h4>Maya</h4><div class="sb">Graduate student · a composite of the three interviews</div><div class="qq">“I prefer cues that stay soft and predictable.”</div><ul><li>Studies in long, solo sessions</li><li>Eye strain and light sensitivity</li><li>Avoids anything head-worn or screen-based</li></ul><p>Wants help staying on track, <b>but not at the cost of her eyes or her sense of control.</b></p></div></div></div><div><div class="no2">02</div>
+<h3 class="ttl">When does focus break, and what helps without costing more?</h3>
+<div class="tg">Persona · Journey mapping · Design strategy</div>
+<div class="row"><div class="lb">MEET MAYA</div><div class="tx">A composite built from three interviews. She is motivated, and her limits are physical: <b>she can’t afford more visual load, and she won’t accept being judged by a tool.</b></div></div>
+<div class="row"><div class="lb">ONE LONG SESSION</div><div class="tx">I mapped a study session as it actually goes: settled, drifting, caught, resting. The critical moment is <b>the second drift,</b> when guilt arrives and a harsh cue would make it worse.</div></div>
+<div class="call"><span class="note">the call I made</span><p>Design the second drift. A cue that is easy to ignore can’t make it worse.</p></div></div></div></section>
+
+<section style="padding:0 48px"><div class="wide"><div class="vp"><div class="vh"><div class="wl">One study session, with Dotty on the desk</div><span class="note">tap a stop · or watch it walk</span></div>
+<div class="jm flat" id="jm"><svg viewBox="0 0 1280 330" aria-hidden="true" preserveAspectRatio="none"><defs><filter id="jsh" x="-5%" y="-20%" width="110%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#2A476F" flood-opacity=".14"/></filter></defs><path d="M30.0 147.3 C39.9 147.3 43.4 158.1 89.6 147.3 C135.8 136.5 234.7 84.0 307.2 82.5 C379.7 81.0 450.1 113.4 524.8 138.5 C599.5 163.5 678.4 234.7 755.2 232.8 C832.0 230.8 913.1 152.7 985.6 126.7 C1058.1 100.7 1146.3 85.0 1190.4 76.6 C1234.5 68.3 1240.1 76.6 1250.0 76.6" fill="none" stroke="#fff" stroke-opacity=".78" stroke-width="30" stroke-linecap="round" filter="url(#jsh)"/><path class="trail" d="M30.0 147.3 C39.9 147.3 43.4 158.1 89.6 147.3 C135.8 136.5 234.7 84.0 307.2 82.5 C379.7 81.0 450.1 113.4 524.8 138.5 C599.5 163.5 678.4 234.7 755.2 232.8 C832.0 230.8 913.1 152.7 985.6 126.7 C1058.1 100.7 1146.3 85.0 1190.4 76.6 C1234.5 68.3 1240.1 76.6 1250.0 76.6" fill="none" stroke="#5E77A3" stroke-width="3.5" stroke-linecap="round"/><path id="jprog" d="M30.0 147.3 C39.9 147.3 43.4 158.1 89.6 147.3 C135.8 136.5 234.7 84.0 307.2 82.5 C379.7 81.0 450.1 113.4 524.8 138.5 C599.5 163.5 678.4 234.7 755.2 232.8 C832.0 230.8 913.1 152.7 985.6 126.7 C1058.1 100.7 1146.3 85.0 1190.4 76.6 C1234.5 68.3 1240.1 76.6 1250.0 76.6" fill="none" stroke="#2A476F" stroke-width="6" stroke-linecap="round"/><g id="jmark"><circle r="19" fill="#DAA21B" fill-opacity=".28"/><circle r="9" fill="#2A476F" stroke="#fff" stroke-width="3"/></g></svg><button class="jn up on" type="button" data-i="0" style="--x:7.00%;--y:44.64%" aria-label="00 Start a session">00<span class="jl">Start a session</span></button><button class="jn up" type="button" data-i="1" style="--x:24.00%;--y:25.00%" aria-label="01 Settled focus">01<span class="jl">Settled focus</span></button><button class="jn up" type="button" data-i="2" style="--x:41.00%;--y:41.96%" aria-label="02 Light distraction">02<span class="jl">Light distraction</span></button><button class="jn dn br" type="button" data-i="3" style="--x:59.00%;--y:70.54%" aria-label="03 Heavy distraction">03<span class="jl">Heavy distraction</span></button><button class="jn up" type="button" data-i="4" style="--x:77.00%;--y:38.39%" aria-label="04 Time to rest">04<span class="jl">Time to rest</span></button><button class="jn up" type="button" data-i="5" style="--x:93.00%;--y:23.21%" aria-label="05 Resume or end">05<span class="jl">Resume or end</span></button></div>
+<div class="gl jd" id="jd"><div class="jh"><div class="jk"><span id="jdn">00 / 06</span><em id="jde" hidden>the breaking point</em></div><h5 id="jdt">Start a session</h5></div><div class="cl"><i>YOU</i><p id="jyou"></p></div><div class="cl"><i>DOTTY</i><p id="jdot"></p></div><div class="cl"><i>THE CUE</i><p class="dc"><u id="jdc"></u><span id="jdcn"></span></p></div></div>
+<div class="jlist"><div class="gl pn"><div class="n">00<i></i></div><b>Start a session</b><p><b style="display:inline;font-size:14px;color:#5E77A3">You: </b>Books open, phone face down. Not yet in the zone.</p><p style="margin-top:8px"><b style="display:inline;font-size:14px;color:#5E77A3">Dotty: </b>Dotty is dark and silent. Pressing Button A starts the session.</p></div><div class="gl pn"><div class="n">01<i></i></div><b>Settled focus</b><p><b style="display:inline;font-size:14px;color:#5E77A3">You: </b>Reading flows. Nothing is asked of you.</p><p style="margin-top:8px"><b style="display:inline;font-size:14px;color:#5E77A3">Dotty: </b>Quietly present on the desk, with no light, no text and no timer on your face.</p></div><div class="gl pn"><div class="n">02<i></i></div><b>Light distraction</b><p><b style="display:inline;font-size:14px;color:#5E77A3">You: </b>A text buzzes in your head, a roommate walks past. Attention slips a little.</p><p style="margin-top:8px"><b style="display:inline;font-size:14px;color:#5E77A3">Dotty: </b>The light shifts warm and slow. One press of Button B acknowledges it and focus carries on.</p></div><div class="gl pn"><div class="n">03<i></i></div><b>Heavy distraction</b><p><b style="display:inline;font-size:14px;color:#5E77A3">You: </b>Ten minutes gone. You notice, and the guilt starts.</p><p style="margin-top:8px"><b style="display:inline;font-size:14px;color:#5E77A3">Dotty: </b>A soft red glow and one brief sound invite you back. Ignoring it has no consequence: nothing is scored.</p></div><div class="gl pn"><div class="n">04<i></i></div><b>Time to rest</b><p><b style="display:inline;font-size:14px;color:#5E77A3">You: </b>Eyes tired, shoulders tight. You need a real pause.</p><p style="margin-top:8px"><b style="display:inline;font-size:14px;color:#5E77A3">Dotty: </b>A green glow suggests resting. No countdown and no screen to look at.</p></div><div class="gl pn"><div class="n">05<i></i></div><b>Resume or end</b><p><b style="display:inline;font-size:14px;color:#5E77A3">You: </b>You choose: resume, or call it a day.</p><p style="margin-top:8px"><b style="display:inline;font-size:14px;color:#5E77A3">Dotty: </b>Button B resumes. Button A ends the session and Dotty returns to a neutral, unlit state.</p></div></div>
+<div class="jlg"><i></i>the moment the design is built around</div></div></div></section>
+
+<section style="padding:0 48px"><div class="wide"><div class="vp"><div class="vh"><div class="wl">From constraints to strategy</div><span class="note">what I heard → what the system must do → how</span></div><div class="zmm stg">
+<div class="zrow"><div class="a sky"><h6>OBSERVED CONSTRAINTS</h6><div class="tg2"><span>Eye strain from prolonged reading</span><span>Brightness and contrast sensitivity</span><span>Layered interfaces overload</span><span>Screen-based reminders feel intrusive</span></div></div><div class="ar">→</div><div class="c">Reduce sensory load</div><div class="ar">→</div><div class="s gl"><h6>DESIGN STRATEGY</h6><ul><li>Avoid screens, text and high-contrast visuals.</li><li>Use soft, low-intensity, non-flashing cues.</li><li>Keep feedback calm and unobtrusive.</li></ul></div></div>
+<div class="zrow"><div class="a sky"><h6>OBSERVED CONSTRAINTS</h6><div class="tg2"><span>Discomfort with head-worn devices</span><span>Heat and pressure over long sessions</span><span>Glasses incompatibility</span><span>Wearable cues feel too close</span></div></div><div class="ar">→</div><div class="c">Stay peripheral and ignorable</div><div class="ar">→</div><div class="s gl"><h6>DESIGN STRATEGY</h6><ul><li>Place cues outside the main focus.</li><li>Allow awareness without task interruption.</li><li>Ignoring the system has no consequence.</li></ul></div></div>
+<div class="zrow"><div class="a sky"><h6>OBSERVED CONSTRAINTS</h6><div class="tg2"><span>Resistance to judgmental systems</span><span>Discomfort with automated decisions</span><span>Preference for self-regulated pacing</span><span>Notifications demand a response</span></div></div><div class="ar">→</div><div class="c">Preserve user control</div><div class="ar">→</div><div class="s gl"><h6>DESIGN STRATEGY</h6><ul><li>Cues are easy to dismiss or ignore.</li><li>No scoring, tracking or behavioral judgment.</li><li>The user decides when to engage or disengage.</li></ul></div></div>
+</div></div></div></section>
+
+<!-- 03 -->
+<section style="padding:150px 48px 0"><div class="cs ch ch-a"><div><div class="no2">03</div>
+<h3 class="ttl">What does support look like without a screen?</h3>
+<div class="tg">Concept definition · Behavior spec · Interaction principles</div>
+<div class="row"><div class="lb">THE CONCEPT</div><div class="tx">A <b>desk-based focus companion</b> that translates DotDot’s support into a physical, low-burden presence. It keeps what worked, a gentle and non-judgmental presence, and drops everything that costs eyes.</div></div>
+<div class="row"><div class="lb">MY JOB ON THE TEAM</div><div class="tx">Hardware means three people building three things that must feel like one. So I wrote the behavior down first: <b>which states exist, what each looks and sounds like, and what the user can do.</b> The board, the firmware and the shell were all built to that spec.</div></div>
+<div class="call"><span class="note">the call I made</span><p>Ignoring Dotty should cost nothing. No scores, no streaks, no consequences.</p></div></div>
+<div class="figs"><div class="zxl"><div class="zx a"><span class="zl">DOTDOT · ON YOUR FACE</span><img src="assets/dotty/ghost.webp" alt="DotDot" loading="lazy"><div class="zt"><span>Headset</span><span>3D interface</span><span>Always-on visuals</span></div></div><div class="zxa">&#8594;</div><div class="zx b zst" style="--c:#FFC85A;--ga:.55;--lo:.5"><span class="zl">DOTTY · ON YOUR DESK</span><svg class="zp" viewBox="0 0 800 460" aria-hidden="true"><defs>
+<radialGradient id="yzb" cx="38%" cy="26%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#EEF1F6"/><stop offset="1" stop-color="#B9C3D3"/></radialGradient>
+<linearGradient id="yzs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9EDF3"/><stop offset="1" stop-color="#C3CCDA"/></linearGradient>
+<filter id="yzbl" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="30"/></filter>
+<filter id="yzbl2" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+<clipPath id="yzbc"><path d="M150 305 C150 225 270 178 400 178 C540 178 650 225 650 300 C650 336 560 360 400 360 C240 360 150 342 150 305Z"/></clipPath></defs>
+<ellipse class="halo" cx="400" cy="368" rx="360" ry="62" filter="url(#yzbl)"/>
+<ellipse cx="400" cy="372" rx="250" ry="24" fill="#000" opacity=".4" filter="url(#yzbl2)"/>
+<path d="M150 305 C150 225 270 178 400 178 C540 178 650 225 650 300 C650 336 560 360 400 360 C240 360 150 342 150 305Z" fill="url(#yzb)"/>
+<g clip-path="url(#yzbc)"><path class="lit" d="M150 305 C150 225 270 178 400 178 C540 178 650 225 650 300 C650 336 560 360 400 360 C240 360 150 342 150 305Z"/><ellipse class="glo" cx="360" cy="270" rx="230" ry="80" filter="url(#yzbl2)"/></g>
+<path d="M566 222 C616 238 648 266 650 300 C644 324 606 340 560 344 C574 312 576 264 566 222Z" fill="url(#yzs)" opacity=".92"/>
+<rect x="580" y="256" width="20" height="56" rx="10" fill="#fff" stroke="#B3BDCC" stroke-width="2" transform="rotate(8 590 284)"/>
+<rect x="610" y="261" width="20" height="56" rx="10" fill="#fff" stroke="#B3BDCC" stroke-width="2" transform="rotate(8 620 289)"/>
+<g stroke="#B3BDCC" stroke-width="3" stroke-linecap="round"><path d="M184 322 L246 334"/><path d="M178 310 L240 322"/><path d="M174 298 L234 310"/></g>
+<ellipse cx="300" cy="212" rx="90" ry="22" fill="#fff" opacity=".7" transform="rotate(-10 300 212)"/>
+<g><path class="rip" d="M96 150 q26 -34 62 -16"/><path class="rip r2" d="M80 122 q38 -52 90 -22"/><path class="rip r3" d="M64 94 q50 -70 118 -28"/></g>
+</svg><div class="zt"><span>Soft light</span><span>One sound</span><span>Two buttons</span></div></div></div></div></div></section>
+
+<section style="padding:0 48px"><div class="wide"><div class="vp"><div class="wl">What it is, and what it isn’t</div><div class="cmp"><div class="gl on"><h5>What it is</h5><div class="row2">A physical desk companion</div><div class="row2">An ambient focus presence</div><div class="row2">Peripheral, optional support</div></div><div class="gl"><h5>What it isn’t</h5><div class="row2 znot">Wearable</div><div class="row2 znot">Screen-based</div><div class="row2 znot">A timer or tracker</div></div></div></div></div></section>
+
+<section style="padding:0 48px"><div class="wide sp"><div class="vp"><div class="vh"><div class="wl">The core mechanism: how it decides</div><span class="note">notices → decides → cues</span></div>
+<div class="zsys stg">
+<div class="zcol"><h6>INPUT · WHAT IT NOTICES</h6>
+<div class="gl zmod"><img src="assets/dotty/sound.webp" alt="Sound sensor module" loading="lazy"><div><b>Sound sensor</b><p>Detects sudden or sustained noise changes.</p></div></div>
+<div class="gl zmod"><img src="assets/dotty/pir.webp" alt="PIR motion sensor" loading="lazy"><div><b>PIR motion sensor</b><p>Detects movement near the desk.</p></div></div></div>
+<div class="zar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+<div class="zcore"><div><h6>CORE CONTROL</h6><b style="margin-top:10px">ESP32</b></div><div class="zchip"></div><p>Counts signals over a time window, keeps the state, and times the response. Small signals build up and only sustained ones change the light.</p></div>
+<div class="zar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+<div class="zcol"><h6>OUTPUT · HOW IT CUES</h6>
+<div class="gl zmod"><img src="assets/dotty/ring.webp" alt="LED ring" loading="lazy"><div><b>LED ring</b><p>The primary ambient visual cue.</p></div></div>
+<div class="gl zmod"><img src="assets/dotty/buzzer.webp" alt="Buzzer" loading="lazy"><div><b>Buzzer</b><p>An auditory cue, only for heavier distraction.</p></div></div></div>
+</div>
+<div class="gl zctl stg"><h6>USER<br>CONTROLS</h6><div class="it"><img src="assets/dotty/btn.webp" alt="Button A" loading="lazy"><div><b>Button A</b><p>Power: start and end a session</p></div></div><div class="it"><img src="assets/dotty/hand.webp" alt="A finger pressing a button" loading="lazy" style="margin:-14px 0"><div><b>Button B</b><p>Confirm and resume</p></div></div></div>
+</div></div></section>
+
+<section style="padding:0 48px"><div class="wide sp"><div class="vp"><div class="vh"><div class="wl">One session, five states</div><span class="note">tap a state</span></div>
+<div class="ap rev" id="zap"><div class="apl"><button class="pill on" type="button" aria-expanded="true"><div class="hd"><span class="pl"></span><span class="tt">Start</span><span class="lv2">01</span></div><div class="bd"><div><p>Dotty stays dark until you begin. <b>You:</b> press Button A.</p></div></div></button><button class="pill" type="button" aria-expanded="false"><div class="hd"><span class="pl"></span><span class="tt">Light distraction</span><span class="lv2">02</span></div><div class="bd"><div><p>Small signals build up. The light shifts warm and slow. <b>You:</b> press Button B to acknowledge. Focus continues.</p></div></div></button><button class="pill" type="button" aria-expanded="false"><div class="hd"><span class="pl"></span><span class="tt">Heavy distraction</span><span class="lv2">03</span></div><div class="bd"><div><p>Signals keep building. A soft red light and one brief sound invite you back. <b>You:</b> press B, or ignore it. Nothing is scored.</p></div></div></button><button class="pill" type="button" aria-expanded="false"><div class="hd"><span class="pl"></span><span class="tt">Break</span><span class="lv2">04</span></div><div class="bd"><div><p>A green glow suggests it’s time to rest. <b>You:</b> pause, then press B to resume.</p></div></div></button><button class="pill" type="button" aria-expanded="false"><div class="hd"><span class="pl"></span><span class="tt">End</span><span class="lv2">05</span></div><div class="bd"><div><p>Dotty returns to a neutral, unlit state. <b>You:</b> press Button A to end the session.</p></div></div></button></div>
+<div class="aps zst" id="zst" data-s="0" data-hand="1">
+<svg class="zp" viewBox="0 0 800 460" aria-hidden="true"><defs>
+<radialGradient id="zzb" cx="38%" cy="26%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#EEF1F6"/><stop offset="1" stop-color="#B9C3D3"/></radialGradient>
+<linearGradient id="zzs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9EDF3"/><stop offset="1" stop-color="#C3CCDA"/></linearGradient>
+<filter id="zzbl" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="30"/></filter>
+<filter id="zzbl2" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+<clipPath id="zzbc"><path d="M150 305 C150 225 270 178 400 178 C540 178 650 225 650 300 C650 336 560 360 400 360 C240 360 150 342 150 305Z"/></clipPath></defs>
+<ellipse class="halo" cx="400" cy="368" rx="360" ry="62" filter="url(#zzbl)"/>
+<ellipse cx="400" cy="372" rx="250" ry="24" fill="#000" opacity=".4" filter="url(#zzbl2)"/>
+<path d="M150 305 C150 225 270 178 400 178 C540 178 650 225 650 300 C650 336 560 360 400 360 C240 360 150 342 150 305Z" fill="url(#zzb)"/>
+<g clip-path="url(#zzbc)"><path class="lit" d="M150 305 C150 225 270 178 400 178 C540 178 650 225 650 300 C650 336 560 360 400 360 C240 360 150 342 150 305Z"/><ellipse class="glo" cx="360" cy="270" rx="230" ry="80" filter="url(#zzbl2)"/></g>
+<path d="M566 222 C616 238 648 266 650 300 C644 324 606 340 560 344 C574 312 576 264 566 222Z" fill="url(#zzs)" opacity=".92"/>
+<rect x="580" y="256" width="20" height="56" rx="10" fill="#fff" stroke="#B3BDCC" stroke-width="2" transform="rotate(8 590 284)"/>
+<rect x="610" y="261" width="20" height="56" rx="10" fill="#fff" stroke="#B3BDCC" stroke-width="2" transform="rotate(8 620 289)"/>
+<g stroke="#B3BDCC" stroke-width="3" stroke-linecap="round"><path d="M184 322 L246 334"/><path d="M178 310 L240 322"/><path d="M174 298 L234 310"/></g>
+<ellipse cx="300" cy="212" rx="90" ry="22" fill="#fff" opacity=".7" transform="rotate(-10 300 212)"/>
+<g><path class="rip" d="M96 150 q26 -34 62 -16"/><path class="rip r2" d="M80 122 q38 -52 90 -22"/><path class="rip r3" d="M64 94 q50 -70 118 -28"/></g>
+</svg>
+<img class="zh" src="assets/dotty/hand.webp" alt="">
+<div class="zmeter"><div class="tp"><span>SIGNALS IN THE TIME WINDOW</span><span id="zml">0</span></div><span class="zbar"><i></i><b class="th" style="left:40%"></b><b class="th" style="left:76%"></b><em class="tl2" style="left:40%;font-style:normal">light cue</em><em class="tl2" style="left:76%;font-style:normal">heavy cue</em></span><div style="height:22px"></div></div>
+<span class="badge" id="zbd">STATE 1 / 5</span>
+</div></div></div></div></section>
+
+<!-- 04 -->
+<section style="padding:150px 48px 0"><div class="cs ch ch-b"><div class="figs"><div class="dk" style="background:#0d1627"><img class="dd-i" src="assets/dotty/proto.webp" alt="The working prototype: a blue LED ring glowing beside the ESP32 board" loading="lazy"></div></div><div><div class="no2">04</div>
+<h3 class="ttl">How do you make a feeling out of a circuit board?</h3>
+<div class="tg">Hardware · PCB · Firmware · Prototype</div>
+<div class="row"><div class="lb">TWO SENSORS, TWO CUES, TWO BUTTONS</div><div class="tx">Sound and motion in, light and sound out, two buttons for the person. That’s <b>the whole interface,</b> and every part earns its place by serving the spec.</div></div>
+<div class="row"><div class="lb">A BOARD, NOT A BREADBOARD</div><div class="tx">I defined what the board had to do: which sensors, which cues, which controls. A teammate engineered the schematic and PCB layout. We went from firmware to a fabricated, soldered board that <b>runs the whole system.</b></div></div>
+<div class="call"><span class="note">the call I made</span><p>Own the behavior, and let the people closest to the copper own the board.</p></div></div></div></section>
+
+<section style="padding:0 48px"><div class="wide"><div class="vp"><div class="vh"><div class="wl">From firmware to a working board</div><span class="note">swipe, tap a card, or let it play</span></div><div class="rt bl" id="rail"><figure class="rc on" data-i="0"><img src="assets/dotty/code.webp" alt="ESP32 firmware" loading="lazy"><figcaption class="rcap"><i>01 / 09</i><b>ESP32 firmware</b><p>State logic written in Arduino C++: sensing, a rolling time window, and cue timing.</p></figcaption></figure><figure class="rc" data-i="1"><img src="assets/dotty/sch.webp" alt="Circuit schematic" loading="lazy"><figcaption class="rcap"><i>02 / 09</i><b>Circuit schematic</b><p>Every sensor, button and output mapped to a pin before a single wire was cut.</p></figcaption></figure><figure class="rc" data-i="2"><img src="assets/dotty/pcb.webp" alt="PCB layout" loading="lazy"><figcaption class="rcap"><i>03 / 09</i><b>PCB layout</b><p>Routing for the ESP32 socket, PIR, sound sensor, buzzer, LED strip and two buttons.</p></figcaption></figure><figure class="rc" data-i="3"><img src="assets/dotty/copper.webp" alt="Copper preview" loading="lazy"><figcaption class="rcap"><i>04 / 09</i><b>Copper preview</b><p>Checking the copper layer before sending the board to fabrication.</p></figcaption></figure><figure class="rc" data-i="4"><img src="assets/dotty/comps.webp" alt="Parts and fabricated board" loading="lazy"><figcaption class="rcap"><i>05 / 09</i><b>Parts and fabricated board</b><p>The bare board arrives next to headers, sensors and modules.</p></figcaption></figure><figure class="rc" data-i="5"><img src="assets/dotty/base.webp" alt="Assembled PCB base" loading="lazy"><figcaption class="rcap"><i>06 / 09</i><b>Assembled PCB base</b><p>Sockets and buttons soldered. Ready to take the ESP32 and sensors.</p></figcaption></figure><figure class="rc" data-i="6"><img src="assets/dotty/front.webp" alt="Assembled, front" loading="lazy"><figcaption class="rcap"><i>07 / 09</i><b>Assembled, front</b><p>ESP32, PIR, buzzer and sound sensor in place, LED strip connected.</p></figcaption></figure><figure class="rc" data-i="7"><img src="assets/dotty/back.webp" alt="Assembled, back" loading="lazy"><figcaption class="rcap"><i>08 / 09</i><b>Assembled, back</b><p>Solder joints and traces, checked before first power-on.</p></figcaption></figure><figure class="rc" data-i="8"><img src="assets/dotty/proto.webp" alt="Working prototype" loading="lazy"><figcaption class="rcap"><i>09 / 09</i><b>Working prototype</b><p>First light. Sensing, control and feedback running as one ESP32 system.</p></figcaption></figure></div><div class="rn"><button type="button" id="rprev" aria-label="Previous">&#8592;</button><div class="dts"><span data-i="0" class="on"></span><span data-i="1"></span><span data-i="2"></span><span data-i="3"></span><span data-i="4"></span><span data-i="5"></span><span data-i="6"></span><span data-i="7"></span><span data-i="8"></span></div><button type="button" id="rnext" aria-label="Next">&#8594;</button></div></div></div></section>
+
+<!-- 05 -->
+<section style="padding:150px 48px 0"><div class="cs">
+<div style="display:flex;gap:48px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px"><div class="no2">05</div></div>
+<h3 class="ttl" style="max-width:760px">Three prints to get a button that feels right.</h3>
+<div class="tg">Industrial form · Rhino · 3D printing</div>
+<p class="tx" style="max-width:720px">Dotty lives on a desk, so it has to look like it belongs there. I started from calm objects, then let the hand correct the eye.</p>
+</div></section>
+<section style="padding:0 48px"><div class="wide" style="margin-top:32px"><div class="vp"><div class="vh"><div class="wl">From mood to object</div></div><div class="zpd stg">
+<div class="gl"><i>01 · MOOD BOARD</i><b>Soft, quiet objects</b><p>Pebbles, shells, diffused lamps and stones: things you’d happily keep within reach.</p></div>
+<div class="gl"><i>02 · SKETCHES</i><b>Four constraints</b><p>Low visual weight. A diffused light surface. Buttons within reach. A soft silhouette.</p></div>
+<div class="gl"><i>03 · DIGITAL MODELING</i><b>Three versions</b><p>Each modeled in Rhino and printed to test, not to display.</p></div>
+<div class="gl"><i>04 · FABRICATION</i><b>Print, assemble, press</b><p>Printed on a Bambu Lab printer, PETG first and then PLA, then fitted around the board.</p></div>
+</div></div>
+<div class="vp"><div class="vh"><div class="wl">What each print taught me</div><span class="note">the button was the hard part</span></div><div class="zv stg">
+<div class="gl"><div class="dg"><svg viewBox="0 0 320 150" role="img" aria-label="Button profile, version 1"><path d="M20 128 L300 128" stroke="#C9D6E8" stroke-width="3" stroke-linecap="round"/><path d="M30 128 C30 80 80 50 150 50 L230 50 C262 50 290 70 290 128Z" fill="#fff" stroke="#9FB2CC" stroke-width="3"/><path d="M232 70 q8 12 0 24" fill="none" stroke="#C9433F" stroke-width="4" stroke-linecap="round"/><path d="M226 66 l16 4 M226 98 l16 -4" stroke="#9FB2CC" stroke-width="3"/><path d="M292 40 L248 76" stroke="#5E77A3" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M252 62 l-6 16 16 -6z" fill="#5E77A3"/><text x="160" y="28" text-anchor="middle" font-size="13" fill="#5E77A3" font-family="Figtree,sans-serif" font-weight="600" letter-spacing="1.6">SMALL · CONCAVE</text></svg></div><div class="tx3"><div class="vn"><em>V1</em>PETG</div><h5>Rough, and too small to press</h5><p>The coarse finish made it feel unfinished, and the <b>undersized buttons</b> were imprecise to find and press.</p></div></div>
+<div class="gl"><div class="dg"><svg viewBox="0 0 320 150" role="img" aria-label="Button profile, version 2"><path d="M20 128 L300 128" stroke="#C9D6E8" stroke-width="3" stroke-linecap="round"/><path d="M30 128 C30 80 80 50 150 50 L230 50 C262 50 290 70 290 128Z" fill="#fff" stroke="#9FB2CC" stroke-width="3"/><rect x="244" y="62" width="14" height="44" rx="7" fill="#EEF6FF" stroke="#9FB2CC" stroke-width="3"/><path d="M292 40 L262 74" stroke="#5E77A3" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M296 84 L264 84" stroke="#C9433F" stroke-width="3" stroke-linecap="round"/><path d="M270 78 l-8 6 8 6" fill="none" stroke="#C9433F" stroke-width="3" stroke-linecap="round"/><text x="160" y="28" text-anchor="middle" font-size="13" fill="#5E77A3" font-family="Figtree,sans-serif" font-weight="600" letter-spacing="1.6">LARGER · VERTICAL</text></svg></div><div class="tx3"><div class="vn"><em>V2</em>PLA</div><h5>Smoother, still awkward</h5><p>PLA <b>improved the surface</b> and the buttons grew, but the vertical face made pressing feel unnatural.</p></div></div>
+<div class="gl fin"><div class="dg"><svg viewBox="0 0 320 150" role="img" aria-label="Button profile, version 3"><path d="M20 128 L300 128" stroke="#C9D6E8" stroke-width="3" stroke-linecap="round"/><path d="M30 128 C30 80 80 50 150 50 L230 50 C262 50 290 70 290 128Z" fill="#fff" stroke="#9FB2CC" stroke-width="3"/><path d="M226 60 q22 -8 30 8 q8 20 -2 40 q-16 4 -32 -2z" fill="#EEF6FF" stroke="#2A476F" stroke-width="3"/><path d="M292 34 L256 70" stroke="#2A476F" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M262 56 l-6 16 16 -6z" fill="#2A476F"/><text x="160" y="28" text-anchor="middle" font-size="13" fill="#2A476F" font-family="Figtree,sans-serif" font-weight="600" letter-spacing="1.6">TILTED · CONVEX</text></svg></div><div class="tx3"><div class="vn"><em>V3</em>FINAL</div><h5>Designed for touch</h5><p>The button surface was <b>tilted and redesigned from concave to convex</b>, so it reads clearly under a finger and presses comfortably.</p></div></div>
+</div></div></div></section>
+
+<!-- 06 -->
+<section style="padding:150px 48px 0"><div class="cs">
+<div class="no2">06</div>
+<h3 class="ttl" style="max-width:760px">One quiet object, five states.</h3>
+<div class="tg">Final product · Light, sound and touch</div>
+</div></section>
+<section style="padding:0 48px"><div class="wide" style="margin-top:32px"><div class="vp"><div class="zfp stg"><div class="ph3"><img src="assets/dotty/cover.webp" alt="The Dotty Desk Beacon on a student’s desk beside open books" loading="lazy"></div><div class="zst5">
+<div class="gl zrw"><div class="im"><img src="assets/dotty/st_start.webp" alt="Dotty off, a finger about to press the button" loading="lazy"></div><div><b>Start</b><p>Dotty remains off until a study session begins.</p></div></div>
+<div class="gl zrw s1"><div class="im"><img src="assets/dotty/st_light.webp" alt="Dotty glowing soft yellow" loading="lazy" style="object-position:50% 40%"></div><div><b>Light distraction</b><p>The light subtly shifts to signal minor distraction. Press to acknowledge. Focus continues.</p></div></div>
+<div class="gl zrw s2"><div class="im"><img src="assets/dotty/st_heavy.webp" alt="Dotty glowing soft red with a sound icon" loading="lazy"></div><div><b>Heavy distraction</b><p>A red light with a brief sound invites you to refocus.</p></div></div>
+<div class="gl zrw s3"><div class="im"><img src="assets/dotty/st_break.webp" alt="Dotty glowing green" loading="lazy"></div><div><b>Break</b><p>A green light suggests it’s time to rest.</p></div></div>
+<div class="gl zrw"><div class="im"><img src="assets/dotty/st_end.webp" alt="Dotty unlit, a finger pressing the button to end" loading="lazy"></div><div><b>End</b><p>Dotty returns to a neutral, unlit state.</p></div></div>
+</div></div></div></div></section>
+
+<!-- ROLE -->
+<section style="padding:150px 48px 0"><div class="cs">
+<h2 class="h2 rv" style="margin:0 0 48px;font-size:clamp(40px,4.4vw,60px);max-width:900px">What a product lead does on a hardware team.</h2>
+<div class="zrole stg">
+<div class="gl"><i>FRAME</i><b>Question my own product</b><p>I took DotDot’s own users seriously, found who it excluded, and turned that into the project’s brief.</p></div>
+<div class="gl"><i>SPECIFY</i><b>Write the behavior down</b><p>Five states, their cues and the two buttons. One spec that the board, firmware and shell could all be built to.</p></div>
+<div class="gl"><i>COORDINATE</i><b>Keep it one product</b><p>Research, project management and the product idea were mine. A teammate engineered the PCB.</p></div>
+</div></div></section>
+
+<!-- TAKEAWAYS -->
+<section style="padding:170px 48px 0">
+<div class="cs g12" style="align-items:start">
+<h2 class="h2 rv" style="grid-column:1/6;margin:0;font-size:clamp(40px,4.4vw,60px)">What I’d bring to the next problem</h2>
+<div style="grid-column:7/13">
+<div class="tk"><b>01</b><p>Test the platform, not just the feature. Your own users will show you who it leaves out.</p></div>
+<div class="tk"><b>02</b><p>Translate a behavior, don’t port a product. Same support, a different medium.</p></div>
+<div class="tk"><b>03</b><p>Design for ignorability. The best cue is one you can skip at no cost.</p></div>
+<div class="tk"><b>04</b><p>Let the hand decide. Prototype the touch before you trust the render.</p></div>
+</div>
+</div>
+</section>
+
+<div style="text-align:center;padding:110px 48px 110px"><a class="big" href="work.html"><span aria-hidden="true" style="margin-right:2px">&#8592;</span> Back to all work</a></div>
+
+<section id="contact" class="ft" style="border-top:1px solid #14233A;margin:0 max(48px,calc((100% - 1280px)/2));padding:56px 0 40px">
+<div style="display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap;align-items:flex-end">
+<h2 class="h2" style="margin:0;font-size:clamp(56px,7.4vw,112px)">Let’s make something <span class="hl">useful.</span></h2>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:18px;font-weight:500;min-width:260px">
+<span class="note" style="font-size:20px;color:#5E77A3">or just say hi :)</span>
+<a class="u" href="mailto:wentaotang2028@u.northwestern.edu" style="align-self:flex-start">wentaotang2028@u.northwestern.edu</a>
+<div style="display:flex;gap:20px"><a class="u" href="https://www.linkedin.com/in/wentaotang/">LinkedIn</a></div>
+</div>
+</div>
+<div style="margin-top:72px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:#5E77A3"><span>© Wentao Tang</span></div>
+</section>
+</div>
+
+
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* pill selector -> Dotty state */
+var zap=document.getElementById('zap'),zst=document.getElementById('zst');
+if(zap){
+  var ST=[{"t": "Start", "n": "01", "p": "Dotty stays dark until you begin. <b>You:</b> press Button A.", "c": "#FFFFFF", "ga": 0, "lo": 0, "m": 0, "ml": "0", "hand": 1}, {"t": "Light distraction", "n": "02", "p": "Small signals build up. The light shifts warm and slow. <b>You:</b> press Button B to acknowledge. Focus continues.", "c": "#FFC85A", "ga": 0.55, "lo": 0.55, "m": 46, "ml": "building", "hand": 1}, {"t": "Heavy distraction", "n": "03", "p": "Signals keep building. A soft red light and one brief sound invite you back. <b>You:</b> press B, or ignore it. Nothing is scored.", "c": "#FF8E92", "ga": 0.62, "lo": 0.5, "m": 84, "ml": "sustained", "hand": 0}, {"t": "Break", "n": "04", "p": "A green glow suggests it’s time to rest. <b>You:</b> pause, then press B to resume.", "c": "#8FE0B4", "ga": 0.55, "lo": 0.5, "m": 8, "ml": "reset", "hand": 1}, {"t": "End", "n": "05", "p": "Dotty returns to a neutral, unlit state. <b>You:</b> press Button A to end the session.", "c": "#FFFFFF", "ga": 0, "lo": 0, "m": 0, "ml": "0", "hand": 1}],pills=[].slice.call(zap.querySelectorAll('.pill'));
+  function zset(n){var s=ST[n];
+    pills.forEach(function(p,k){p.classList.toggle('on',k===n);p.setAttribute('aria-expanded',k===n)});
+    zst.dataset.s=n;zst.dataset.hand=s.hand;
+    zst.style.setProperty('--c',s.c);zst.style.setProperty('--ga',s.ga);zst.style.setProperty('--lo',s.lo);zst.style.setProperty('--m',s.m+'%');
+    document.getElementById('zml').textContent=s.ml.toUpperCase();document.getElementById('zbd').textContent='STATE '+(n+1)+' / 5';}
+  pills.forEach(function(p,k){p.addEventListener('click',function(){zap.classList.add('user');zset(k)})});
+  zset(0);
+  if(!RM){var zi=0,zt=null;new IntersectionObserver(function(es){es.forEach(function(e){clearInterval(zt);if(e.isIntersecting&&!zap.classList.contains('user'))zt=setInterval(function(){if(zap.classList.contains('user')){clearInterval(zt);return}zi=(zi+1)%5;zset(zi)},3200)})},{threshold:.5}).observe(zap)}
+}
+/* film rail */
+var rail=document.getElementById('rail');
+if(rail){
+  var cards=[].slice.call(rail.querySelectorAll('.rc')),dts=[].slice.call(document.querySelectorAll('.rn .dts span')),N=cards.length,ri=0,ruser=false,rtm=null,ticking=false;
+  function mark(n){ri=n;cards.forEach(function(c,k){c.classList.toggle('on',k===n)});dts.forEach(function(d,k){d.classList.toggle('on',k===n)})}
+  function toCard(n,smooth){var c=cards[n];rail.scrollTo({left:c.offsetLeft-(rail.clientWidth-c.clientWidth)/2,behavior:(smooth&&!RM)?'smooth':'auto'});mark(n)}
+  rail.addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;var mid=rail.scrollLeft+rail.clientWidth/2,best=0,bd=1e9;cards.forEach(function(c,k){var d=Math.abs(c.offsetLeft+c.clientWidth/2-mid);if(d<bd){bd=d;best=k}});if(best!==ri)mark(best)})});
+  function stop(){ruser=true;clearInterval(rtm)}
+  cards.forEach(function(c,k){c.addEventListener('click',function(){stop();toCard(k,true)})});
+  dts.forEach(function(d,k){d.addEventListener('click',function(){stop();toCard(k,true)})});
+  document.getElementById('rprev').addEventListener('click',function(){stop();toCard((ri+N-1)%N,true)});
+  document.getElementById('rnext').addEventListener('click',function(){stop();toCard((ri+1)%N,true)});
+  rail.addEventListener('pointerdown',stop);rail.addEventListener('wheel',stop,{passive:true});
+  toCard(0,false);
+  if(!RM)new IntersectionObserver(function(es){es.forEach(function(e){clearInterval(rtm);if(e.isIntersecting&&!ruser)rtm=setInterval(function(){toCard((ri+1)%N,true)},4600)})},{threshold:.5}).observe(rail);
+}
+/* journey map */
+var jm=document.getElementById('jm');
+if(jm){
+  var D=[{"t": "Start a session", "you": "Books open, phone face down. Not yet in the zone.", "dot": "Dotty is dark and silent. Pressing Button A starts the session.", "c": "#FFFFFF", "b": false}, {"t": "Settled focus", "you": "Reading flows. Nothing is asked of you.", "dot": "Quietly present on the desk, with no light, no text and no timer on your face.", "c": "#E0F1FF", "b": false}, {"t": "Light distraction", "you": "A text buzzes in your head, a roommate walks past. Attention slips a little.", "dot": "The light shifts warm and slow. One press of Button B acknowledges it and focus carries on.", "c": "#FFC85A", "b": false}, {"t": "Heavy distraction", "you": "Ten minutes gone. You notice, and the guilt starts.", "dot": "A soft red glow and one brief sound invite you back. Ignoring it has no consequence: nothing is scored.", "c": "#FF8E92", "b": true}, {"t": "Time to rest", "you": "Eyes tired, shoulders tight. You need a real pause.", "dot": "A green glow suggests resting. No countdown and no screen to look at.", "c": "#8FE0B4", "b": false}, {"t": "Resume or end", "you": "You choose: resume, or call it a day.", "dot": "Button B resumes. Button A ends the session and Dotty returns to a neutral, unlit state.", "c": "#FFFFFF", "b": false}],svg=jm.querySelector('svg'),path=document.getElementById('jprog'),mark2=document.getElementById('jmark'),L=path.getTotalLength(),
+      nodes=[].slice.call(jm.querySelectorAll('.jn')),pos=[],cur=0,user=false,anim=0,mk=0;
+  nodes.forEach(function(n){var x=parseFloat(n.style.getPropertyValue('--x'))*12.8,y=parseFloat(n.style.getPropertyValue('--y'))*3.3,best=0,bd=1e9;
+    for(var l=0;l<=L;l+=3){var p=path.getPointAtLength(l),d=(p.x-x)*(p.x-x)+(p.y-y)*(p.y-y);if(d<bd){bd=d;best=l}}pos.push(best)});
+  path.style.strokeDasharray=L;path.style.strokeDashoffset=L;
+  function draw(l){path.style.strokeDashoffset=L-l;var p=path.getPointAtLength(l);mark2.setAttribute('transform','translate('+p.x+' '+p.y+')')}
+  function go(i,instant){
+    cur=i;nodes.forEach(function(n,k){n.classList.toggle('on',k===i)});
+    var d=D[i],c=document.getElementById('jd');document.getElementById('jdn').textContent=('0'+i).slice(-2)+' / 05';document.getElementById('jdt').textContent=d.t;
+    document.getElementById('jyou').textContent=d.you;document.getElementById('jdot').textContent=d.dot;document.getElementById('jde').hidden=!d.b;
+    c.style.setProperty('--dc',d.c);document.getElementById('jdc').style.setProperty('--dc',d.c);
+    document.getElementById('jdcn').textContent=({0:'Off',1:'Off',2:'Warm light',3:'Red light and one sound',4:'Green light',5:'Back to neutral'})[i];
+    c.classList.remove('sw');void c.offsetWidth;c.classList.add('sw');
+    var from=mk,to=pos[i],t0=performance.now(),dur=instant||RM?1:900;cancelAnimationFrame(anim);
+    (function f(t){var k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;mk=from+(to-from)*e;draw(mk);if(k<1)anim=requestAnimationFrame(f)})(t0);
+  }
+  nodes.forEach(function(n,k){n.addEventListener('click',function(){user=true;go(k)});n.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches){user=true;go(k)}});n.addEventListener('focus',function(){user=true;go(k)})});
+  go(0,true);
+  if(!RM)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!jm._t){jm._t=setInterval(function(){if(user){clearInterval(jm._t);return}go((cur+1)%nodes.length)},3600)}})},{threshold:.5}).observe(jm);
+}
+})();
+</script>
+
+</body>
+</html>
