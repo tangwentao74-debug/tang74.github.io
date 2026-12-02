@@ -281,7 +281,18 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 .hero .bub{position:absolute;left:84%;top:5%;white-space:nowrap;background:#fff;border-radius:16px;padding:10px 18px;font-family:'Architects Daughter',cursive;font-size:20px;color:#14233A;filter:drop-shadow(1.4px 0 0 #C9D6E8) drop-shadow(-1.4px 0 0 #C9D6E8) drop-shadow(0 1.4px 0 #C9D6E8) drop-shadow(0 -1.4px 0 #C9D6E8);transform-origin:0 100%;animation:bubIn .7s 1.2s cubic-bezier(.3,1.5,.4,1) backwards}
 .hero .bub::before{content:"";position:absolute;left:-13px;top:50%;margin-top:-10px;width:15px;height:20px;background:#fff;clip-path:polygon(100% 0,0 50%,100% 100%)}
 @keyframes bubIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-@media (max-width:860px){.hero .s5,.hero .s6,.hero .s7,.hero .s8,.hero .s9{display:none}.hero .s1{left:12px;right:12px;top:10%}.hero .s4,.hero .pk,.hero .s2,.hero .s3{display:none}
+
+.hero .tri{position:absolute;left:62%;right:40px;bottom:7.5%;z-index:4;font-weight:800;font-size:min(7.4vw,120px);line-height:1;letter-spacing:-.05em;user-select:none}
+.hero .tri span{display:block;width:max-content;cursor:default;transition:color .45s,transform .5s cubic-bezier(.3,1.4,.4,1),-webkit-text-stroke-color .45s}
+.hero .tri .t1{color:#C3DFF7}
+.hero .tri .t2{color:transparent;-webkit-text-stroke:2.5px #9CC4E8;margin-left:.55em}
+.hero .tri .t3{color:#B2D4F1;margin-left:.15em}
+.hero .tri .t3 i{display:inline-block;width:.17em;height:.17em;border-radius:50%;background:#DAA21B;margin-left:.04em;transition:transform .5s cubic-bezier(.3,1.6,.4,1)}
+.hero .tri .t1:hover{color:#2A476F;transform:translateX(14px)}
+.hero .tri .t2:hover{color:#DAA21B;-webkit-text-stroke-color:#DAA21B;transform:translateX(-14px)}
+.hero .tri .t3:hover{color:#546E98;transform:translateX(14px)}
+.hero .tri .t3:hover i{transform:translateY(-.3em) scale(1.25)}
+@media (max-width:860px){.hero .tri{display:none}.hero .s5,.hero .s6,.hero .s7,.hero .s8,.hero .s9{display:none}.hero .s1{left:12px;right:12px;top:10%}.hero .s4,.hero .pk,.hero .s2,.hero .s3{display:none}
 .hero .hcopy{left:20px;right:20px;top:auto;bottom:28px;transform:none;max-width:none}.hero .hl2{font-size:20px}.hero .bub{left:-62%;top:-2%;font-size:16px;padding:7px 12px}.hero .bub::before,.hero .bub::after{display:none}
 .hero .hav{left:auto!important;right:-2%!important;width:min(40vw,220px)!important;bottom:26%!important}}
 @media (prefers-reduced-motion:reduce){#lgf .m,.av *,.hero .sh{animation:none!important}}
@@ -306,8 +317,8 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 <div class="av" role="img" aria-label="Line drawing of Wentao waving hello"><img class="base" src="assets/new/av_base.png" alt=""><img class="spark" src="assets/new/av_spark.png" alt=""><div class="arm"><img class="fore" src="assets/new/av_fore.png" alt=""><img class="hand" src="assets/new/av_hand.png" alt=""></div></div>
 <div class="bub">hi, I'm Wentao <span style="display:inline-block;transform-origin:70% 70%;animation:hiw 2.4s ease-in-out infinite">👋</span></div>
 </div>
+<div class="tri in d3" aria-label="Product, Strategy, Design"><span class="t1">Product</span><span class="t2">Strategy</span><span class="t3">Design<i></i></span></div>
 <div class="hcopy in d2">
-<div class="hk">PRODUCT · STRATEGY · DESIGN</div>
 <p class="lead hl2">I work between business and product — turning market and user insights into things worth building.</p>
 </div>
 
