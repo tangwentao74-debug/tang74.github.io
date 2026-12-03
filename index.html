@@ -7,7 +7,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Architects+Daughter&display=swap" rel="stylesheet">
-<style>
+<style>/*mnR*/
 body{margin:0;background:#FFFFFF}
 a{color:inherit;text-decoration:none}
 .note{font-family:'Architects Daughter',cursive}
@@ -21,24 +21,35 @@ a{color:inherit;text-decoration:none}
 :root{--morph:cubic-bezier(.7,0,.2,1)}
 .logo{position:absolute;top:14px;left:16px;padding:16px 16px;font-size:16px;font-weight:600;z-index:30}
 .mn{position:absolute;top:20px;right:32px;z-index:20;outline:none;color:#14233A;width:126px;height:46px;transition:width .8s var(--morph),height .8s var(--morph)}
-.mn:hover,.mn:focus-within{width:330px;height:478px}
+@media (hover:hover) and (min-width:768px){.mn:hover,.mn:focus-within{width:330px;height:478px}}
+.mn.open{width:330px;height:478px}
 .ln{position:absolute;inset:0;background:#fff;border:2.5px solid #14233A;box-sizing:border-box;border-radius:24px 22px 26px 20px / 21px 26px 20px 24px;box-shadow:3px 4px 0 #2A476F;filter:url(#boil2);transition:border-radius .8s var(--morph),box-shadow .8s var(--morph)}
-.mn:hover .ln,.mn:focus-within .ln{border-radius:34px 28px 36px 26px / 28px 36px 26px 34px;box-shadow:7px 8px 0 #2A476F}
+@media (hover:hover) and (min-width:768px){.mn:hover .ln,.mn:focus-within .ln{border-radius:34px 28px 36px 26px / 28px 36px 26px 34px;box-shadow:7px 8px 0 #2A476F}}
+.mn.open .ln{border-radius:34px 28px 36px 26px / 28px 36px 26px 34px;box-shadow:7px 8px 0 #2A476F}
 .mb{position:absolute;left:0;top:0;width:100%;height:46px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:600;cursor:pointer;transition:opacity .25s ease .1s}
 .mb i{width:18px;height:11px;border-top:2px solid #14233A;border-bottom:2px solid #14233A;position:relative;border-radius:2px}
 .mb i:after{content:'';position:absolute;left:1px;right:-2px;top:3px;border-top:2px solid #14233A;border-radius:2px}
 .mb .note{display:none}
-.mn:hover .mb,.mn:focus-within .mb{opacity:0;transition:opacity .15s ease;pointer-events:none}
+@media (hover:hover) and (min-width:768px){.mn:hover .mb,.mn:focus-within .mb{opacity:0;transition:opacity .15s ease;pointer-events:none}}
+.mn.open .mb{opacity:0;transition:opacity .15s ease;pointer-events:none}
 .in2{position:absolute;left:0;top:0;width:330px;box-sizing:border-box;padding:22px 33px 30px 26px;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s}
-.mn:hover .in2,.mn:focus-within .in2{opacity:1;visibility:visible;transition:opacity .45s ease .35s,visibility 0s .35s}
+@media (hover:hover) and (min-width:768px){.mn:hover .in2,.mn:focus-within .in2{opacity:1;visibility:visible;transition:opacity .45s ease .35s,visibility 0s .35s}}
+.mn.open .in2{opacity:1;visibility:visible;transition:opacity .45s ease .35s,visibility 0s .35s}
 .in2 .pt,.in2 .mi,.in2 .pf2{opacity:0;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease}
-.mn:hover .in2 .pt,.mn:hover .in2 .mi,.mn:hover .in2 .pf2,.mn:focus-within .in2 .pt,.mn:focus-within .in2 .mi,.mn:focus-within .in2 .pf2{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .7s var(--ease)}
-.mn:hover .in2 .pt,.mn:focus-within .in2 .pt{transition-delay:.35s}
-.mn:hover .in2 .mi:nth-of-type(1),.mn:focus-within .in2 .mi:nth-of-type(1){transition-delay:.42s}
-.mn:hover .in2 .mi:nth-of-type(2),.mn:focus-within .in2 .mi:nth-of-type(2){transition-delay:.48s}
-.mn:hover .in2 .mi:nth-of-type(3),.mn:focus-within .in2 .mi:nth-of-type(3){transition-delay:.54s}
-.mn:hover .in2 .mi:nth-of-type(4),.mn:focus-within .in2 .mi:nth-of-type(4){transition-delay:.6s}
-.mn:hover .in2 .pf2,.mn:focus-within .in2 .pf2{transition-delay:.68s}
+@media (hover:hover) and (min-width:768px){.mn:hover .in2 .pt,.mn:hover .in2 .mi,.mn:hover .in2 .pf2,.mn:focus-within .in2 .pt,.mn:focus-within .in2 .mi,.mn:focus-within .in2 .pf2{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .7s var(--ease)}}
+.mn.open .in2 .pt,.mn.open .in2 .mi,.mn.open .in2 .pf2{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .7s var(--ease)}
+@media (hover:hover) and (min-width:768px){.mn:hover .in2 .pt,.mn:focus-within .in2 .pt{transition-delay:.35s}}
+.mn.open .in2 .pt{transition-delay:.35s}
+@media (hover:hover) and (min-width:768px){.mn:hover .in2 .mi:nth-of-type(1),.mn:focus-within .in2 .mi:nth-of-type(1){transition-delay:.42s}}
+.mn.open .in2 .mi:nth-of-type(1){transition-delay:.42s}
+@media (hover:hover) and (min-width:768px){.mn:hover .in2 .mi:nth-of-type(2),.mn:focus-within .in2 .mi:nth-of-type(2){transition-delay:.48s}}
+.mn.open .in2 .mi:nth-of-type(2){transition-delay:.48s}
+@media (hover:hover) and (min-width:768px){.mn:hover .in2 .mi:nth-of-type(3),.mn:focus-within .in2 .mi:nth-of-type(3){transition-delay:.54s}}
+.mn.open .in2 .mi:nth-of-type(3){transition-delay:.54s}
+@media (hover:hover) and (min-width:768px){.mn:hover .in2 .mi:nth-of-type(4),.mn:focus-within .in2 .mi:nth-of-type(4){transition-delay:.6s}}
+.mn.open .in2 .mi:nth-of-type(4){transition-delay:.6s}
+@media (hover:hover) and (min-width:768px){.mn:hover .in2 .pf2,.mn:focus-within .in2 .pf2{transition-delay:.68s}}
+.mn.open .in2 .pf2{transition-delay:.68s}
 .pt{font-size:16px;color:#5E77A3;margin-bottom:6px}
 .mi{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1.5px dashed #C9D6E8;color:#14233A}
 .mn1{width:30px;font-size:16px;color:#5E77A3}
@@ -300,7 +311,7 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 
 <link rel="stylesheet" href="assets/dd-cover.css">
 <link rel="stylesheet" href="assets/dotty-cover.css"><link rel="stylesheet" href="assets/coride-cover.css">
-</head>
+<link rel="stylesheet" href="assets/responsive.css"></head>
 <body>
 
 <div style="background:#FFFFFF;color:#14233A;font-family:'Figtree',system-ui,sans-serif;position:relative;overflow-x:clip">
@@ -329,7 +340,7 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 
 <!-- POV -->
 <section style="padding:140px 48px 40px">
-<div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center">
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center">
 <div>
 <h2 class="h2 rv" style="margin:0;font-size:clamp(52px,6.4vw,96px)">I don’t want numbers to be the end of my work.</h2>
 <p class="lead rv" style="margin:36px 0 0;max-width:520px;color:#5E77A3">I want them to help me understand people better and turn that understanding into something useful.</p>
@@ -338,7 +349,7 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 <div class="art k-charts " style="width:100%;aspect-ratio:1254/1254" role="img" aria-label="Line drawing of Wentao thinking over charts and numbers"><img class="base" src="assets/new/charts_base.png" alt=""><img class="L float a n-bar" src="assets/new/charts_bar.png" alt="" style="left:8.53%;top:11.72%;width:25.52%;height:21.53%"><img class="L float b n-line" src="assets/new/charts_line.png" alt="" style="left:65.87%;top:15.15%;width:27.27%;height:20.89%"><img class="L float c n-doc" src="assets/new/charts_doc.png" alt="" style="left:63.48%;top:39.39%;width:17.94%;height:13.32%"><img class="L float b n-pie" src="assets/new/charts_pie.png" alt="" style="left:6.14%;top:61.88%;width:16.19%;height:20.89%"><img class="L float a n-numl" src="assets/new/charts_numl.png" alt="" style="left:11.16%;top:35.57%;width:10.53%;height:22.25%"><img class="L float c n-numr" src="assets/new/charts_numr.png" alt="" style="left:84.61%;top:43.06%;width:8.85%;height:19.94%"><img class="L blink n-spark" src="assets/new/charts_spark.png" alt="" style="left:58.61%;top:22.65%;width:5.26%;height:5.42%"></div>
 </div>
 </div>
-<div style="max-width:1280px;margin:80px auto 0">
+<div style="max-width:1200px;margin:80px auto 0">
 <p style="margin:0 0 28px;font-size:13px;letter-spacing:.16em;font-weight:600;color:#5E77A3">NUMBERS → PEOPLE → PRODUCTS</p>
 <div class="body" style="columns:2;column-gap:72px;color:#14233A;max-width:1000px">
 <p style="margin:0 0 22px;break-inside:avoid">My background in economics and strategy taught me how to use data to understand growth, behavior, and where opportunities are being missed.</p>
@@ -351,12 +362,12 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 
 <!-- SELECTED WORK: magazine -->
 <section id="work" style="padding:120px 48px 140px">
-<div style="max-width:1280px;margin:0 auto">
+<div style="max-width:1200px;margin:0 auto">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
 <h2 class="h2 rv" style="margin:0">Selected work</h2>
 <span class="note" style="font-size:18px;color:#5E77A3;padding-bottom:8px">now, the things I’ve been building · pick one :)</span>
 </div>
-<div style="display:flex;flex-direction:column;gap:130px;margin-top:80px">
+<div class="mgl" style="display:flex;flex-direction:column;gap:130px;margin-top:80px">
 <a class="mg" href="pg.html" style="align-items:end">
 <div style="grid-column:1/5;grid-row:1;padding-bottom:6px"><div class="no">01</div><div class="nm">P&amp;G Venus packaging</div>
 <div style="margin-top:12px;font-size:18px;line-height:1.45;color:#14233A;max-width:360px">A sponsored project to reimagine how a Venus razor arrives, opens and finds a second life as bathroom storage.</div>
@@ -395,7 +406,7 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 <div style="max-width:760px;margin:0 auto;padding:0 48px">
 <div class="art k-cat " style="width:100%;aspect-ratio:1254/1254" role="img" aria-label="Line drawing of Wentao petting a cat"><img class="base" src="assets/new/cat_base.png" alt=""><img class="L heart n-heart" src="assets/new/cat_heart.png" alt="" style="left:79.74%;top:63.16%;width:5.90%;height:7.26%"></div>
 </div>
-<section id="contact" class="ft" style="border-top:1px solid #14233A;margin:0 max(48px,calc((100% - 1280px)/2));padding:56px 0 40px">
+<section id="contact" class="ft" style="border-top:1px solid #14233A;margin:0 max(48px,calc((100% - 1200px)/2));padding:56px 0 40px">
 <div style="display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap;align-items:flex-end">
 <h2 class="h2" style="margin:0;font-size:clamp(56px,7.4vw,112px)">Let’s make something <span class="hl">useful.</span></h2>
 <div style="display:flex;flex-direction:column;gap:10px;font-size:18px;font-weight:500;min-width:260px">
@@ -430,5 +441,5 @@ h.addEventListener('mousemove',function(e){tx=(e.clientX/innerWidth-.5)*2;ty=(e.
 function tick(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;els.forEach(function(el){var d=+el.dataset.d;el.style.translate=(cx*d).toFixed(2)+'px '+(cy*d).toFixed(2)+'px'});if(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)requestAnimationFrame(tick);else run=false}
 })();
 </script>
-</body>
+<script src="assets/nav.js" defer></script></body>
 </html>

@@ -7,7 +7,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Architects+Daughter&display=swap" rel="stylesheet">
-<style>
+<style>/*mnR*/
 body{margin:0;background:#FFFFFF}
 a{color:inherit;text-decoration:none}
 .note{font-family:'Architects Daughter',cursive}
@@ -21,24 +21,35 @@ a{color:inherit;text-decoration:none}
 :root{--morph:cubic-bezier(.7,0,.2,1)}
 .logo{position:absolute;top:14px;left:16px;padding:16px 16px;font-size:16px;font-weight:600;z-index:30}
 .mn{position:absolute;top:20px;right:32px;z-index:20;outline:none;color:#14233A;width:126px;height:46px;transition:width .8s var(--morph),height .8s var(--morph)}
-.mn:hover,.mn:focus-within{width:330px;height:478px}
+@media (hover:hover) and (min-width:768px){.mn:hover,.mn:focus-within{width:330px;height:478px}}
+.mn.open{width:330px;height:478px}
 .ln{position:absolute;inset:0;background:#fff;border:2.5px solid #14233A;box-sizing:border-box;border-radius:24px 22px 26px 20px / 21px 26px 20px 24px;box-shadow:3px 4px 0 #2A476F;filter:url(#boil2);transition:border-radius .8s var(--morph),box-shadow .8s var(--morph)}
-.mn:hover .ln,.mn:focus-within .ln{border-radius:34px 28px 36px 26px / 28px 36px 26px 34px;box-shadow:7px 8px 0 #2A476F}
+@media (hover:hover) and (min-width:768px){.mn:hover .ln,.mn:focus-within .ln{border-radius:34px 28px 36px 26px / 28px 36px 26px 34px;box-shadow:7px 8px 0 #2A476F}}
+.mn.open .ln{border-radius:34px 28px 36px 26px / 28px 36px 26px 34px;box-shadow:7px 8px 0 #2A476F}
 .mb{position:absolute;left:0;top:0;width:100%;height:46px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:600;cursor:pointer;transition:opacity .25s ease .1s}
 .mb i{width:18px;height:11px;border-top:2px solid #14233A;border-bottom:2px solid #14233A;position:relative;border-radius:2px}
 .mb i:after{content:'';position:absolute;left:1px;right:-2px;top:3px;border-top:2px solid #14233A;border-radius:2px}
 .mb .note{display:none}
-.mn:hover .mb,.mn:focus-within .mb{opacity:0;transition:opacity .15s ease;pointer-events:none}
+@media (hover:hover) and (min-width:768px){.mn:hover .mb,.mn:focus-within .mb{opacity:0;transition:opacity .15s ease;pointer-events:none}}
+.mn.open .mb{opacity:0;transition:opacity .15s ease;pointer-events:none}
 .in2{position:absolute;left:0;top:0;width:330px;box-sizing:border-box;padding:22px 33px 30px 26px;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s}
-.mn:hover .in2,.mn:focus-within .in2{opacity:1;visibility:visible;transition:opacity .45s ease .35s,visibility 0s .35s}
+@media (hover:hover) and (min-width:768px){.mn:hover .in2,.mn:focus-within .in2{opacity:1;visibility:visible;transition:opacity .45s ease .35s,visibility 0s .35s}}
+.mn.open .in2{opacity:1;visibility:visible;transition:opacity .45s ease .35s,visibility 0s .35s}
 .in2 .pt,.in2 .mi,.in2 .pf2{opacity:0;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease}
-.mn:hover .in2 .pt,.mn:hover .in2 .mi,.mn:hover .in2 .pf2,.mn:focus-within .in2 .pt,.mn:focus-within .in2 .mi,.mn:focus-within .in2 .pf2{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .7s var(--ease)}
-.mn:hover .in2 .pt,.mn:focus-within .in2 .pt{transition-delay:.35s}
-.mn:hover .in2 .mi:nth-of-type(1),.mn:focus-within .in2 .mi:nth-of-type(1){transition-delay:.42s}
-.mn:hover .in2 .mi:nth-of-type(2),.mn:focus-within .in2 .mi:nth-of-type(2){transition-delay:.48s}
-.mn:hover .in2 .mi:nth-of-type(3),.mn:focus-within .in2 .mi:nth-of-type(3){transition-delay:.54s}
-.mn:hover .in2 .mi:nth-of-type(4),.mn:focus-within .in2 .mi:nth-of-type(4){transition-delay:.6s}
-.mn:hover .in2 .pf2,.mn:focus-within .in2 .pf2{transition-delay:.68s}
+@media (hover:hover) and (min-width:768px){.mn:hover .in2 .pt,.mn:hover .in2 .mi,.mn:hover .in2 .pf2,.mn:focus-within .in2 .pt,.mn:focus-within .in2 .mi,.mn:focus-within .in2 .pf2{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .7s var(--ease)}}
+.mn.open .in2 .pt,.mn.open .in2 .mi,.mn.open .in2 .pf2{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .7s var(--ease)}
+@media (hover:hover) and (min-width:768px){.mn:hover .in2 .pt,.mn:focus-within .in2 .pt{transition-delay:.35s}}
+.mn.open .in2 .pt{transition-delay:.35s}
+@media (hover:hover) and (min-width:768px){.mn:hover .in2 .mi:nth-of-type(1),.mn:focus-within .in2 .mi:nth-of-type(1){transition-delay:.42s}}
+.mn.open .in2 .mi:nth-of-type(1){transition-delay:.42s}
+@media (hover:hover) and (min-width:768px){.mn:hover .in2 .mi:nth-of-type(2),.mn:focus-within .in2 .mi:nth-of-type(2){transition-delay:.48s}}
+.mn.open .in2 .mi:nth-of-type(2){transition-delay:.48s}
+@media (hover:hover) and (min-width:768px){.mn:hover .in2 .mi:nth-of-type(3),.mn:focus-within .in2 .mi:nth-of-type(3){transition-delay:.54s}}
+.mn.open .in2 .mi:nth-of-type(3){transition-delay:.54s}
+@media (hover:hover) and (min-width:768px){.mn:hover .in2 .mi:nth-of-type(4),.mn:focus-within .in2 .mi:nth-of-type(4){transition-delay:.6s}}
+.mn.open .in2 .mi:nth-of-type(4){transition-delay:.6s}
+@media (hover:hover) and (min-width:768px){.mn:hover .in2 .pf2,.mn:focus-within .in2 .pf2{transition-delay:.68s}}
+.mn.open .in2 .pf2{transition-delay:.68s}
 .pt{font-size:16px;color:#5E77A3;margin-bottom:6px}
 .mi{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1.5px dashed #C9D6E8;color:#14233A}
 .mn1{width:30px;font-size:16px;color:#5E77A3}
@@ -215,7 +226,7 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 
 <link rel="stylesheet" href="assets/dd-cover.css">
 <link rel="stylesheet" href="assets/dotty-cover.css"><link rel="stylesheet" href="assets/coride-cover.css">
-</head>
+<link rel="stylesheet" href="assets/responsive.css"></head>
 <body>
 
 <div style="background:#FFFFFF;color:#14233A;font-family:'Figtree',system-ui,sans-serif;position:relative;overflow-x:clip">
@@ -224,7 +235,7 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 <a class="logo" href="index.html" aria-label="Wentao"><img src="assets/logo.svg" alt="Wentao" style="display:block;height:44px;width:auto"></a><div class="vfade" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
 <section style="padding:130px 48px 60px">
-<div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center">
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center">
 <div>
 <div class="note" style="font-size:20px;color:#5E77A3;margin-bottom:20px">five things I’ve been building</div>
 <p class="h2 rv" style="margin:0;font-size:clamp(34px,3.8vw,54px);line-height:1.1">From packaging to mixed reality to hardware to autonomous rides to AI — each one starts from people, then becomes something you can use.</p>
@@ -236,7 +247,7 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 </section>
 
 <section style="padding:20px 48px 120px">
-<div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 32px">
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 32px">
 <a class="wk" href="pg.html" style="grid-column:1/3"><div class="ph sk pgc" style="aspect-ratio:16/7;background:#E0F1FF;display:flex;align-items:center;justify-content:center"><img src="assets/new/pg_logo.png" alt="P&amp;G logo" style="position:static;width:auto;height:50%;object-fit:contain"></div>
 <div class="h3" style="margin-top:20px">Reimagining a packaging experience</div>
 <div style="margin-top:6px;font-size:17px;line-height:1.45;color:#3C5478">A P&amp;G sponsored project · under NDA</div>
@@ -265,7 +276,7 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 <div style="max-width:860px;margin:0 auto;padding:0 48px 80px">
 <div class="art k-sleep deep" style="width:100%;aspect-ratio:1536/1024" role="img" aria-label="Line drawing of Wentao napping on a sofa"><img class="base" src="assets/new/sleep_base.png" alt=""><img class="L z z1 n-z1" src="assets/new/sleep_z1.png" alt="" style="left:25.78%;top:31.93%;width:4.23%;height:5.08%"><img class="L z z2 n-z2" src="assets/new/sleep_z2.png" alt="" style="left:28.39%;top:26.27%;width:4.49%;height:6.05%"><img class="L z z3 n-z3" src="assets/new/sleep_z3.png" alt="" style="left:32.75%;top:20.41%;width:4.17%;height:5.66%"></div>
 </div>
-<section id="contact" class="ft" style="border-top:1px solid #14233A;margin:0 max(48px,calc((100% - 1280px)/2));padding:56px 0 40px">
+<section id="contact" class="ft" style="border-top:1px solid #14233A;margin:0 max(48px,calc((100% - 1200px)/2));padding:56px 0 40px">
 <div style="display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap;align-items:flex-end">
 <h2 class="h2" style="margin:0;font-size:clamp(56px,7.4vw,112px)">Let’s make something <span class="hl">useful.</span></h2>
 <div style="display:flex;flex-direction:column;gap:10px;font-size:18px;font-weight:500;min-width:260px">
@@ -279,5 +290,5 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 </div>
 
 <script src="assets/dd-cover.js"></script>
-</body>
+<script src="assets/nav.js" defer></script></body>
 </html>

@@ -14,3 +14,7 @@
 **Cloudflare Pages / Netlify**：登录后把整个文件夹拖进去即可，也可以连接 GitHub 仓库自动更新。
 
 网页字体（Bebas Neue / Outfit / Architects Daughter）从 Google Fonts 加载，需要联网。
+
+## Responsive layer
+`assets/responsive.css` + `assets/nav.js` (desktop ≥1024 / tablet 768–1023 / mobile ≤767, container max 1200px, hamburger menu on touch/mobile).
+After regenerating any page from the build scripts, run `python3 tools/make_responsive.py` from the repo root to re-apply it.
