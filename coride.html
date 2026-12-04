@@ -864,8 +864,8 @@ a:hover .zcov img{transform:scale(1.025)}
 
 <link rel="stylesheet" href="assets/rail.css">
 <link rel="stylesheet" href="assets/chip.css">
-<link rel="stylesheet" href="assets/rail.css">
-<link rel="stylesheet" href="assets/responsive.css"></head>
+<link rel="stylesheet" href="assets/responsive.css"><link rel="stylesheet" href="assets/rail.css">
+</head>
 <body>
 
 <div style="background:#FFFFFF;color:#14233A;font-family:'Figtree',system-ui,sans-serif;position:relative;overflow-x:clip">
@@ -908,6 +908,15 @@ a:hover .zcov img{transform:scale(1.025)}
 </div></div>
 </section>
 
+<!-- OUTCOME -->
+<section style="padding:130px 48px 0"><div class="cs">
+<div class="note" style="font-size:19px;color:#5E77A3;margin-bottom:14px">The outcome</div>
+<h2 class="h2 rv" style="margin:0;font-size:clamp(40px,4.4vw,60px);max-width:900px">A cabin game hub, and a game built for interruptions.</h2>
+<p class="rd rv" style="margin:22px 0 0;max-width:720px;font-size:19px;line-height:1.7;color:#3C5478">One system lets a car full of friends invite, join, pause and re-enter by seat. Monopoly Drive is the example game that runs on it. The rest of this page is how I got there.</p>
+</div>
+<div class="wide" style="margin-top:44px"><div class="zkr lt stg"><figure style="--a:1.39"><img src="assets/coride/s2_detail.webp" alt="CoRide Arcade game detail screen" loading="lazy"></figure><figure style="--a:1.39"><img src="assets/coride/s5_invite.webp" alt="Inviting passengers by seat" loading="lazy"></figure><figure style="--a:1.43"><img src="assets/coride/g_A.webp" alt="Monopoly Drive opening page" loading="lazy"></figure></div></div>
+</section>
+
 <!-- HOW -->
 <section style="padding:150px 48px 0">
 <div class="cs">
@@ -939,8 +948,7 @@ a:hover .zcov img{transform:scale(1.025)}
 <div class="figs"><div class="gl" style="padding:28px 28px 22px;background:rgba(255,255,255,.7)"><img src="assets/coride/group.webp" alt="A group of friends standing and sitting together, talking and looking at phones" loading="lazy" style="display:block;width:100%;height:auto;max-height:420px;object-fit:contain"><div class="note" style="font-size:17px;color:#5E77A3;text-align:center;margin-top:10px">together, and often on separate screens</div></div></div></div></section>
 
 <section style="padding:0 48px"><div class="wide">
-<div class="vp crv"><div class="vh"><div class="wl">The driving task fades out</div><span class="note">from L1 to L5, the driver becomes a passenger</span></div>
-<div class="cbars"><div class="cb" style="--h:100;--c:#9FB2CC;--d:0.0s"><i></i><b>L1</b><span>Full manual control</span></div><div class="cb" style="--h:82;--c:#7E9AC2;--d:0.1s"><i></i><b>L2</b><span>Supervised</span></div><div class="cb" style="--h:62;--c:#5B86C8;--d:0.2s"><i></i><b>L3</b><span>Conditional</span></div><div class="cb" style="--h:40;--c:#3A78D8;--d:0.4s"><i></i><b>L4</b><span>High automation</span></div><div class="cb" style="--h:16;--c:#2F7BE8;--d:0.5s"><i></i><b>L5</b><span>Full automation</span></div></div></div>
+
 
 <div class="vp"><div class="vh"><div class="wl">Why the cabin falls short</div><span class="note">four forces, one gap</span></div>
 <div class="cf4 stg">
@@ -967,12 +975,7 @@ a:hover .zcov img{transform:scale(1.025)}
 <g class="tk"><text x="40" y="310" text-anchor="middle">0 min</text><text x="193" y="310" text-anchor="middle">20</text><text x="500" y="310" text-anchor="middle">60</text><text x="960" y="310" text-anchor="middle">120 min</text></g>
 </svg><p>Shared interaction decays rapidly after the first 10 to 20 minutes.<span>Across repeated trips, young passengers stay willing to engage together. What fails is not interest, but continuity: no shared layer helps a group form, coordinate and sustain interaction over time.</span></p></div></div>
 
-<div class="vp"><div class="vh"><div class="wl">Where coordination fails</div><span class="note">three riders, three breakpoints</span></div><div class="g3 stg">
-<div class="gl zin"><div class="av" style="background:linear-gradient(135deg,#5E77A3,#2A476F)">J</div><div class="nm2">Jackson</div><div class="tg2"><span>23 · College student</span><span>The social initiator</span></div><q>“If I have to explain and keep pace, it turns into me hosting.”</q><div class="tk2"><i>HOST BURDEN</i>Coordination collapses when it relies on one person.</div></div>
-<div class="gl zin"><div class="av" style="background:linear-gradient(135deg,#DAA21B,#B57F00)">Z</div><div class="nm2">Zack</div><div class="tg2"><span>21 · Product designer</span><span>The follower</span></div><q>“I’d join, but I don’t know when or what I’m supposed to do.”</q><div class="tk2"><i>ENTRY AMBIGUITY</i>Without clear entry cues, people default to scrolling.</div></div>
-<div class="gl zin"><div class="av" style="background:linear-gradient(135deg,#9CCBF2,#5E77A3)">C</div><div class="nm2">Coco</div><div class="tg2"><span>24 · TikTok influencer</span><span>The silent bystander</span></div><q>“If I miss the first few minutes, it’s hard to jump back in.”</q><div class="tk2"><i>STICKY DISENGAGEMENT</i>Disengagement sticks without re-entry states.</div></div>
-</div>
-<div class="ins" style="margin-top:20px"><p><span>Shared rides fail quietly.</span> Not because people disengage, but because coordination is never sustained.</p><div class="cpr"><span>Invite</span><span>Join</span><span>Observe</span><span>Re-enter</span><span>Keep a shared rhythm</span></div><em style="margin-top:22px">THE CABIN NEEDS INTERACTION PRIMITIVES FOR EACH OF THESE</em></div></div>
+
 </div></section>
 
 <!-- 02 -->
@@ -989,21 +992,14 @@ a:hover .zcov img{transform:scale(1.025)}
 <div class="cjb"><span>Settling into shared presence</span><span>Social hesitation and intent formation</span><span>Shared engagement</span><span>Interruption, closure and memory</span></div>
 <div class="gl cjd" id="cjd"><div class="hd"><i id="cjn">01 / 10</i><b id="cjt">Settling into the ride</b></div><div class="cl q"><i>WHAT I’M THINKING</i><p id="cjq"></p></div><div class="cl"><i>GOAL</i><p id="cjg"></p></div><div class="cl"><i>WHAT GETS IN THE WAY</i><p id="cjb"></p></div><div class="cl o"><i>OPPORTUNITY</i><p id="cjo"></p></div></div></div>
 
-<div class="vp"><div class="vh"><div class="wl">Design focus</div><span class="note">system-level conditions, not features</span></div>
-<div class="cdf stg">
-<div class="gl"><i>01</i><b>A temporary social group</b><p>A group that forms for one ride and dissolves at arrival.</p></div>
-<div class="gl"><i>02</i><b>A sustained shared rhythm</b><p>Pacing carried by the system, not by one person.</p></div>
-<div class="gl"><i>03</i><b>Lowered entry costs</b><p>Joining shouldn’t mean explaining, hosting or interrupting.</p></div>
-<div class="gl"><i>04</i><b>Graceful exit and re-entry</b><p>Stepping away shouldn’t mean being gone for good.</p></div>
-</div>
-<div class="ins" style="margin-top:20px"><p><span>CoRide Arcade isn’t about adding more entertainment.</span> It’s about making shared time socially viable.</p><em>A MULTI-OCCUPANT INTERACTION SYSTEM FOR FULLY AUTONOMOUS DRIVING: SCREENS, SEATING AND SENSING SUPPORT INVITING, JOINING, OBSERVING, PAUSING AND RESUMING, WITHOUT A SINGLE HOST</em></div></div>
+
 </div></section>
 
 <!-- 03 -->
 <section style="padding:150px 48px 0"><div class="cs">
 <div class="no2">03</div>
 <h3 class="ttl" style="max-width:820px">What would a shared layer for the cabin look like?</h3>
-<div class="tg">User flow · Information architecture · Wireframes · Iteration</div>
+<div class="tg">User flow · Wireframes · Iteration</div>
 <p class="tx" style="max-width:740px">The research said the cabin needs primitives: invite, join, observe, re-enter, keep a rhythm. So I designed a flow where each of them has a place.</p>
 </div></section>
 <section style="padding:0 48px"><div class="wide" style="margin-top:32px">
@@ -1014,8 +1010,7 @@ a:hover .zcov img{transform:scale(1.025)}
 <div class="gl al"><i>KEEP IT GOING</i><ol><li>Hard interruption: pause for everyone, resume or save</li><li>Near the destination: a soft prompt, finish now or save for later</li><li>A player pauses or leaves: AI covers the seat</li><li>Newcomers join through the live window</li><li>The game ends with results, and a shared memory</li></ol></div>
 </div><div class="cz" data-zoom><img src="assets/coride/flow.webp" alt="User flow diagram for CoRide Arcade, from opening the app to leaving with a shared memory" loading="lazy"><span>Click to enlarge</span></div></div></div>
 
-<div class="vp"><div class="vh"><div class="wl">Information architecture</div><span class="note">four tabs, and a few deliberate choices</span></div>
-<div class="cia stg"><div class="gl r"><div class="t">Game Center</div><div class="c"><span>Browse and download games</span><span>Game details</span><span>Live session window<em>See what others are playing. Join or watch anytime.</em></span></div></div><div class="gl r"><div class="t">My Game</div><div class="c"><span>Browse my games</span><span>Select a game</span><span>Select seats and invite<em>Invites are system-mediated, not verbal.</em></span><span>Start game</span><span>Live session window</span></div></div><div class="gl r"><div class="t">Download</div><div class="c"><span>View downloading</span></div></div><div class="gl r"><div class="t">In Game</div><div class="c"><span>Active player view<em>Picture-in-picture shows the current turn.</em></span><span>Level 1 notification<em>A gentle prompt near the destination.</em></span><span>Level 2 notification<em>A vehicle alert pauses the session for everyone.</em></span><span>Dynamic join, re-entry, stop and pause, with AI</span><span>Leaderboard and results</span></div></div></div></div>
+
 
 <div class="vp"><div class="vh"><div class="wl">Wireframes</div><span class="note">swipe, tap a card, or let it play</span></div><div class="rwrap"><div class="rt bl"><figure class="rc on" data-i="0"><img src="assets/coride/wf_store.webp" alt="Browse" loading="lazy"><figcaption class="rcap"><i>01 / 05</i><b>Browse</b><p>Usable without explanation.</p></figcaption></figure><figure class="rc" data-i="1"><img src="assets/coride/wf_detail.webp" alt="Game details" loading="lazy"><figcaption class="rcap"><i>02 / 05</i><b>Game details</b><p>Clear entry points, low friction, easy orientation.</p></figcaption></figure><figure class="rc" data-i="2"><img src="assets/coride/wf_dl.webp" alt="View downloading" loading="lazy"><figcaption class="rcap"><i>03 / 05</i><b>View downloading</b><p>One place to see what is on its way.</p></figcaption></figure><figure class="rc" data-i="3"><img src="assets/coride/wf_my.webp" alt="My Game" loading="lazy"><figcaption class="rcap"><i>04 / 05</i><b>My Game</b><p>Pick a game from what is already installed.</p></figcaption></figure><figure class="rc" data-i="4"><img src="assets/coride/wf_my2.webp" alt="Start and select" loading="lazy"><figcaption class="rcap"><i>05 / 05</i><b>Start and select</b><p>Clear start steps: choose the game, then select seats.</p></figcaption></figure></div><div class="rn"><button type="button" class="rprev" aria-label="Previous">&#8592;</button><div class="dts"><span data-i="0" class="on"></span><span data-i="1"></span><span data-i="2"></span><span data-i="3"></span><span data-i="4"></span></div><button type="button" class="rnext" aria-label="Next">&#8594;</button></div></div></div>
 
@@ -1053,8 +1048,7 @@ a:hover .zcov img{transform:scale(1.025)}
 <div class="gl ds"><i>COLOR</i><div class="sw"><span style="background:#0874D6;color:#fff">#0874D6<em>Arcade Blue · brand</em></span><span style="background:#76BC48;color:#10260A">#76BC48<em>Meadow Green · terrain</em></span><span style="background:#4EB3F8;color:#08243F">#4EB3F8<em>Event Sky</em></span><span style="background:#A1D631;color:#17300A">#A1D631<em>Chance Lime</em></span><span style="background:#9D64E6;color:#fff">#9D64E6<em>Badge Violet</em></span><span style="background:#F9F9EE;color:#14233A;border:1px solid rgba(42,71,111,.12)">#F9F9EE<em>Tile Ivory</em></span></div></div></div></div>
 <div class="chud"><img src="assets/coride/ds_hud.webp" alt="Game interface components: a chance-space banner, a score bar, a settings button, boosts and a round counter" loading="lazy"></div></div>
 
-<div class="vp"><div class="vh"><div class="wl">Game hi-fi</div><span class="note">every 3D scene and interactive state prototyped in Spline</span></div>
-<div class="cgl"><div class="gl l"><img src="assets/coride/hifi.webp" alt="A grid of nine 3D board scenes with the Monopoly Drive logo" loading="lazy"><div><b>The world, from above</b>Twelve views of a board that loops through farm, camp and lake scenes, so each turn reads at a glance.</div></div><div class="gl"><img src="assets/coride/g_B.webp" alt="The final in-game screen with a Your Turn banner and a Spin button" loading="lazy"><div><b>The same board, in play</b>The final interface sits on top of the 3D world: a clear turn banner, a score bar, and one big action.</div></div></div></div>
+
 </div></section>
 
 <!-- ROLE -->

@@ -253,8 +253,8 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 
 .hero .sh{position:absolute;display:block;border-radius:50%;z-index:0;will-change:transform;transition:translate .6s var(--ease)}
 .hero .s1{left:24px;right:24px;top:11%;bottom:0;width:auto;aspect-ratio:auto;border-radius:56px 56px 0 0;background:#E0F1FF}
-.hero .s2{left:1.2%;top:8.5%;width:clamp(44px,5vw,76px);aspect-ratio:1;background:#DAA21B;animation:flt 7s ease-in-out infinite}
-.hero .s3{right:5%;top:16%;width:clamp(34px,4vw,60px);aspect-ratio:1;border:clamp(8px,1vw,14px) solid #2A476F;animation:flt 8s -2s ease-in-out infinite}
+.hero .s2{left:1.2%;top:8.5%;width:clamp(44px,5vw,76px);aspect-ratio:1;border-radius:0;background:#DAA21B;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:flt 7s ease-in-out infinite}
+.hero .s3{right:5%;top:16%;width:clamp(40px,4.6vw,70px);aspect-ratio:1;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 12 90 84H10Z' fill='none' stroke='%232A476F' stroke-width='11' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;animation:flt 8s -2s ease-in-out infinite}
 .hero .s4{right:13%;top:38%;width:min(13vw,190px);aspect-ratio:1;background:#9CCBF2}
 @keyframes flt{0%,100%{margin-top:0}50%{margin-top:-14px}}
 .hero .hcopy{position:absolute;left:62%;right:64px;top:27%;transform:translateY(-50%);max-width:none;z-index:5;text-align:left}
