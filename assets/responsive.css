@@ -116,3 +116,6 @@ a.lk{display:inline-block;padding:12px 0;margin:-12px 0;overflow-wrap:anywhere;b
 .mn.open{z-index:62}
 @media (max-width:767px){.mn{z-index:45}.mn.open{z-index:62}}
 .mn.open{height:min(540px,calc(100dvh - 24px))}
+
+/* about: spacing under the portrait when stacked */
+@media (max-width:820px){.ab>div:first-child{margin-bottom:40px}}
