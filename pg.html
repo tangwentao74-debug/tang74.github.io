@@ -297,6 +297,17 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 @media (max-width:820px){.beats{padding:50px 20px 0}.r1{height:300px}.r2{height:200px}.r3{height:120px;flex-wrap:wrap;height:auto}.r3 .rl{flex:1 0 100%;padding:0 0 4px}.r3 .bi{height:120px}.r1 .g1{--h:2.6}}
 @media (prefers-reduced-motion:reduce){.rw,.rw .bi{animation:none!important;transition:none}}
 
+.cmpS{height:260vh;position:relative;margin-top:40px}.stk{position:sticky;top:0;height:100vh;overflow:hidden}
+.stg{--D:min(36vw,54vh);position:absolute;inset:0;display:grid;place-items:center}
+.stg>*{grid-area:1/1}
+.cL,.cR{width:var(--D);height:var(--D);will-change:transform,opacity}.cL img,.cR img{display:block;width:100%;height:100%;border-radius:50%}
+.cR{z-index:2;filter:drop-shadow(0 30px 40px rgba(226,122,134,.25))}.cL{z-index:1;filter:drop-shadow(0 24px 34px rgba(20,35,58,.12))}
+.ar{z-index:3;width:calc(var(--D)*.5);height:auto;overflow:visible;align-self:center}
+.tL,.tR{z-index:3;align-self:end;margin-bottom:calc((100vh - var(--D))/2 - 56px);font-size:17px;font-weight:600;color:#14233A;letter-spacing:-.01em;text-align:center;white-space:nowrap}
+.tR small{display:block;font-weight:400;font-size:13px;color:#5E77A3;margin-top:2px}
+.hint{z-index:3;align-self:end;margin-bottom:26px;font-family:'Architects Daughter',cursive;font-size:18px;color:#5E77A3}
+@media (max-width:820px){.cmpS{height:220vh}.stg{--D:min(40vw,36vh)}.tL,.tR{font-size:14px;margin-bottom:calc((100vh - var(--D))/2 - 50px)}.tR small{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.cmpS{height:auto}.stk{position:relative;height:auto;padding:40px 0}.stg{position:relative;height:calc(var(--D) + 120px)}.hint{display:none}}
 </style></head>
 <body>
 
@@ -339,8 +350,24 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 <div class="note" style="font-size:19px;color:#5E77A3;margin-bottom:14px">The outcome</div>
 <h2 class="h2 rv" style="margin:0;font-size:clamp(40px,4.4vw,60px);max-width:900px">What we handed P&amp;G.</h2>
 <p class="rd rv" style="margin:22px 0 0;max-width:780px;font-size:21px;line-height:1.65;color:#14233A">In ten weeks we handed P&amp;G a final concept and a working prototype set. After our final pitch, P&amp;G advanced our concept to its next stage and asked to receive all of our prototypes for further study.</p><p class="rd rv" style="margin:16px 0 0;max-width:780px;font-size:19px;line-height:1.7;color:#5E77A3">They said they would like to invite us to share the work with their packaging team. The design itself is under NDA, so the rest of this page is how we got there.</p>
-<div class="cmp rv"><figure class="l" style="margin:0"><img src="assets/pg/compare.webp" alt="Current Venus packaging next to our blurred design" style="display:block;width:100%;height:auto" loading="lazy"></figure><figcaption>Today's packaging</figcaption><figcaption>Our design (blurred, under NDA)</figcaption></div></div></section>
+</div></section>
+<section class="cmpS" id="cmpS" aria-label="From today's packaging to our design"><div class="stk"><div class="stg" id="stg">
+<div class="cL" id="cL"><img src="assets/pg/today.webp" alt="Today's Venus e-commerce packaging" width="1100" height="1100"></div>
+<div class="cR" id="cR"><img src="assets/pg/ours.webp" alt="Our design, blurred under NDA" width="1100" height="1100"></div>
+<svg class="ar" id="ar" viewBox="0 0 200 60" fill="none" stroke="#F28B93" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="arp" d="M8 36C50 14 110 12 176 30M150 12l28 18-24 18"/></svg>
+<div class="tL" id="tL">Today&rsquo;s packaging</div><div class="tR" id="tR">What we designed<small>blurred, under NDA</small></div>
+<div class="hint" id="hint">keep scrolling</div>
+</div></div></section>
 
+<script>(function(){var W=document.getElementById("cmpS");if(!W)return;var L=document.getElementById("cL"),R=document.getElementById("cR"),A=document.getElementById("ar"),P=document.getElementById("arp"),TL=document.getElementById("tL"),TR=document.getElementById("tR"),H=document.getElementById("hint"),st=document.getElementById("stg");if(matchMedia("(prefers-reduced-motion:reduce)").matches){L.style.transform="translateX(-30%)";R.style.transform="translateX(30%)";return}
+var len=P.getTotalLength();P.style.strokeDasharray=len;function c(x){return Math.max(0,Math.min(1,x))}function e(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function f(){var r=W.getBoundingClientRect(),vh=innerHeight,p=c(-r.top/(r.height-vh)),D=st.getBoundingClientRect().width*0+parseFloat(getComputedStyle(L).width);
+var a=e(c((p-.18)/.42)),b=c((p-.5)/.2),d=e(c((p-.62)/.25));
+var off=D*(innerWidth<820?.52:.56);L.style.transform="translateX("+(-off*a)+"px) scale("+(1.12-.12*a)+")";
+R.style.opacity=c(a*1.6);R.style.transform="translateX("+(off*a)+"px) scale("+(.5+.5*a)+") rotate("+(-14*(1-a))+"deg)";
+P.style.strokeDashoffset=len*(1-b);A.style.opacity=b>0?1:0;
+TL.style.transform="translateX("+(-off*a)+"px)";TL.style.opacity=1-.0*a;TR.style.transform="translateX("+(off*a)+"px) translateY("+(12*(1-d))+"px)";TR.style.opacity=d;H.style.opacity=1-c(p*5)}
+f();addEventListener("scroll",f,{passive:true});addEventListener("resize",f)})()</script>
 <!-- HOW WE WORKED -->
 <section style="padding:150px 48px 0">
 <div class="cs">
@@ -375,7 +402,7 @@ a.u,.lk,.hl{transition:box-shadow .5s var(--ease)}
 <!-- 01 BEATS -->
 <section class="beats"><div class="cs">
 <div class="bl"><b>FROM THE FIELD</b><span class="note">hover or tap a photo to expand it</span></div>
-<div class="rw r1"><div class="bi g1" tabindex="0" role="img" aria-label="Interviewing a participant in their living room. Face blurred for privacy."><img src="assets/pg/ihv2.webp" alt="Interviewing a participant in their living room. Face blurred for privacy." loading="lazy"><span class="cp">Interviewing in a participant’s home</span></div><div class="bi g2" tabindex="0" role="img" aria-label="In-home visit in a bathroom. Faces blurred for privacy."><img src="assets/pg/ihv1.webp" alt="In-home visit in a bathroom. Faces blurred for privacy." loading="lazy"><span class="cp">In-home visit</span></div></div>
+<div class="rw r1"><div class="bi g1" tabindex="0" role="img" aria-label="Interviewing a participant in their living room. Face blurred for privacy."><img src="assets/pg/ihv2.webp" alt="Interviewing a participant in their living room. Face blurred for privacy." loading="lazy"><span class="cp">Interviewing in a participant’s home</span></div><div class="bi g2" tabindex="0" role="img" aria-label="In-home visit in a bathroom. Faces blurred for privacy."><img src="assets/pg/ihv1.webp" alt="In-home visit in a bathroom. Faces blurred for privacy." loading="lazy"><span class="cp">Interviewing in a participant’s home</span></div></div>
 <div class="rw r2"><div class="bi g3" tabindex="0" role="img" aria-label="Affinity map, blurred under NDA"><img src="assets/pg/affinity.webp" alt="Affinity map, blurred under NDA" loading="lazy"><span class="cp">Affinity map · 11 themes</span></div><div class="bi g4" tabindex="0" role="img" aria-label="Journey map of the whole cycle, content blurred under NDA"><img src="assets/pg/journey.webp" alt="Journey map of the whole cycle, content blurred under NDA" loading="lazy"><span class="cp">Journey map · built by me</span></div></div>
 <div class="rw r3"><div class="rl"><b>WHERE THINGS LIVE</b><span>Participants showing us where they keep things at home.</span></div><div class="bi g5" tabindex="0" role="img" aria-label="Participant pointing at a bathroom cabinet"><img src="assets/pg/store_mesh.webp" alt="Participant pointing at a bathroom cabinet" loading="lazy"><span class="cp">Bathroom cabinet</span></div><div class="bi g6" tabindex="0" role="img" aria-label="Participant showing an under-sink drawer"><img src="assets/pg/store2.webp" alt="Participant showing an under-sink drawer" loading="lazy"><span class="cp">Under the sink</span></div><div class="bi g7" tabindex="0" role="img" aria-label="Participant pointing into a bathroom cabinet"><img src="assets/pg/store3.webp" alt="Participant pointing into a bathroom cabinet" loading="lazy"><span class="cp">Bathroom cabinet</span></div></div>
 </div></section>
