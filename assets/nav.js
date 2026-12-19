@@ -29,3 +29,11 @@
   (mq.addEventListener?mq.addEventListener('change',fn):mq.addListener(fn));
   window.addEventListener('pageshow',function(){set(false)});
 })();
+
+/* Vercel Web Analytics: page views for every page. Skipped on the GitHub Pages copy and locally. */
+(function(){
+  if(!/(^|\.)twentao\.com$|\.vercel\.app$/.test(location.hostname)) return;
+  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+  var s=document.createElement('script'); s.defer=true; s.src='/_vercel/insights/script.js';
+  document.head.appendChild(s);
+})();
